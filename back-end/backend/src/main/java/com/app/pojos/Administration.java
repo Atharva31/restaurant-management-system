@@ -1,0 +1,101 @@
+package com.app.pojos;
+
+import java.util.List;
+import java.util.Set;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "administration")
+public class Administration extends BaseEntity {
+
+	@Column(length = 20)
+	private String name;
+	@Column(length = 20, unique = true)
+	private String email;
+	@Column(length = 20, nullable = false)
+	private String password;
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private AdminRoles role;
+	@OneToMany(mappedBy = "waiter",cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Orders> ordersList;
+	@OneToMany(mappedBy = "chef", cascade = CascadeType.ALL)
+	private List<OrderDetails> orderDetailsList;
+	@OneToMany(mappedBy = "ingredient", cascade = CascadeType.ALL)
+	private Set<SupplierIngredient> supplierIngredients;
+
+	public Administration() {
+		System.out.println("In Ctor of " + getClass().getName());
+	}
+
+	public Administration(String name, String email, String password, AdminRoles role) {
+		super();
+		this.name = name;
+		this.email = email;
+		this.password = password;
+		this.role = role;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public AdminRoles getRole() {
+		return role;
+	}
+
+	public void setRole(AdminRoles role) {
+		this.role = role;
+	}
+
+	public List<Orders> getOrdersList() {
+		return ordersList;
+	}
+
+	public void setOrdersList(List<Orders> ordersList) {
+		this.ordersList = ordersList;
+	}
+
+	public List<OrderDetails> getOrderDetailsList() {
+		return orderDetailsList;
+	}
+
+	public void setOrderDetailsList(List<OrderDetails> orderDetailsList) {
+		this.orderDetailsList = orderDetailsList;
+	}
+
+	public Set<SupplierIngredient> getSupplier() {
+		return supplierIngredients;
+	}
+
+	public void setSupplier(Set<SupplierIngredient> supplierIngredients) {
+		this.supplierIngredients = supplierIngredients;
+	}
+
+	@Override
+	public String toString() {
+		return "Administration [name=" + name + ", email=" + email + ", password=" + password + ", role=" + role + "]";
+	}
+
+}

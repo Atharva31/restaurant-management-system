@@ -14,7 +14,7 @@ public class RestaurantTable extends BaseEntity{
 	
 	private int capacity;
 	
-	private String status;
+	private BookingStatus status;
 
 	public int getTable_no() {
 		return table_no;
@@ -40,20 +40,22 @@ public class RestaurantTable extends BaseEntity{
 		this.capacity = capacity;
 	}
 
-	public String getStatus() {
-		return Status;
+	
+
+	public BookingStatus getStatus() {
+		return status;
 	}
 
-	public void setStatus(String status) {
-		Status = status;
+	public void setStatus(BookingStatus status) {
+		this.status = status;
 	}
 
-	public RestaurantTable(int table_no, Administration waiter, int capacity, String status) {
+	public RestaurantTable(int table_no, Administration waiter, int capacity, BookingStatus status) {
 		super();
 		this.table_no = table_no;
 		this.waiter = waiter;
 		this.capacity = capacity;
-		Status = status;
+		this.status = status;
 	}
 
 	public RestaurantTable() {
