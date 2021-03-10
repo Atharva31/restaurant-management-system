@@ -1,6 +1,9 @@
 package com.app.pojos;
 
+import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.*;
 
@@ -19,14 +22,26 @@ public class Menu extends BaseEntity {
 	@JoinTable(name = "menu_ingredient", 
 	joinColumns = @JoinColumn(name = "menu_id"),
 	inverseJoinColumns = @JoinColumn(name = "ingredinet_id"))
-	private List<Ingredient> ingredients;
+	private List<Ingredient> ingredients= new ArrayList<>();
 	
 	@OneToMany(mappedBy = "menu")
 	private List<OrderDetails> orderDetails;
+	
+	@OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+	Set<Cart> menuCart = new HashSet<Cart>();
 
 	public Menu() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
+
+	
+	public Menu(String menuName, double price, MenuCategory category) {
+		super();
+		this.menuName = menuName;
+		this.price = price;
+		this.category = category;
+	}
+
 
 	public Menu(String menuName, double price, MenuCategory category, List<Ingredient> ingredients,
 			List<OrderDetails> orderDetails) {
@@ -77,6 +92,18 @@ public class Menu extends BaseEntity {
 	public void setOrderDetails(List<OrderDetails> orderDetails) {
 		this.orderDetails = orderDetails;
 	}
+	
+	
+
+	public Set<Cart> getMenuCart() {
+		return menuCart;
+	}
+
+
+	public void setMenuCart(Set<Cart> menuCart) {
+		this.menuCart = menuCart;
+	}
+
 
 	@Override
 	public String toString() {
