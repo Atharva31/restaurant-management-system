@@ -1,6 +1,8 @@
 package com.app.pojos;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.*;
 
@@ -23,6 +25,9 @@ public class Menu extends BaseEntity {
 	
 	@OneToMany(mappedBy = "menu")
 	private List<OrderDetails> orderDetails;
+	
+	@OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+	Set<Cart> menuCart = new HashSet<Cart>();
 
 	public Menu() {
 		System.out.println("In Ctor of " + getClass().getName());
