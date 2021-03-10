@@ -13,13 +13,19 @@ import com.app.pojos.Customer;
 public class CustomerServiceImpl implements IServiceCustomer {
 	
 	@Autowired
-	private ICustomerDao customerDao;
+	private ICustomerDao customerRepo;
 	
 	
 	@Override
 	public String registerCustomer(Customer customer) {
-		customerDao.save(customer);
+		customerRepo.save(customer);
 		return null;
+	}
+	
+	public Customer validateCustomer(String email,String password)
+	{
+		return customerRepo.validateCustomer(email, password).get();
+		
 	}
 
 }
