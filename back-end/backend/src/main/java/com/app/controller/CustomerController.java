@@ -28,10 +28,9 @@ public class CustomerController {
 	
 	
 	@PostMapping("/register")
-	public String registerCustomer(@RequestBody Customer customer) {
+	public ResponseEntity<?> registerCustomer(@RequestBody Customer customer) {
 		System.out.println("Customer is " + customer);
-		customerService.registerCustomer(customer);
-		return "Registered Customer Successfully";
+		return new ResponseEntity<>(customerService.registerCustomer(customer), HttpStatus.OK);
 	}
 	
 
