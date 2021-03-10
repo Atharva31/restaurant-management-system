@@ -1,5 +1,9 @@
 package com.app.service;
 
-public interface IServiceCustomer {
+import com.app.pojos.Customer;
 
+
+public interface IServiceCustomer  {
+	public Customer registerCustomer(Customer customer);
+	public Customer validateCustomer(String email,String password);
 }

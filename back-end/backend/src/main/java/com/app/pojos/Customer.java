@@ -3,7 +3,11 @@ package com.app.pojos;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
 
 @Entity
 @Table(name = "customers")
@@ -19,6 +23,7 @@ public class Customer extends BaseEntity {
 	private Address address;
 
 	@OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+
 	List<Orders> orders = new ArrayList<Orders>();
 
 	public Customer() {
