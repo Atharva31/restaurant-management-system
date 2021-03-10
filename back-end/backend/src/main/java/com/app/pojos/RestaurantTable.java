@@ -2,8 +2,12 @@ package com.app.pojos;
 
 
 import javax.persistence.Column;
+import javax.persistence.Entity;
 import javax.persistence.OneToOne;
+import javax.persistence.Table;
 
+@Entity
+@Table(name = "Restaurant_table")
 public class RestaurantTable extends BaseEntity{
 
 	@Column(unique = true)

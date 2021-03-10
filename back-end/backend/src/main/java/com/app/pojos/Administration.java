@@ -30,7 +30,7 @@ public class Administration extends BaseEntity {
 	}
 
 	public Administration(String name, String email, String password, AdminRoles role) {
-		super();
+		
 		this.name = name;
 		this.email = email;
 		this.password = password;
