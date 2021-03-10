@@ -1,5 +1,7 @@
 package com.app.service;
 
-public interface IServiceCustomer {
+import com.app.pojos.Customer;
 
+public interface IServiceCustomer {
+	public String registerCustomer(Customer customer);
 }
