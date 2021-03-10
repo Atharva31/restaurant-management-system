@@ -1,8 +1,14 @@
 package com.app.pojos;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.*;
+
+import org.hibernate.annotations.Proxy;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "menu_details")
@@ -15,18 +21,30 @@ public class Menu extends BaseEntity {
 	@Column(length = 20)
 	private MenuCategory category;
 	
-	@ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }) //mandatory
+	@ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST },fetch = FetchType.LAZY) //mandatory
 	@JoinTable(name = "menu_ingredient", 
 	joinColumns = @JoinColumn(name = "menu_id"),
 	inverseJoinColumns = @JoinColumn(name = "ingredinet_id"))
-	private List<Ingredient> ingredients;
+	
+   @JsonIgnore
+	private List<Ingredient> ingredients = new ArrayList<>();
 	
 	@OneToMany(mappedBy = "menu")
+	@JsonIgnore
 	private List<OrderDetails> orderDetails;
 
 	public Menu() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
+
+	
+	public Menu(String menuName, double price, MenuCategory category) {
+		super();
+		this.menuName = menuName;
+		this.price = price;
+		this.category = category;
+	}
+
 
 	public Menu(String menuName, double price, MenuCategory category, List<Ingredient> ingredients,
 			List<OrderDetails> orderDetails) {
