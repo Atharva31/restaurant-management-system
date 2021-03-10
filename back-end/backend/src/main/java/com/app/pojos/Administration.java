@@ -6,6 +6,7 @@ import java.util.Set;
 import javax.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "administration")
@@ -16,7 +17,6 @@ public class Administration extends BaseEntity {
 	@Column(length = 20, unique = true)
 	private String email;
 	@Column(length = 20, nullable = false)
-	@JsonIgnore
 	private String password;
 	@Enumerated(EnumType.STRING)
 	@Column(length = 20)
@@ -55,11 +55,12 @@ public class Administration extends BaseEntity {
 	public void setEmail(String email) {
 		this.email = email;
 	}
-
+	
+	@JsonIgnore
 	public String getPassword() {
 		return password;
 	}
-
+	@JsonProperty
 	public void setPassword(String password) {
 		this.password = password;
 	}

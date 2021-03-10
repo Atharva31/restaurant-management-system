@@ -27,9 +27,13 @@ public class AdminController {
 	    	  Administration a=adminService.validateAdmin(login.getEmail(), login.getPassword());
 	    	  System.out.println(a);
 	    	  return new ResponseEntity<>(new AdminResponseDTO<>(a.getId(),a.getName(), a.getEmail(),a.getRole()), HttpStatus.OK);
-	    	  
-	    	  
-	    	  
+	      }
+	      
+	      //Register Administration Person
+	      @PostMapping("/register")
+	      public ResponseEntity<?> registerAdmin(@RequestBody Administration admin){
+	    	  System.out.println("In Register Admin " + admin);
+	    	  return new ResponseEntity<>(adminService.registerAdmin(admin), HttpStatus.OK);
 	      }
 	 
 	

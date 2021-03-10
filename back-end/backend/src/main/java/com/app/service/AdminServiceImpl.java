@@ -5,6 +5,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.app.custom_excs.AdminHandlingException;
 import com.app.dao.IAdminDao;
 import com.app.pojos.Administration;
 
@@ -20,7 +21,18 @@ public class AdminServiceImpl implements IAdminService {
 		System.out.println(a);
 		return a;
 	}
-
+	@Override
+	public Administration registerAdmin(Administration admin) {
+		try {
+		adminRepo.save(admin);
+		return admin;
+		}catch(RuntimeException ex) {
+			throw new AdminHandlingException("Failed to Register Customer");
+		}
+		
+	}
+	
+	
 	
 	
 }
