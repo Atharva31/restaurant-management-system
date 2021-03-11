@@ -8,8 +8,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.app.custom_excs.MenuHandlingException;
-import com.app.dao.IIngredientDao;
+//import com.app.dao.IIngredientDao;
 import com.app.dao.IMenuDao;
 import com.app.dto.MenuDTO;
 import com.app.pojos.Ingredient;
@@ -34,18 +33,13 @@ public class MenuServiceImpl implements IMenuService {
 
 	@Override
 	public String addMenuDetails(MenuDTO menu) {
-		try {
-			Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
-			System.out.println("Menu Service Impl : "+getClass().getName());
-			
-			List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
-			boolean added = m.getIngredients().addAll(ingredients);
-//		menu.getIngredients().add(menu.)
-			menuDao.save(m);
-			return "menu added";
-		} catch(RuntimeException ex) {
-			throw new MenuHandlingException("Failed to Add Menu Item");
-		}
+		Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
+		System.out.println("Menu Service Impl : "+getClass().getName());
+		
+    	List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
+		boolean added = m.getIngredients().addAll(ingredients);
+		menuDao.save(m);
+		return "menu added";
 	}
 
 	@Override
