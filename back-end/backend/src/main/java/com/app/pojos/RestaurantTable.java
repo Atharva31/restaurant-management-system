@@ -3,6 +3,8 @@ package com.app.pojos;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -11,21 +13,22 @@ import javax.persistence.Table;
 public class RestaurantTable extends BaseEntity{
 
 	@Column(unique = true)
-	private int table_no;
+	private int tableNo;
 	
 	@OneToOne
 	private Administration waiter;
 	
 	private int capacity;
-	
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
 	private BookingStatus status;
 
-	public int getTable_no() {
-		return table_no;
+	public int getTableNo() {
+		return tableNo;
 	}
 
-	public void setTable_no(int table_no) {
-		this.table_no = table_no;
+	public void setTableNo(int tableNo) {
+		this.tableNo = tableNo;
 	}
 
 	public Administration getWaiter() {
@@ -54,9 +57,9 @@ public class RestaurantTable extends BaseEntity{
 		this.status = status;
 	}
 
-	public RestaurantTable(int table_no, Administration waiter, int capacity, BookingStatus status) {
+	public RestaurantTable(int tableNo, Administration waiter, int capacity, BookingStatus status) {
 		super();
-		this.table_no = table_no;
+		this.tableNo = tableNo;
 		this.waiter = waiter;
 		this.capacity = capacity;
 		this.status = status;
