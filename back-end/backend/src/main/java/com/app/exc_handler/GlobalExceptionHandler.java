@@ -8,6 +8,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import com.app.custom_excs.AdminHandlingException;
 import com.app.custom_excs.CustomerHandlingException;
+import com.app.custom_excs.MenuHandlingException;
 import com.app.dto.ErrorResponse;
 
 @ControllerAdvice
@@ -22,6 +23,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(AdminHandlingException.class)
 	public ResponseEntity<ErrorResponse> handleAdminHandlingException(AdminHandlingException e){
 		System.out.println("in handle Admin exc");
+		return new ResponseEntity<>(new ErrorResponse("Something Went Wrong", e.getMessage()),
+				 HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(MenuHandlingException.class)
+	public ResponseEntity<ErrorResponse> handleMenuHandlingException(MenuHandlingException e){
+		System.out.println("in handle Menu exc");
 		return new ResponseEntity<>(new ErrorResponse("Something Went Wrong", e.getMessage()),
 				 HttpStatus.BAD_REQUEST);
 	}
