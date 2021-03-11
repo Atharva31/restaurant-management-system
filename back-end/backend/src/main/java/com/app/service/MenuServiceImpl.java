@@ -20,9 +20,9 @@ public class MenuServiceImpl implements IMenuService {
 
 	@Autowired
 	private IMenuDao menuDao;
-	//Uncomment thisAfter Sunil Adds IIngredientDao
-//	@Autowired
-//	private IIngredientDao iDao;
+
+	@Autowired
+	private IIngredientDao iDao;
 	
 	@Override
 	public List<Menu> getAllMenus() {
@@ -35,9 +35,9 @@ public class MenuServiceImpl implements IMenuService {
 	public String addMenuDetails(MenuDTO menu) {
 		Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
 		System.out.println("Menu Service Impl : "+getClass().getName());
-		//Uncomment thisAfter Sunil Adds IIngredientDao
-//		List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
-//		boolean added = m.getIngredients().addAll(ingredients);
+		
+    	List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
+		boolean added = m.getIngredients().addAll(ingredients);
 		menuDao.save(m);
 		return "menu added";
 	}
