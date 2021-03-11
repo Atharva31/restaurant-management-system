@@ -8,7 +8,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-//import com.app.dao.IIngredientDao;
+import com.app.dao.IIngredientDao;
 import com.app.dao.IMenuDao;
 import com.app.dto.MenuDTO;
 import com.app.pojos.Ingredient;
@@ -28,7 +28,6 @@ public class MenuServiceImpl implements IMenuService {
 	public List<Menu> getAllMenus() {
 		System.out.println("Menu Service Impl : "+getClass().getName());
 		return menuDao.findAll();
-		//return menuDao.searchMenu().get();
 	}
 
 	@Override
