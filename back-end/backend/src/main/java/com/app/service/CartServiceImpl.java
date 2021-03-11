@@ -10,6 +10,7 @@ import com.app.dao.ICustomerDao;
 import com.app.dao.IMenuDao;
 import com.app.dto.CartDTO;
 import com.app.pojos.Cart;
+import com.app.pojos.CartPk;
 import com.app.pojos.Customer;
 import com.app.pojos.Menu;
 
@@ -33,5 +34,13 @@ public class CartServiceImpl implements ICartService {
 		cartRepo.save(new Cart(c, m, cartDto.getQty())); 
 		return "Added to cart";
 	}
+
+	@Override
+	public String deleteFromCart(int custId, int menuId) {
+		cartRepo.deleteById(new CartPk(custId, menuId));
+		return "Removed Item From Cart";
+	}
+	
+	
 
 }
