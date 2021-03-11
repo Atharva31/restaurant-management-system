@@ -22,17 +22,23 @@ public class OrderDetails extends BaseEntity {
 	@Column(length = 20)
 	private OrderDetailsStatus status;
 
+	 private int qty;
+	
 	public OrderDetails() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
 
-	public OrderDetails(Menu menu, Orders order, Administration chef, OrderDetailsStatus status) {
-		super();
+	
+
+	public OrderDetails(Menu menu, Orders order, Administration chef, OrderDetailsStatus status, int qty) {
 		this.menu = menu;
 		this.order = order;
 		this.chef = chef;
 		this.status = status;
+		this.qty = qty;
 	}
+
+
 
 	public Menu getMenu() {
 		return menu;
@@ -65,6 +71,20 @@ public class OrderDetails extends BaseEntity {
 	public void setStatus(OrderDetailsStatus status) {
 		this.status = status;
 	}
+	
+	
+
+	public int getQty() {
+		return qty;
+	}
+
+
+
+	public void setQty(int qty) {
+		this.qty = qty;
+	}
+
+
 
 	@Override
 	public String toString() {

@@ -27,13 +27,13 @@ public class Cart implements Serializable {
 	private Menu menu;
 
 	@Column(name = "quantity")
-	private double quantity;
+	private int quantity;
 	
 	public Cart() {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Cart(Customer customer, Menu menu, double quantity) {
+	public Cart(Customer customer, Menu menu, int quantity) {
 		super();
 		this.customer = customer;
 		this.menu = menu;
@@ -56,11 +56,11 @@ public class Cart implements Serializable {
 		this.menu = menu;
 	}
 
-	public double getQuantity() {
+	public int getQuantity() {
 		return quantity;
 	}
 
-	public void setQuantity(double quantity) {
+	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}
 	

@@ -23,6 +23,7 @@ public class CartController {
 	@PostMapping("/add")
 	public ResponseEntity<?> addToCart(@RequestBody CartDTO cartDto){
 		System.out.println("int add to Cart " + cartDto);
+		
 		return ResponseEntity.ok(cartService.addToCart(cartDto));
 	}
 	
