@@ -11,7 +11,7 @@ import com.app.pojos.Customer;
 
 @Service
 @Transactional
-public class CustomerServiceImpl implements IServiceCustomer {
+public class CustomerServiceImpl implements IServiceCustomer{
 	
 	@Autowired
 	private ICustomerDao customerRepo;
@@ -27,8 +27,10 @@ public class CustomerServiceImpl implements IServiceCustomer {
 		}
 	}
 	
+	@Override
 	public Customer validateCustomer(String email,String password)
 	{
+		   
 		return customerRepo.validateCustomer(email, password).get();
 		
 	}

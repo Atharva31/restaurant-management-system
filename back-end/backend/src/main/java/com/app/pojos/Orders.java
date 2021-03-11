@@ -1,6 +1,10 @@
 package com.app.pojos;
 
+import java.time.LocalDate;
+
 import javax.persistence.*;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 @Table(name = "orders")
@@ -22,19 +26,27 @@ public class Orders extends BaseEntity {
 	@Enumerated(EnumType.STRING)
 	@Column(name = "order_category", length = 20)
 	private OrderCategory category;
-
+	
+	@Column(name = "order_Date")
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	 private LocalDate date;
 	public Orders() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
 
-	public Orders(Administration waiter, Customer customer, double amount, OrderStatus status, OrderCategory category) {
-		super();
+	
+
+	public Orders(Administration waiter, Customer customer, double amount, OrderStatus status, OrderCategory category,
+			LocalDate date) {
 		this.waiter = waiter;
 		this.customer = customer;
 		this.amount = amount;
 		this.status = status;
 		this.category = category;
+		this.date = date;
 	}
+
+
 
 	public Administration getWaiter() {
 		return waiter;

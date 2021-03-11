@@ -16,6 +16,8 @@ public interface IMenuDao extends JpaRepository<Menu, Integer>{
 	@Query("select m from Menu m Join fetch m.ingredients ")
 	Optional<Menu> searchMenu();
 
+
+
 }
 
 

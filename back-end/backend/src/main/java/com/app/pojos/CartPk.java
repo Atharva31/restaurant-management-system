@@ -11,6 +11,16 @@ public class CartPk implements Serializable {
 
 	private int menu;
 
+	public CartPk() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public CartPk(int customer, int menu) {
+		super();
+		this.customer = customer;
+		this.menu = menu;
+	}
+
 	public int getCustomer() {
 		return customer;
 	}
@@ -51,6 +61,5 @@ public class CartPk implements Serializable {
 			return false;
 		return true;
 	}
-	
-	
+
 }
