@@ -101,6 +101,16 @@ public class Customer extends BaseEntity {
 	public void setOrders(List<Orders> orders) {
 		this.orders = orders;
 	}
+	
+	
+
+	public Set<Cart> getCustomerCart() {
+		return customerCart;
+	}
+
+	public void setCustomerCart(Set<Cart> customerCart) {
+		this.customerCart = customerCart;
+	}
 
 	@Override
 	public String toString() {
