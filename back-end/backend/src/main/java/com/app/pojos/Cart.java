@@ -3,30 +3,67 @@ package com.app.pojos;
 import java.io.Serializable;
 
 import javax.persistence.Column;
-import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.Id;
+import javax.persistence.IdClass;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.MapsId;
 import javax.persistence.Table;
 
 @Entity
 @Table(name = "cart")
+@IdClass(CartPk.class)
 public class Cart implements Serializable {
 
-	@EmbeddedId
-	private CartPk id;
-
-	@ManyToOne
-	@MapsId("customer_id") // This is the name of attr in CartPK class
-	@JoinColumn(name = "customer_id")
+	@Id
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "customer_id",referencedColumnName = "id")
 	private Customer customer;
 
-	@ManyToOne
-	@MapsId("menu_id") // This is the name of attr in CartPK class
-	@JoinColumn(name = "menu_id")
+	@Id
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "menu_id",referencedColumnName = "id")
 	private Menu menu;
 
 	@Column(name = "quantity")
 	private double quantity;
+	
+	public Cart() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public Cart(Customer customer, Menu menu, double quantity) {
+		super();
+		this.customer = customer;
+		this.menu = menu;
+		this.quantity = quantity;
+	}
+
+	public Customer getCustomer() {
+		return customer;
+	}
+
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
+	}
+
+	public Menu getMenu() {
+		return menu;
+	}
+
+	public void setMenu(Menu menu) {
+		this.menu = menu;
+	}
+
+	public double getQuantity() {
+		return quantity;
+	}
+
+	public void setQuantity(double quantity) {
+		this.quantity = quantity;
+	}
+	
+	
+
 }

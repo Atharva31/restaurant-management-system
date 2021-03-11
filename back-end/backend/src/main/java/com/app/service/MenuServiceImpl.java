@@ -28,7 +28,6 @@ public class MenuServiceImpl implements IMenuService {
 	public List<Menu> getAllMenus() {
 		System.out.println("Menu Service Impl : "+getClass().getName());
 		return menuDao.findAll();
-		//return menuDao.searchMenu().get();
 	}
 
 	@Override
@@ -36,9 +35,8 @@ public class MenuServiceImpl implements IMenuService {
 		Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
 		System.out.println("Menu Service Impl : "+getClass().getName());
 		
-		List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
+    	List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
 		boolean added = m.getIngredients().addAll(ingredients);
-//		menu.getIngredients().add(menu.)
 		menuDao.save(m);
 		return "menu added";
 	}

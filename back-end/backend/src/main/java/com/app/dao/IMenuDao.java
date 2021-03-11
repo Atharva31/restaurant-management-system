@@ -6,7 +6,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-
+import com.app.dto.MenuDTO;
 import com.app.pojos.Menu;
 
 public interface IMenuDao extends JpaRepository<Menu, Integer>{
