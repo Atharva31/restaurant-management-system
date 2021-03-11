@@ -8,7 +8,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.app.dao.IIngredientDao;
+//import com.app.dao.IIngredientDao;
 import com.app.dao.IMenuDao;
 import com.app.dto.MenuDTO;
 import com.app.pojos.Ingredient;
@@ -20,9 +20,9 @@ public class MenuServiceImpl implements IMenuService {
 
 	@Autowired
 	private IMenuDao menuDao;
-
-	@Autowired
-	private IIngredientDao iDao;
+	//Uncomment thisAfter Sunil Adds IIngredientDao
+//	@Autowired
+//	private IIngredientDao iDao;
 	
 	@Override
 	public List<Menu> getAllMenus() {
@@ -35,10 +35,9 @@ public class MenuServiceImpl implements IMenuService {
 	public String addMenuDetails(MenuDTO menu) {
 		Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
 		System.out.println("Menu Service Impl : "+getClass().getName());
-		
-		List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
-		boolean added = m.getIngredients().addAll(ingredients);
-//		menu.getIngredients().add(menu.)
+		//Uncomment thisAfter Sunil Adds IIngredientDao
+//		List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
+//		boolean added = m.getIngredients().addAll(ingredients);
 		menuDao.save(m);
 		return "menu added";
 	}
