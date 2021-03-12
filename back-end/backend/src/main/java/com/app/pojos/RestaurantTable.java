@@ -5,6 +5,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import javax.persistence.JoinColumn;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -16,13 +17,30 @@ public class RestaurantTable extends BaseEntity{
 	private int tableNo;
 	
 	@OneToOne
+	@JoinColumn(name = "waiter_id")
 	private Administration waiter;
+	
+	@JoinColumn(name = "customer_id")
+	@OneToOne
+	private Customer customer;
 	
 	private int capacity;
 	@Enumerated(EnumType.STRING)
 	@Column(length = 20)
 	private BookingStatus status;
 
+	public RestaurantTable(int tableNo, Administration waiter, int capacity, BookingStatus status) {
+		super();
+		this.tableNo = tableNo;
+		this.waiter = waiter;
+		this.capacity = capacity;
+		this.status = status;
+	}
+
+	public RestaurantTable() {
+		super();
+	}
+	
 	public int getTableNo() {
 		return tableNo;
 	}
@@ -57,17 +75,15 @@ public class RestaurantTable extends BaseEntity{
 		this.status = status;
 	}
 
-	public RestaurantTable(int tableNo, Administration waiter, int capacity, BookingStatus status) {
-		super();
-		this.tableNo = tableNo;
-		this.waiter = waiter;
-		this.capacity = capacity;
-		this.status = status;
+	
+	public Customer getCustomer() {
+		return customer;
 	}
 
-	public RestaurantTable() {
-		super();
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
 	}
+
 	
 	
 	

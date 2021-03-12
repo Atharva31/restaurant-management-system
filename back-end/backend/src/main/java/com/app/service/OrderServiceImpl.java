@@ -1,5 +1,6 @@
 package com.app.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,7 +51,7 @@ public class OrderServiceImpl implements IOrderService {
 		Administration waiter = tableRepo.findBytableNo(tableNo).getWaiter();
 		Administration chef = adminRepo.findById(chefId).get();
 		Customer customer = customerRepo.getOne(customerId);
-		Orders o = new Orders(waiter, customer, 0.0, OrderStatus.UNPAID , category);
+		Orders o = new Orders(waiter, customer, 0.0, OrderStatus.UNPAID , category,LocalDate.now());
 		orderRepo.save(o);
 		double amount = 0;
 		
@@ -66,7 +67,7 @@ public class OrderServiceImpl implements IOrderService {
 		for (Cart c : cart) {
 			Menu menu = menuList.get(menuList.indexOf(menuRepo.getOne(c.getMenu().getId())));
 			amount += c.getQuantity() * menu.getPrice();
-			orderDetailsRepo.save(new OrderDetails(menu, o, chef, OrderDetailsStatus.APPROVED));
+			orderDetailsRepo.save(new OrderDetails(menu, o, chef, OrderDetailsStatus.APPROVED,c.getQuantity()));
 		}
 		cartRepo.deleteCustomerCart(customerId);
 		o.setAmount(amount);		

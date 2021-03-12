@@ -5,7 +5,7 @@ import java.io.Serializable;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "supplier_ingredinet")
+@Table(name = "supplier_ingredient")
 public class SupplierIngredient implements Serializable {
 
 	@EmbeddedId
