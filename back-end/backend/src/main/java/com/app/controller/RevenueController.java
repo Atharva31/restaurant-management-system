@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.app.pojos.MonthlyRevenue;
 import com.app.service.IDailyRevenueService;
 import com.app.service.IMonthlyRevenueService;
+import com.app.service.IYearlyRevenueService;
 
 @RestController
 @RequestMapping("/revenue")
@@ -19,6 +20,7 @@ public class RevenueController {
 	private IDailyRevenueService dailyRevenueService;
 	@Autowired
 	private IMonthlyRevenueService monthlyRevenueService;
+	@Autowired IYearlyRevenueService yearlyRevenueService;
 	
 	@GetMapping("/daily")
 	public ResponseEntity<?> getTodaysRevenue(){
@@ -28,5 +30,10 @@ public class RevenueController {
 	@GetMapping("/monthly")
 	public ResponseEntity<?> getThisMonthRevenue(){
 		return new ResponseEntity<>(monthlyRevenueService.getThisMonthRevenue(), HttpStatus.OK);
+	}
+	
+	@GetMapping("/yearly")
+	public ResponseEntity<?> getThisYearRevenue(){
+		return new ResponseEntity<>(yearlyRevenueService.getThisYearRevenue(), HttpStatus.OK);
 	}
 }
