@@ -11,8 +11,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @Entity
 @Table(name = "administration")
 public class Administration extends BaseEntity {
-
+	
 	@Column(length = 20)
+	private String name;
+	@Column(length = 20, unique = true, nullable = false)
 	private String username;
 	@Column(length = 20, unique = true)
 	private String email;

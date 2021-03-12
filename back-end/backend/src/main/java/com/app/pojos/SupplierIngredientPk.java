@@ -7,9 +7,63 @@ import javax.persistence.*;
 @Embeddable
 public class SupplierIngredientPk implements Serializable {
 
-	@Column(name = "SUPPLIER_ID")
-	private int supplier_id;
+	
+	private int supplier;
 
-	@Column(name = "INGREDIENT_ID")
-	private int ingredient_id;
+	
+	private int ingredient;
+
+	public SupplierIngredientPk() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public SupplierIngredientPk(int supplier, int ingredient) {
+		super();
+		this.supplier = supplier;
+		this.ingredient = ingredient;
+	}
+
+	public int getSupplier() {
+		return supplier;
+	}
+
+	public void setSupplier(int supplier) {
+		this.supplier = supplier;
+	}
+
+	public int getIngredient() {
+		return ingredient;
+	}
+
+	public void setIngredient(int ingredient) {
+		this.ingredient = ingredient;
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ingredient;
+		result = prime * result + supplier;
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		SupplierIngredientPk other = (SupplierIngredientPk) obj;
+		if (ingredient != other.ingredient)
+			return false;
+		if (supplier != other.supplier)
+			return false;
+		return true;
+	}
+	
+	
+	
 }
