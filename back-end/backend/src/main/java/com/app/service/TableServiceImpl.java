@@ -3,6 +3,7 @@ package com.app.service;
 import java.util.List;
 
 import javax.transaction.Transactional;
+import javax.validation.constraints.Null;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,8 +12,10 @@ import com.app.dao.IAdminDao;
 import com.app.dao.ICustomerDao;
 import com.app.dao.IRestaurantTableDao;
 import com.app.dto.TableDTO;
+import com.app.pojos.Address;
 import com.app.pojos.Administration;
 import com.app.pojos.BookingStatus;
+import com.app.pojos.Customer;
 import com.app.pojos.RestaurantTable;
 
 @Service
@@ -51,5 +54,17 @@ public class TableServiceImpl implements ITableService{
 		t.setStatus(BookingStatus.BOOKED);
 		return "Table Booked by "+cDao.getOne(table.getCustomer_id()).getName();
 	}
+
+	@Override
+	public String deleteTable(int tableNo) {
+		tDao.delete(tDao.findBytableNo(tableNo));
+		return "Table No "+tableNo+" Deleted";
+	}
+
+	@Override
+	public List<RestaurantTable> getFreeTableList(BookingStatus status) {
+		System.out.println("in service get Table List With Status : "+status);
+		return tDao.findByStatus(status);
+	}	
 	
 }

@@ -9,6 +9,8 @@ import javax.persistence.JoinColumn;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "Restaurant_table")
 public class RestaurantTable extends BaseEntity{
@@ -18,10 +20,12 @@ public class RestaurantTable extends BaseEntity{
 	
 	@OneToOne
 	@JoinColumn(name = "waiter_id")
+	@JsonIgnore
 	private Administration waiter;
 	
 	@JoinColumn(name = "customer_id")
 	@OneToOne
+	@JsonIgnore
 	private Customer customer;
 	
 	private int capacity;
