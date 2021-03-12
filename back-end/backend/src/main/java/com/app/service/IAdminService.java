@@ -19,4 +19,6 @@ public interface IAdminService {
 	
 
 	String addStock(StockDTO s);
+
+	List<StockDTO> getAllStock();
 }
