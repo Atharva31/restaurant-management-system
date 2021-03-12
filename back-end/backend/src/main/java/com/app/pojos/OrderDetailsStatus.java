@@ -1,5 +1,5 @@
 package com.app.pojos;
 
 public enum OrderDetailsStatus {
-	APPROVED, SERVED, PREPARED
+	APPROVED, SERVED, PREPARED,CANCEL
 }

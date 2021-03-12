@@ -9,12 +9,14 @@ import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.app.config.JwtTokenUtil;
+import com.app.dto.StockDTO;
 import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.Administration;
@@ -46,7 +48,7 @@ public class AdminController {
 	    	  try {
 				authenticate(login.getUsername(), login.getPassword());
 			} catch (Exception e) {
-				// TODO Auto-generated catch block
+				
 				e.printStackTrace();
 			}
 
@@ -66,6 +68,26 @@ public class AdminController {
 	    	  newAdmin=new Administration(admin.getUsername(), admin.getEmail(),bcryptEncoder.encode(admin.getPassword()), admin.getRole());
 	    	  return new ResponseEntity<>(adminService.registerAdmin(newAdmin), HttpStatus.OK);
 	      }
+	      
+	     
+	     
+	      
+	      @GetMapping("/stocks")
+	      public ResponseEntity<?> getStock()
+	      {
+	    	  
+	    	  return new ResponseEntity<>(adminService.getAllStock(), HttpStatus.OK);
+	    	  
+	      }
+	      
+	      @PostMapping("/updatestock")
+	      public ResponseEntity<?> addStock(@RequestBody StockDTO stock)
+	      {
+	    	  
+	    	  return new ResponseEntity<>(adminService.addStock(stock), HttpStatus.OK);
+	    	  
+	      }
+	      
 	      
 	      
 

@@ -4,7 +4,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
 
 @Entity
 @Table(name = "ingredients")
@@ -14,9 +19,11 @@ public class Ingredient extends BaseEntity {
 	private String name;
 
 	@OneToMany(mappedBy = "supplier", cascade = CascadeType.ALL, orphanRemoval = true)
+	
 	Set<SupplierIngredient> supplier = new HashSet<SupplierIngredient>();
 
 	@ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, mappedBy = "ingredients")
+	
 	List<Menu> menu;
 
 	public Ingredient() {
