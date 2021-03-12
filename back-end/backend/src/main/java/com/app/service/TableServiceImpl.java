@@ -54,6 +54,16 @@ public class TableServiceImpl implements ITableService{
 		t.setStatus(BookingStatus.BOOKED);
 		return "Table Booked by "+cDao.getOne(table.getCustomer_id()).getName();
 	}
+	
+	@Override
+	public String freeTable(int tableNo) {
+		System.out.println("in service Free Table...");
+		RestaurantTable t = tDao.findBytableNo(tableNo);
+		
+		t.setStatus(BookingStatus.FREE);
+		tDao.removeCustomerFromTable(tableNo);
+		return "Table No: "+tableNo+" is FREE Now...";
+	}
 
 	@Override
 	public String deleteTable(int tableNo) {

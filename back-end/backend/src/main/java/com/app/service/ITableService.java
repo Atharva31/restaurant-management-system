@@ -14,7 +14,7 @@ public interface ITableService {
 
 	public String bookTable(TableDTO table);
 
-	
+	public String freeTable(int tableNo);
 
 	public String deleteTable(int tableNo);
 

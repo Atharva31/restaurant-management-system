@@ -17,8 +17,5 @@ public interface IRestaurantTableDao extends JpaRepository<RestaurantTable, Inte
 	@Query("update RestaurantTable t set t.customer=NULL where t.tableNo=:tableNo")
 	void removeCustomerFromTable(@Param("tableNo") int tableNo);
 	
-//	@Query("select t from RestaurantTable t where t.status=:")
-//	List<RestaurantTable> findAllFreeTable();
-	
 	List<RestaurantTable> findByStatus(BookingStatus status);
 }

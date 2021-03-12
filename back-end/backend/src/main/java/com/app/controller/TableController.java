@@ -54,7 +54,12 @@ public class TableController {
 		return new ResponseEntity<>(tService.bookTable(table),HttpStatus.OK);
 	}
 	
-	
+	@PutMapping("/free/{tableNo}")
+	ResponseEntity<?> freeTable(@PathVariable int tableNo)
+	{
+		System.out.println("in Free Table...");
+		return new ResponseEntity<>(tService.freeTable(tableNo),HttpStatus.OK);
+	}
 	
 	@DeleteMapping("/delete/{tableNo}")
 	ResponseEntity<?> deleteTable(@PathVariable int tableNo)
