@@ -32,4 +32,10 @@ public class CartController {
 		return new ResponseEntity<>(cartService.deleteFromCart(custId, menuId), HttpStatus.OK);
 	}
 	
+	@PostMapping("/update/{custId}/{menuId}/{qty}")
+	public ResponseEntity<?> updateCartQuanity(@PathVariable int custId, @PathVariable int menuId, @PathVariable int qty){
+		System.out.println("In Update Controller " + custId + " " + menuId + " " + qty);
+		return new ResponseEntity<>(cartService.updateCartQuanity(custId, menuId, qty), HttpStatus.OK);
+	}
+	
 }

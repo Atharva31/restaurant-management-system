@@ -40,6 +40,13 @@ public class CartServiceImpl implements ICartService {
 		cartRepo.deleteById(new CartPk(custId, menuId));
 		return "Removed Item From Cart";
 	}
+
+	@Override
+	public String updateCartQuanity(int custId, int menuId, int qty) {
+		System.out.println("In Update Service " + custId + " " + menuId + " " + qty);
+		cartRepo.save(new Cart(custRepo.getOne(custId), menuRepo.getOne(menuId), qty));
+		return "updated cart Quantity";
+	}
 	
 	
 

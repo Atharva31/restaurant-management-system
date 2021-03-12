@@ -5,5 +5,7 @@ public interface ICartService {
 	String addToCart(CartDTO cartDto);
 	
 	String deleteFromCart(int custId, int menuId);
+	
+	String updateCartQuanity(int custId, int menuId, int qty);
 }
 
