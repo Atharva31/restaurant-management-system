@@ -37,5 +37,5 @@ public class CartController {
 		System.out.println("In Update Controller " + custId + " " + menuId + " " + qty);
 		return new ResponseEntity<>(cartService.updateCartQuanity(custId, menuId, qty), HttpStatus.OK);
 	}
-	
+    
 }
