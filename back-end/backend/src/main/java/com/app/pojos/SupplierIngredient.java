@@ -6,21 +6,57 @@ import javax.persistence.*;
 
 @Entity
 @Table(name = "supplier_ingredient")
+@IdClass(SupplierIngredientPk.class)
 public class SupplierIngredient implements Serializable {
 
-	@EmbeddedId
-	private SupplierIngredientPk id;
-
-	@ManyToOne
-	@MapsId("supplier_id") // This is the name of attr in EmployerDeliveryAgentPK class
-	@JoinColumn(name = "SUPPLIER_ID")
+	@Id
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "supplier_id",referencedColumnName = "id")
 	private Administration supplier;
 
-	@ManyToOne
-	@MapsId("ingredient_id") // This is the name of attr in EmployerDeliveryAgentPK class
-	@JoinColumn(name = "INGREDIENT_ID")
+	@Id
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "ingredient_ID",referencedColumnName = "id")
 	private Ingredient ingredient;
 
 	@Column(name = "price")
 	private double price;
+	
+	public SupplierIngredient() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public SupplierIngredient(Administration supplier, Ingredient ingredient, double price) {
+		super();
+		this.supplier = supplier;
+		this.ingredient = ingredient;
+		this.price = price;
+	}
+
+	public Administration getSupplier() {
+		return supplier;
+	}
+
+	public void setSupplier(Administration supplier) {
+		this.supplier = supplier;
+	}
+
+	public Ingredient getIngredient() {
+		return ingredient;
+	}
+
+	public void setIngredient(Ingredient ingredient) {
+		this.ingredient = ingredient;
+	}
+
+	public double getPrice() {
+		return price;
+	}
+
+	public void setPrice(double price) {
+		this.price = price;
+	}
+	
+	
+	
 }

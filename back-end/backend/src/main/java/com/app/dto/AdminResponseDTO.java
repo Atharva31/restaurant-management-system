@@ -4,17 +4,17 @@ import com.app.pojos.AdminRoles;
 
 public class AdminResponseDTO<T> {
 	private int id;
-	private String name;
+	private String username;
 	private String email;
 	private AdminRoles role;
 	public AdminResponseDTO() {
 		// TODO Auto-generated constructor stub
 	}
 	public String getName() {
-		return name;
+		return username;
 	}
 	public void setName(String name) {
-		this.name = name;
+		this.username = name;
 	}
 	public String getEmail() {
 		return email;
@@ -34,7 +34,7 @@ public class AdminResponseDTO<T> {
 	public AdminResponseDTO(int id, String name, String email, AdminRoles role) {
 		super();
 		this.id = id;
-		this.name = name;
+		this.username = name;
 		this.email = email;
 		this.role = role;
 	}
@@ -44,7 +44,7 @@ public class AdminResponseDTO<T> {
 	
 	@Override
 	public String toString() {
-		return "AdminResponseDTO [name=" + name + ", email=" + email + ", role=" + role + "]";
+		return "AdminResponseDTO [name=" + username + ", email=" + email + ", role=" + role + "]";
 	}
 	
 	
