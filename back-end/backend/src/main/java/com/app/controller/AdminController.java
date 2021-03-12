@@ -3,13 +3,20 @@ package com.app.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.app.dto.AdminResponseDTO;
-import com.app.dto.LoginRequest;
+import com.app.config.JwtTokenUtil;
+import com.app.model.JwtRequest;
+import com.app.model.JwtResponse;
 import com.app.pojos.Administration;
 import com.app.service.IAdminService;
 
@@ -17,26 +24,60 @@ import com.app.service.IAdminService;
 @RequestMapping("/admin")
 public class AdminController {
 
+	@Autowired
+	private AuthenticationManager authenticationManager;
+
+	@Autowired
+	private JwtTokenUtil jwtTokenUtil;
 	 
 	      @Autowired
 	      private IAdminService adminService;
 	      
+	     
+
+	  	@Autowired
+	  	private PasswordEncoder bcryptEncoder;
+	      
 	      
 	      
 	      @PostMapping("/login")
-	      public ResponseEntity<?> validateAdmin( @RequestBody LoginRequest login)
+	      public ResponseEntity<?> validateAdmin( @RequestBody JwtRequest login)
 	      {
-	    	  Administration a=adminService.validateAdmin(login.getEmail(), login.getPassword());
-	    	  System.out.println(a);
-	    	  return new ResponseEntity<>(new AdminResponseDTO<>(a.getId(),a.getName(), a.getEmail(),a.getRole()), HttpStatus.OK);
+	    	  try {
+				authenticate(login.getUsername(), login.getPassword());
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+	  		final UserDetails userDetails = adminService
+	  				.loadUserByUsername(login.getUsername());
+
+	  		final String token = jwtTokenUtil.generateToken(userDetails);
+
+	  		return ResponseEntity.ok(new JwtResponse(token));
 	      }
 	      
 	      //Register Administration Person
 	      @PostMapping("/register")
 	      public ResponseEntity<?> registerAdmin(@RequestBody Administration admin){
 	    	  System.out.println("In Register Admin " + admin);
-	    	  return new ResponseEntity<>(adminService.registerAdmin(admin), HttpStatus.OK);
+	    	  Administration newAdmin=new Administration();
+	    	  newAdmin=new Administration(admin.getUsername(), admin.getEmail(),bcryptEncoder.encode(admin.getPassword()), admin.getRole());
+	    	  return new ResponseEntity<>(adminService.registerAdmin(newAdmin), HttpStatus.OK);
 	      }
+	      
+	      
+
+	  	private void authenticate(String username, String password) throws Exception {
+	  		try {
+	  			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+	  		} catch (DisabledException e) {
+	  			throw new Exception("USER_DISABLED", e);
+	  		} catch (BadCredentialsException e) {
+	  			throw new Exception("INVALID_CREDENTIALS", e);
+	  		}
+	  	}
 	 
 	
 	 
