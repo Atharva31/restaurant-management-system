@@ -13,10 +13,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Administration extends BaseEntity {
 
 	@Column(length = 20)
-	private String name;
+	private String username;
 	@Column(length = 20, unique = true)
 	private String email;
-	@Column(length = 20, nullable = false)
+	@Column(nullable = false)
 	private String password;
 	@Enumerated(EnumType.STRING)
 	@Column(length = 20)
@@ -34,18 +34,21 @@ public class Administration extends BaseEntity {
 
 	public Administration(String name, String email, String password, AdminRoles role) {
 		
-		this.name = name;
+		this.username = name;
 		this.email = email;
 		this.password = password;
 		this.role = role;
 	}
 
-	public String getName() {
-		return name;
+	
+
+
+	public String getUsername() {
+		return username;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setUsername(String username) {
+		this.username = username;
 	}
 
 	public String getEmail() {
@@ -99,7 +102,7 @@ public class Administration extends BaseEntity {
 
 	@Override
 	public String toString() {
-		return "Administration [name=" + name + ", email=" + email + ", password=" + password + ", role=" + role + "]";
+		return "Administration [name=" + username + ", email=" + email + ", password=" + password + ", role=" + role + "]";
 	}
 
 }
