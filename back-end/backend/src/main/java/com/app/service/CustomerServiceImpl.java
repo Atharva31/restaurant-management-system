@@ -13,8 +13,12 @@ import org.springframework.stereotype.Service;
 import com.app.custom_excs.CustomerHandlingException;
 import com.app.dao.ICustomerDao;
 import com.app.dao.IOrderDao;
+import com.app.dao.IRestaurantTableDao;
+import com.app.pojos.BookingStatus;
 import com.app.pojos.Customer;
 import com.app.pojos.OrderStatus;
+
+import ch.qos.logback.classic.db.names.TableName;
 
 @Service
 @Transactional
@@ -25,6 +29,8 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 	private ICustomerDao customerRepo;
 	@Autowired
 	private IOrderDao orderRepo;
+	@Autowired
+	private IRestaurantTableDao restaurantTableRepo;
 
 	@Override
 	public Customer registerCustomer(Customer customer) {
@@ -56,6 +62,7 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 	@Override
 	public String payBill(int custId) {
 		orderRepo.changeOrderStatus(customerRepo.getOne(custId), OrderStatus.PAID);
+		restaurantTableRepo.changeTableStatus(customerRepo.getOne(custId), BookingStatus.FREE);
 		return "Successfully Paid the bill";
 	}
 	
