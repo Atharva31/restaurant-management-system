@@ -1,8 +1,11 @@
 package com.app.service;
 
+import java.util.List;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
+import com.app.dto.StockDTO;
 import com.app.pojos.Administration;
 
 public interface IAdminService {
@@ -12,4 +15,10 @@ public interface IAdminService {
 	public Administration registerAdmin(Administration admin);
 
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException;
+
+	
+
+	String addStock(StockDTO s);
+
+	List<StockDTO> getAllStock();
 }

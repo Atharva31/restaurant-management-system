@@ -73,5 +73,29 @@ public class OrderServiceImpl implements IOrderService {
 		o.setAmount(amount);		
 		return "Order Placed Successfully";
 	}
+	
+	@Override
+	public String cancelOrder(int id)
+	{
+		
+		Orders order=orderRepo.findByCustomer(id).get();
+		
+		 OrderDetails details=orderDetailsRepo.findByOrderId(order.getId()).get();
+		 
+		 if(details.getStatus()!=OrderDetailsStatus.PREPARED)
+		 {
+			 details.setStatus(OrderDetailsStatus.CANCEL);
+			 return "Order cancelled successfully";
+		 }
+		 
+		 
+		 return "could not cancel order";
+		  
+		 
+		 
+		
+		
+		
+	}
 
 }

@@ -16,11 +16,13 @@ import javax.persistence.Table;
 public class Customer extends BaseEntity {
 	@Column(length = 20)
 	private String name;
+	@Column(length = 20,unique = true)
+	private String username;
 	@Column(length = 20)
 	private String contact;
 	@Column(length = 20, unique = true)
 	private String email;
-	@Column(length = 20, nullable = false)
+	@Column(nullable = false)
 	private String password;
 	private Address address;
 
@@ -30,29 +32,29 @@ public class Customer extends BaseEntity {
 
 	@OneToMany(mappedBy = "menu", cascade = CascadeType.ALL)
 	private Set<Cart> customerCart = new HashSet<Cart>();
-	
+
 	public Customer() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
-
-	public Customer(String name, String contact, String email, String password, Address address, List<Orders> orders) {
-		super();
+	
+	public Customer(String name, String username, String contact, String email, String password, Address address) {
 		this.name = name;
-		this.contact = contact;
-		this.email = email;
-		this.password = password;
-		this.address = address;
-		this.orders = orders;
-	}
-
-	public Customer(String name, String contact, String email, String password, Address address) {
-		super();
-		this.name = name;
+		this.username = username;
 		this.contact = contact;
 		this.email = email;
 		this.password = password;
 		this.address = address;
 	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	
 
 	public String getName() {
 		return name;
@@ -101,8 +103,6 @@ public class Customer extends BaseEntity {
 	public void setOrders(List<Orders> orders) {
 		this.orders = orders;
 	}
-	
-	
 
 	public Set<Cart> getCustomerCart() {
 		return customerCart;
