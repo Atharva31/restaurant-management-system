@@ -10,4 +10,5 @@ public interface IServiceCustomer  {
 	public Customer registerCustomer(Customer customer);
 	public Customer validateCustomer(String email,String password);
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException;
+	public String payBill(int custId);
 }
