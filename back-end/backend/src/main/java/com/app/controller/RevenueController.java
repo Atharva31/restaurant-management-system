@@ -36,4 +36,10 @@ public class RevenueController {
 	public ResponseEntity<?> getThisYearRevenue(){
 		return new ResponseEntity<>(yearlyRevenueService.getThisYearRevenue(), HttpStatus.OK);
 	}
+	
+	@GetMapping("/weekly")
+	public ResponseEntity<?> getWeeklyRevenue(){
+		return new ResponseEntity<>(dailyRevenueService.getWeeklyRevenue(), HttpStatus.OK);
+	}
+	
 }

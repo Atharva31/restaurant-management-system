@@ -1,6 +1,7 @@
 package com.app.service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import javax.transaction.Transactional;
 
@@ -21,5 +22,15 @@ public class DailyRevenueServiceImpl implements IDailyRevenueService {
 	public DailyRevenue getTodaysRevenue() {
 		return dailyRevenueRepo.findByDate(LocalDate.now());
 	}
+
+	@Override
+	public List<DailyRevenue> getWeeklyRevenue() {
+		int day = LocalDate.now().getDayOfWeek().getValue();
+		LocalDate start = LocalDate.now().minusDays(day-1);
+		LocalDate end = LocalDate.now().plusDays(7 - day);
+		return dailyRevenueRepo.findByDateBetween(start, end);
+	}
+	
+	
 
 }
