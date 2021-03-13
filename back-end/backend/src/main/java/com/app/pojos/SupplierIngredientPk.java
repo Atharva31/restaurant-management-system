@@ -2,7 +2,7 @@ package com.app.pojos;
 
 import java.io.Serializable;
 
-import javax.persistence.*;
+import javax.persistence.Embeddable;
 
 @Embeddable
 public class SupplierIngredientPk implements Serializable {
@@ -15,12 +15,6 @@ public class SupplierIngredientPk implements Serializable {
 
 	public SupplierIngredientPk() {
 		// TODO Auto-generated constructor stub
-	}
-
-	public SupplierIngredientPk(int supplier, int ingredient) {
-		super();
-		this.supplier = supplier;
-		this.ingredient = ingredient;
 	}
 
 	public int getSupplier() {
@@ -39,30 +33,17 @@ public class SupplierIngredientPk implements Serializable {
 		this.ingredient = ingredient;
 	}
 
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ingredient;
-		result = prime * result + supplier;
-		return result;
+	public SupplierIngredientPk(int supplier, int ingredient) {
+		this.supplier = supplier;
+		this.ingredient = ingredient;
 	}
 
 	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		SupplierIngredientPk other = (SupplierIngredientPk) obj;
-		if (ingredient != other.ingredient)
-			return false;
-		if (supplier != other.supplier)
-			return false;
-		return true;
+	public String toString() {
+		return "SupplierIngredientPk [supplier=" + supplier + ", ingredient=" + ingredient + "]";
 	}
+
+	
 	
 	
 	

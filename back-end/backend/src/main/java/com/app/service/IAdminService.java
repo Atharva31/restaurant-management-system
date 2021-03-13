@@ -6,6 +6,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import com.app.dto.StockDTO;
+import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
 
 public interface IAdminService {
@@ -21,4 +22,6 @@ public interface IAdminService {
 	String addStock(StockDTO s);
 
 	List<StockDTO> getAllStock();
+	
+	public List<Administration> getAll(AdminRoles role);
 }

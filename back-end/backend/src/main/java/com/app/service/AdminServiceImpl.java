@@ -18,6 +18,7 @@ import com.app.dao.IIngredientDao;
 import com.app.dao.IStockDao;
 import com.app.dto.IngredientDTO;
 import com.app.dto.StockDTO;
+import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
 import com.app.pojos.Ingredient;
 import com.app.pojos.Stock;
@@ -74,25 +75,24 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 		return stocks;
 
 	}
-     
-	
-	
-	
-	
+
 	@Override
 	public String addStock(StockDTO s) {
-		
-		Stock stock=stockRepo.getOne(s.getId());
+
+		Stock stock = stockRepo.getOne(s.getId());
 		try {
-			stock.setQty(s.getQty()+stock.getQty());
+			stock.setQty(s.getQty() + stock.getQty());
 			stockRepo.save(stock);
 			return "Stock updated successfully";
 		} catch (Exception e) {
 			return "fail to add stock";
 		}
-		
-		
-		
+
+	}
+	
+	public List<Administration> getAll(AdminRoles role)
+	{
+		return adminRepo.findAllByRole(role);
 	}
 
 	@Override
@@ -104,5 +104,8 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 		return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
 				new ArrayList<>());
 	}
+	
+	
+	
 
 }

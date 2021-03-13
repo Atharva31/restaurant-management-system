@@ -1,11 +1,13 @@
 package com.app.dao;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
 
 public interface IAdminDao extends JpaRepository<Administration, Integer>  {
@@ -15,8 +17,6 @@ public interface IAdminDao extends JpaRepository<Administration, Integer>  {
 
 	 Administration findByUsername(String username);
 	 
-	 @Query("select a from Administration a where a.id=:id")
-	 Optional<Administration> getSupplier(@Param("id") int id);
 	 
-	
+	 List<Administration> findAllByRole(AdminRoles role);	
 }
