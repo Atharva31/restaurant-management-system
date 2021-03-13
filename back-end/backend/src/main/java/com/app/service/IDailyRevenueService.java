@@ -7,5 +7,5 @@ import com.app.pojos.DailyRevenue;
 public interface IDailyRevenueService {
 	DailyRevenue getTodaysRevenue();
 	
-	List<DailyRevenue> getWeeklyRevenue();
+	double getWeeklyRevenue();
 }

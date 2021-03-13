@@ -24,11 +24,16 @@ public class DailyRevenueServiceImpl implements IDailyRevenueService {
 	}
 
 	@Override
-	public List<DailyRevenue> getWeeklyRevenue() {
+	public double getWeeklyRevenue() {
 		int day = LocalDate.now().getDayOfWeek().getValue();
 		LocalDate start = LocalDate.now().minusDays(day-1);
 		LocalDate end = LocalDate.now().plusDays(7 - day);
-		return dailyRevenueRepo.findByDateBetween(start, end);
+		 List<DailyRevenue> weekly = dailyRevenueRepo.findByDateBetween(start, end);
+		 double amount = 0;
+		 for(DailyRevenue d : weekly) {
+			 amount += d.getAmount();
+		 }
+		 return amount;
 	}
 	
 	
