@@ -2,7 +2,7 @@ package com.app.dto;
 
 import com.app.pojos.AdminRoles;
 
-public class AdminResponseDTO<T> {
+public class AdminResponseDTO {
 	private int id;
 	private String username;
 	private String email;

@@ -1,5 +1,8 @@
 package com.app.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.app.config.JwtTokenUtil;
+import com.app.dto.AdminResponseDTO;
 import com.app.dto.StockDTO;
 import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
+import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
 import com.app.service.IAdminService;
 
@@ -86,6 +91,44 @@ public class AdminController {
 	    	  
 	    	  return new ResponseEntity<>(adminService.addStock(stock), HttpStatus.OK);
 	    	  
+	      }
+	      
+	      @GetMapping("supplier")
+	      public ResponseEntity<?> getAllWaiters()
+	      {
+	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
+		    	
+	    	  List<Administration> a= adminService.getAll(AdminRoles.SUPPLIER);
+                 for (Administration administration : a) {
+				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
+				}
+	    	  
+	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
+	      }
+	      
+	      @GetMapping("waiters")
+	      public ResponseEntity<?> getAllSuppliers()
+	      {
+	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
+		    	
+	    	  List<Administration> a= adminService.getAll(AdminRoles.WAITER);
+                 for (Administration administration : a) {
+				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
+				}
+	    	  
+	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
+	      }
+	      @GetMapping("chefs")
+	      public ResponseEntity<?> getAllChefs()
+	      {
+	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
+		    	
+	    	  List<Administration> a= adminService.getAll(AdminRoles.CHEF);
+                 for (Administration administration : a) {
+				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
+				}
+	    	  
+	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
 	      }
 	      
 	      
