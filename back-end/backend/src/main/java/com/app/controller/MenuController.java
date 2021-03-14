@@ -19,7 +19,7 @@ import com.app.pojos.Menu;
 import com.app.service.IMenuService;
 
 @RestController
-@RequestMapping("/menus")
+@RequestMapping("/menu")
 public class MenuController {
 	
 	@Autowired
@@ -30,7 +30,7 @@ public class MenuController {
 	}
 	
 	//API
-	@GetMapping
+	@GetMapping("/getall")
 	public ResponseEntity<?> listAllMenus(){
 		System.out.println("In List of All Menus");
 		//invoke service layer method --
@@ -48,7 +48,7 @@ public class MenuController {
 		return new ResponseEntity<>(menuService.addMenuDetails(menu), HttpStatus.OK);
 	}
 	
-	@PutMapping("/{menuId}")
+	@PutMapping("/update/{menuId}")
 	public ResponseEntity<?> updateMenu(@PathVariable int menuId, @RequestBody Menu m)
 	{
 		System.out.println("in update menu "+menuId+" "+m);
@@ -57,7 +57,7 @@ public class MenuController {
 			
 	}
 	
-	@GetMapping("/{menuId}")
+	@GetMapping("/getmenu/{menuId}")
 	public ResponseEntity<?> getMenuDetails(@PathVariable int menuId)
 	{
 		System.out.println("in get menu "+menuId);
