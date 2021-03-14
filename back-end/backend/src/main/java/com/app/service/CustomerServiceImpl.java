@@ -12,7 +12,9 @@ import org.springframework.stereotype.Service;
 
 import com.app.custom_excs.CustomerHandlingException;
 import com.app.dao.ICustomerDao;
+import com.app.dao.IFeedBackDao;
 import com.app.pojos.Customer;
+import com.app.pojos.Feedback;
 
 @Service
 @Transactional
@@ -21,6 +23,9 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 
 	@Autowired
 	private ICustomerDao customerRepo;
+	
+	@Autowired
+	private IFeedBackDao feedBackRepo;
 
 	@Override
 	public Customer registerCustomer(Customer customer) {
@@ -38,7 +43,20 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 		return customerRepo.validateCustomer(email, password).get();
 
 	}
-
+ 
+	
+	 public String addFeedBack(Feedback feedback)
+	 {
+		 
+		 try {
+			feedBackRepo.save(feedback);
+			 return "feedback saved ";
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			return "falied to five feedback";
+		}
+	 }
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		Customer user = customerRepo.findByUsername(username);

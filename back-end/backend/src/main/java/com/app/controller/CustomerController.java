@@ -18,6 +18,7 @@ import com.app.config.JwtTokenUtil;
 import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.Customer;
+import com.app.pojos.Feedback;
 import com.app.service.IServiceCustomer;
 
 @RestController
@@ -65,6 +66,12 @@ public class CustomerController {
 	  		final String token = jwtTokenUtil.generateToken(userDetails);
 
 	  		return ResponseEntity.ok(new JwtResponse(token));
+	}
+	
+	@PostMapping("/feedback")
+	public ResponseEntity<?> addFeedBack(@RequestBody Feedback feedback)
+	{
+		return new ResponseEntity<>(customerService.addFeedBack(feedback),HttpStatus.OK);
 	}
 	
 	
