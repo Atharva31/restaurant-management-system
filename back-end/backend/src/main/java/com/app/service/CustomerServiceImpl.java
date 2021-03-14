@@ -13,7 +13,9 @@ import org.springframework.stereotype.Service;
 import com.app.custom_excs.CustomerHandlingException;
 import com.app.dao.ICustomerDao;
 import com.app.dao.IFeedBackDao;
+import com.app.dao.IOrderDao;
 import com.app.pojos.Customer;
+import com.app.pojos.OrderStatus;
 import com.app.pojos.Feedback;
 
 @Service
@@ -23,6 +25,9 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 
 	@Autowired
 	private ICustomerDao customerRepo;
+	
+	@Autowired
+	private IOrderDao orderRepo;
 	
 	@Autowired
 	private IFeedBackDao feedBackRepo;
@@ -65,6 +70,11 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 		}
 		return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
 				new ArrayList<>());
+	}
+	@Override
+	public String payBill(int custId) {
+		orderRepo.changeOrderStatus(customerRepo.getOne(custId), OrderStatus.PAID);
+		return "Successfully Paid the bill";
 	}
 
 }

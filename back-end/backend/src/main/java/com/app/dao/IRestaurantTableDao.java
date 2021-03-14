@@ -18,4 +18,6 @@ public interface IRestaurantTableDao extends JpaRepository<RestaurantTable, Inte
 	void removeCustomerFromTable(@Param("tableNo") int tableNo);
 	
 	List<RestaurantTable> findByStatus(BookingStatus status);
+	
+	RestaurantTable findByTableNo(int tableNo);
 }
