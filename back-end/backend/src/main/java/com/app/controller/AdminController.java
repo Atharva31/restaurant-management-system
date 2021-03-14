@@ -13,7 +13,9 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +27,7 @@ import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
+import com.app.pojos.Customer;
 import com.app.service.IAdminService;
 
 @RestController
@@ -122,6 +125,17 @@ public class AdminController {
 		return new ResponseEntity<>(waiters, HttpStatus.OK);
 	}
 
+	@GetMapping("/get/{adminId}")
+	public ResponseEntity<?> getAdminDetails(@PathVariable int adminId){
+		return new ResponseEntity<>(adminService.getAdminDetails(adminId).get(), HttpStatus.OK);
+	}
+	
+	@PutMapping("/update/{adminId}")
+	public ResponseEntity<?> updateAdminDetails(@PathVariable int adminId, @RequestBody Administration a){
+		System.out.println("in update Administration "+adminId+" "+a);
+		return new ResponseEntity<>(adminService.updateAdminDetails(adminId, a), HttpStatus.OK);
+	}
+	
 	private void authenticate(String username, String password) throws Exception {
 		try {
 			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));

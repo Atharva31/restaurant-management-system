@@ -2,6 +2,7 @@ package com.app.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.transaction.Transactional;
 
@@ -10,6 +11,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.app.custom_excs.AdminHandlingException;
@@ -20,6 +22,7 @@ import com.app.dto.IngredientDTO;
 import com.app.dto.StockDTO;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
+import com.app.pojos.Customer;
 import com.app.pojos.Ingredient;
 import com.app.pojos.Stock;
 
@@ -36,6 +39,9 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 
 	@Autowired
 	private IIngredientDao ingredientService;
+	
+	@Autowired
+	private PasswordEncoder bcryptEncoder;
 
 	@Override
 	public Administration validateAdmin(String email, String password) {
@@ -104,8 +110,27 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 		return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
 				new ArrayList<>());
 	}
-	
-	
-	
+
+	@Override
+	public Optional<Administration> getAdminDetails(int adminId) {
+		System.out.println("In Administration service , adminId : "+adminId);	
+		return adminRepo.findById(adminId);
+	}
+
+	@Override
+	public String updateAdminDetails(int adminId, Administration a) {
+		System.out.println("Administration Service Impl : "+getClass().getName());
+		Administration admin = adminRepo.getOne(adminId);
+		
+		admin.setName(a.getName());
+		admin.setEmail(a.getEmail());
+		admin.setUsername(a.getUsername());
+		admin.setRole(a.getRole());
+		admin.setPassword(bcryptEncoder.encode(a.getPassword()));  
+	//	System.out.println("Before: "+a.getPassword()+" After: "+bcryptEncoder.encode(a.getPassword()));
+		System.out.println("Here " + admin);
+		adminRepo.save(admin);
+		return "updated successfully";
+	}
 
 }

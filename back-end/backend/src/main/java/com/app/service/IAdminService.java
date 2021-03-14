@@ -1,6 +1,7 @@
 package com.app.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -24,4 +25,8 @@ public interface IAdminService {
 	List<StockDTO> getAllStock();
 	
 	public List<Administration> getAll(AdminRoles role);
+
+	public Optional<Administration> getAdminDetails(int adminId);
+
+	public String updateAdminDetails(int adminId, Administration a);
 }

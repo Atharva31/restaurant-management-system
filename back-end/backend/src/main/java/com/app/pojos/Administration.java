@@ -42,8 +42,14 @@ public class Administration extends BaseEntity {
 		this.role = role;
 	}
 
-	
 
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
 
 	public String getUsername() {
 		return username;
@@ -78,6 +84,7 @@ public class Administration extends BaseEntity {
 		this.role = role;
 	}
 
+	@JsonIgnore
 	public List<Orders> getOrdersList() {
 		return ordersList;
 	}
@@ -86,6 +93,7 @@ public class Administration extends BaseEntity {
 		this.ordersList = ordersList;
 	}
 
+	@JsonIgnore
 	public List<OrderDetails> getOrderDetailsList() {
 		return orderDetailsList;
 	}
@@ -94,6 +102,7 @@ public class Administration extends BaseEntity {
 		this.orderDetailsList = orderDetailsList;
 	}
 
+	@JsonIgnore
 	public Set<SupplierIngredient> getSupplier() {
 		return supplierIngredients;
 	}
