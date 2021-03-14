@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -92,5 +93,19 @@ public class CustomerController {
 	public ResponseEntity<?> payBill(@PathVariable int custId){
 		return new ResponseEntity<>(customerService.payBill(custId), HttpStatus.OK);
 	}
+	
+	@GetMapping("/get/{custId}")
+	public ResponseEntity<?> getCustomerDetails(@PathVariable int custId){
+		return new ResponseEntity<>(customerService.getCustomerDetails(custId).get(), HttpStatus.OK);
+	}
 
+	@PutMapping("/update/{custId}")
+	public ResponseEntity<?> updateCustomer(@PathVariable int custId, @RequestBody Customer c){
+		System.out.println("in update Customer "+custId+" "+c);
+		return new ResponseEntity<>(customerService.updateCustomerDetails(custId, c), HttpStatus.OK);
+	}
+	
 }
+
+
+

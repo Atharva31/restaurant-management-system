@@ -1,6 +1,7 @@
 package com.app.service;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 import javax.transaction.Transactional;
 
@@ -17,10 +18,8 @@ import com.app.dao.IOrderDao;
 import com.app.dao.IRestaurantTableDao;
 import com.app.pojos.BookingStatus;
 import com.app.pojos.Customer;
-import com.app.pojos.OrderStatus;
 import com.app.pojos.Feedback;
-
-import ch.qos.logback.classic.db.names.TableName;
+import com.app.pojos.OrderStatus;
 
 @Service
 @Transactional
@@ -82,6 +81,27 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 		orderRepo.changeOrderStatus(customerRepo.getOne(custId), OrderStatus.PAID);
 		restaurantTableRepo.changeTableStatus(customerRepo.getOne(custId), BookingStatus.FREE);
 		return "Successfully Paid the bill";
+	}
+
+	@Override
+	public Optional<Customer> getCustomerDetails(int custId) {
+		System.out.println("In customer service , custId : "+custId);	
+		return customerRepo.findById(custId);
+	}
+
+	@Override
+	public String updateCustomerDetails(int custId, Customer c) {
+		System.out.println("Customer Service Impl : "+getClass().getName());
+		Customer customer = customerRepo.getOne(custId);
+		
+		customer.setName(c.getName());
+		customer.setEmail(c.getEmail());
+		customer.setContact(c.getContact());
+		customer.setUsername(c.getUsername());
+		customer.setPassword(c.getPassword());
+		System.out.println("Here " + customer);
+		customerRepo.save(customer);
+		return "Updated successfully";
 	}
 
 }

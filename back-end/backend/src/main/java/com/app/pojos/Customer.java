@@ -11,6 +11,8 @@ import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "customers")
 public class Customer extends BaseEntity {
@@ -95,7 +97,8 @@ public class Customer extends BaseEntity {
 	public void setAddress(Address address) {
 		this.address = address;
 	}
-
+    
+	@JsonIgnore
 	public List<Orders> getOrders() {
 		return orders;
 	}
@@ -103,7 +106,7 @@ public class Customer extends BaseEntity {
 	public void setOrders(List<Orders> orders) {
 		this.orders = orders;
 	}
-
+	@JsonIgnore
 	public Set<Cart> getCustomerCart() {
 		return customerCart;
 	}
