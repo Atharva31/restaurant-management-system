@@ -8,6 +8,6 @@ import com.app.pojos.Ingredient;
 
 public interface IIngredientDao extends JpaRepository<Ingredient, Integer>{
 
-	List<Ingredient> findByNameIn(List<String> ingredientNames);
+	List<Ingredient> findByNameIn(List<String> list);
 
 }

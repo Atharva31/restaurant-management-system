@@ -1,10 +1,14 @@
 package com.app.pojos;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "ingredients")
@@ -16,8 +20,9 @@ public class Ingredient extends BaseEntity {
 	@OneToMany(mappedBy = "supplier", cascade = CascadeType.ALL, orphanRemoval = true)
 	Set<SupplierIngredient> supplier = new HashSet<SupplierIngredient>();
 
-	@ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, mappedBy = "ingredients")
-	List<Menu> menu;
+	
+	@ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, mappedBy = "ingredients",fetch = FetchType.LAZY)
+	List<Menu> menu = new ArrayList<>();
 
 	public Ingredient() {
 		System.out.println("In Ctor of " + getClass().getName());
@@ -29,6 +34,12 @@ public class Ingredient extends BaseEntity {
 		this.supplier = supplier;
 		this.menu = menu;
 	}
+	public Ingredient(String name, List<Menu> menu) {
+		super();
+		this.name = name;
+		this.menu = menu;
+	}
+	
 
 	public String getName() {
 		return name;
@@ -38,18 +49,19 @@ public class Ingredient extends BaseEntity {
 		this.name = name;
 	}
 
+	@JsonIgnore
 	public Set<SupplierIngredient> getSupplier() {
 		return supplier;
 	}
-
+	@JsonIgnore
 	public void setSupplier(Set<SupplierIngredient> supplier) {
 		this.supplier = supplier;
 	}
-
+	@JsonIgnore
 	public List<Menu> getMenu() {
 		return menu;
 	}
-
+	@JsonIgnore
 	public void setMenu(List<Menu> menu) {
 		this.menu = menu;
 	}
