@@ -36,116 +36,100 @@ public class AdminController {
 
 	@Autowired
 	private JwtTokenUtil jwtTokenUtil;
-	 
-	      @Autowired
-	      private IAdminService adminService;
-	      
-	     
 
-	  	@Autowired
-	  	private PasswordEncoder bcryptEncoder;
-	      
-	      
-	      
-	      @PostMapping("/login")
-	      public ResponseEntity<?> validateAdmin( @RequestBody JwtRequest login)
-	      {
-	    	  try {
-				authenticate(login.getUsername(), login.getPassword());
-			} catch (Exception e) {
-				
-				e.printStackTrace();
-			}
+	@Autowired
+	private IAdminService adminService;
 
-	  		final UserDetails userDetails = adminService
-	  				.loadUserByUsername(login.getUsername());
+	@Autowired
+	private PasswordEncoder bcryptEncoder;
 
-	  		final String token = jwtTokenUtil.generateToken(userDetails);
+	@PostMapping("/login")
+	public ResponseEntity<?> validateAdmin(@RequestBody JwtRequest login) {
+		try {
+			authenticate(login.getUsername(), login.getPassword());
+		} catch (Exception e) {
 
-	  		return ResponseEntity.ok(new JwtResponse(token));
-	      }
-	      
-	      //Register Administration Person
-	      @PostMapping("/register")
-	      public ResponseEntity<?> registerAdmin(@RequestBody Administration admin){
-	    	  System.out.println("In Register Admin " + admin);
-	    	  Administration newAdmin=new Administration();
-	    	  newAdmin=new Administration(admin.getUsername(), admin.getEmail(),bcryptEncoder.encode(admin.getPassword()), admin.getRole());
-	    	  return new ResponseEntity<>(adminService.registerAdmin(newAdmin), HttpStatus.OK);
-	      }
-	      
-	     
-	     
-	      
-	      @GetMapping("/stocks")
-	      public ResponseEntity<?> getStock()
-	      {
-	    	  
-	    	  return new ResponseEntity<>(adminService.getAllStock(), HttpStatus.OK);
-	    	  
-	      }
-	      
-	      @PostMapping("/updatestock")
-	      public ResponseEntity<?> addStock(@RequestBody StockDTO stock)
-	      {
-	    	  
-	    	  return new ResponseEntity<>(adminService.addStock(stock), HttpStatus.OK);
-	    	  
-	      }
-	      
-	      @GetMapping("supplier")
-	      public ResponseEntity<?> getAllWaiters()
-	      {
-	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
-		    	
-	    	  List<Administration> a= adminService.getAll(AdminRoles.SUPPLIER);
-                 for (Administration administration : a) {
-				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
-				}
-	    	  
-	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
-	      }
-	      
-	      @GetMapping("waiters")
-	      public ResponseEntity<?> getAllSuppliers()
-	      {
-	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
-		    	
-	    	  List<Administration> a= adminService.getAll(AdminRoles.WAITER);
-                 for (Administration administration : a) {
-				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
-				}
-	    	  
-	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
-	      }
-	      @GetMapping("chefs")
-	      public ResponseEntity<?> getAllChefs()
-	      {
-	    	  List<AdminResponseDTO> waiters=new ArrayList<AdminResponseDTO>();
-		    	
-	    	  List<Administration> a= adminService.getAll(AdminRoles.CHEF);
-                 for (Administration administration : a) {
-				      waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(), administration.getEmail(), administration.getRole()));	
-				}
-	    	  
-	    	  return new ResponseEntity<>(waiters,HttpStatus.OK);
-	      }
-	      
-	      
-	      
+			e.printStackTrace();
+		}
 
-	  	private void authenticate(String username, String password) throws Exception {
-	  		try {
-	  			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-	  		} catch (DisabledException e) {
-	  			throw new Exception("USER_DISABLED", e);
-	  		} catch (BadCredentialsException e) {
-	  			throw new Exception("INVALID_CREDENTIALS", e);
-	  		}
-	  	}
-	 
-	
-	 
-	
-	
+		final UserDetails userDetails = adminService.loadUserByUsername(login.getUsername());
+
+		final String token = jwtTokenUtil.generateToken(userDetails);
+
+		return ResponseEntity.ok(new JwtResponse(token));
+	}
+
+	// Register Administration Person
+	@PostMapping("/register")
+	public ResponseEntity<?> registerAdmin(@RequestBody Administration admin) {
+		System.out.println("In Register Admin " + admin);
+		Administration newAdmin = new Administration();
+		newAdmin = new Administration(admin.getUsername(), admin.getEmail(), bcryptEncoder.encode(admin.getPassword()),
+				admin.getRole());
+		return new ResponseEntity<>(adminService.registerAdmin(newAdmin), HttpStatus.OK);
+	}
+
+	@GetMapping("/stocks")
+	public ResponseEntity<?> getStock() {
+
+		return new ResponseEntity<>(adminService.getAllStock(), HttpStatus.OK);
+
+	}
+
+	@PostMapping("/updatestock")
+	public ResponseEntity<?> addStock(@RequestBody StockDTO stock) {
+
+		return new ResponseEntity<>(adminService.addStock(stock), HttpStatus.OK);
+
+	}
+
+	@GetMapping("suppliers")
+	public ResponseEntity<?> getAllWaiters() {
+		List<AdminResponseDTO> waiters = new ArrayList<AdminResponseDTO>();
+
+		List<Administration> a = adminService.getAll(AdminRoles.SUPPLIER);
+		for (Administration administration : a) {
+			waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(),
+					administration.getEmail(), administration.getRole()));
+		}
+
+		return new ResponseEntity<>(waiters, HttpStatus.OK);
+	}
+
+	@GetMapping("waiters")
+	public ResponseEntity<?> getAllSuppliers() {
+		List<AdminResponseDTO> waiters = new ArrayList<AdminResponseDTO>();
+
+		List<Administration> a = adminService.getAll(AdminRoles.WAITER);
+		for (Administration administration : a) {
+			waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(),
+					administration.getEmail(), administration.getRole()));
+		}
+
+		return new ResponseEntity<>(waiters, HttpStatus.OK);
+	}
+
+	@GetMapping("chefs")
+	public ResponseEntity<?> getAllChefs() {
+		List<AdminResponseDTO> waiters = new ArrayList<AdminResponseDTO>();
+
+		List<Administration> a = adminService.getAll(AdminRoles.CHEF);
+		for (Administration administration : a) {
+			waiters.add(new AdminResponseDTO(administration.getId(), administration.getUsername(),
+					administration.getEmail(), administration.getRole()));
+		}
+
+		return new ResponseEntity<>(waiters, HttpStatus.OK);
+	}
+
+	private void authenticate(String username, String password) throws Exception {
+		try {
+			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+		} catch (DisabledException e) {
+			throw new Exception("USER_DISABLED", e);
+		} catch (BadCredentialsException e) {
+			throw new Exception("INVALID_CREDENTIALS", e);
+		}
+	}
+
 }

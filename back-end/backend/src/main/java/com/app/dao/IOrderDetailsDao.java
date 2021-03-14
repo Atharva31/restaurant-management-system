@@ -1,5 +1,6 @@
 package com.app.dao;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,7 +16,10 @@ public interface IOrderDetailsDao extends JpaRepository<OrderDetails, Integer> {
 
 	
 	@Query("select o from OrderDetails o where o.order.id=:id")
-	Optional<OrderDetails> findByOrderId(@Param("id") int id);
+	List<OrderDetails> findByOrderId(@Param("id") int id);
+	
+	@Query("select o from OrderDetails o where o.chef.id=:id")
+	List<OrderDetails> findByChefId(@Param("id") int id);
 	
 	@Modifying
 	@Query("update OrderDetails o set o.status=:stat where o.order=:ord")
