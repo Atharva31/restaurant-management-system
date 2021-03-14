@@ -7,6 +7,8 @@ import java.util.Set;
 
 import javax.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "menu_details")
 public class Menu extends BaseEntity {
@@ -77,29 +79,30 @@ public class Menu extends BaseEntity {
 		this.category = category;
 	}
 
+	@JsonIgnore
 	public List<Ingredient> getIngredients() {
 		return ingredients;
 	}
-
+	@JsonIgnore
 	public void setIngredients(List<Ingredient> ingredients) {
 		this.ingredients = ingredients;
 	}
-
+	@JsonIgnore
 	public List<OrderDetails> getOrderDetails() {
 		return orderDetails;
 	}
-
+	@JsonIgnore
 	public void setOrderDetails(List<OrderDetails> orderDetails) {
 		this.orderDetails = orderDetails;
 	}
 	
 	
-
+	@JsonIgnore
 	public Set<Cart> getMenuCart() {
 		return menuCart;
 	}
 
-
+	@JsonIgnore
 	public void setMenuCart(Set<Cart> menuCart) {
 		this.menuCart = menuCart;
 	}

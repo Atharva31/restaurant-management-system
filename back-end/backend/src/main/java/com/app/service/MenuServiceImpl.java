@@ -19,43 +19,43 @@ import com.app.pojos.Menu;
 public class MenuServiceImpl implements IMenuService {
 
 	@Autowired
-	private IMenuDao menuDao;
+	private IMenuDao menuRepo;
 
 	@Autowired
-	private IIngredientDao iDao;
+	private IIngredientDao ingredientRepo;
 	
 	@Override
 	public List<Menu> getAllMenus() {
 		System.out.println("Menu Service Impl : "+getClass().getName());
-		return menuDao.findAll();
+		return menuRepo.findAll();
 	}
 
 	@Override
 	public String addMenuDetails(MenuDTO menu) {
 		Menu m = new Menu(menu.getMenuName(), menu.getPrice(), menu.getCategory());
-		System.out.println("Menu Service Impl : "+getClass().getName());
-		
-    	List<Ingredient> ingredients = iDao.findByNameIn(menu.getIngredientNames());
-		boolean added = m.getIngredients().addAll(ingredients);
-		menuDao.save(m);
-		return "menu added";
+		for(int i : menu.getIngredientId()) {
+			m.getIngredients().add(ingredientRepo.getOne(i));
+		}
+		menuRepo.save(m);
+		return "Menu Added Successfully";
 	}
 
 	@Override
-	public Menu updateMenuDetails(int menuId, Menu mn) {
+	public String updateMenuDetails(int menuId, Menu m) {
 		System.out.println("Menu Service Impl : "+getClass().getName());
-		Optional<Menu> m = menuDao.findById(menuId);
-		Menu menu = m.get();
-		menu.setMenuName(mn.getMenuName());
-		menu.setCategory(mn.getCategory());
-		menu.setPrice(mn.getPrice());
-		return menu;
+		Menu menu = menuRepo.getOne(menuId);
+		menu.setMenuName(m.getMenuName());
+		menu.setCategory(m.getCategory());
+		menu.setPrice(m.getPrice());
+		System.out.println("Here " + menu);
+		menuRepo.save(menu);
+		return "Updated " + m.getMenuName() + " successfully";
 	}
 
 	@Override
 	public Optional<Menu> getMenuById(int menuId) {
 		System.out.println("Menu Service Impl : "+getClass().getName());
-		return menuDao.findById(menuId);
+		return menuRepo.findById(menuId);
 	}
 	
 	

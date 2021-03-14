@@ -12,7 +12,7 @@ public interface IMenuService {
 	
 	public String addMenuDetails(MenuDTO menu);
 
-	public Menu updateMenuDetails(int menuId, Menu m);
+	public String updateMenuDetails(int menuId, Menu m);
 
 	public Optional<Menu> getMenuById(int menuId);
 }

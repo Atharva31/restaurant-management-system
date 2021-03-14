@@ -3,6 +3,7 @@ package com.app.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,6 +18,8 @@ public class OrderController {
 
 	@Autowired
 	private IOrderService orderService;
+	
+	
 
 	@PostMapping("/add")
 	public ResponseEntity<?> addOrder(@RequestBody OrderDTO orderDto) {
@@ -24,4 +27,15 @@ public class OrderController {
 		return new ResponseEntity<>(orderService.addOrder(orderDto.getTableNo(), orderDto.getChefId(),
 				orderDto.getCustomerId(), orderDto.getCategory()), HttpStatus.OK);
 	}
+	
+	@PostMapping("/cancel/{customerId}")
+	public ResponseEntity<?> cancelOrder(@PathVariable int customerId)
+	{
+		
+		System.out.println("in cancel order "+customerId);
+		return new ResponseEntity<>(orderService.cancelOrder(customerId), HttpStatus.OK);
+	}
+	
+	
+	
 }

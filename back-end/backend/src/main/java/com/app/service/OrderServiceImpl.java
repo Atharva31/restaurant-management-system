@@ -16,7 +16,6 @@ import com.app.dao.IMenuDao;
 import com.app.dao.IOrderDao;
 import com.app.dao.IOrderDetailsDao;
 import com.app.dao.IRestaurantTableDao;
-import com.app.dto.CartDTO;
 import com.app.pojos.Administration;
 import com.app.pojos.Cart;
 import com.app.pojos.Customer;
@@ -73,5 +72,54 @@ public class OrderServiceImpl implements IOrderService {
 		o.setAmount(amount);		
 		return "Order Placed Successfully";
 	}
+	
+	@Override
+	public String cancelOrder(int id)
+	{
+		boolean flag=false; 
+		Orders order=orderRepo.findByCustomer(id).get();
+		
+		List<OrderDetails> details=orderDetailsRepo.findByOrderId(order.getId());
+		 
+		for (OrderDetails orderDetails : details) {
+		
+			if(orderDetails.getStatus()!=OrderDetailsStatus.PREPARED)
+			 {
+				orderDetails.setStatus(OrderDetailsStatus.CANCEL);
+				flag=true;
+			 }
+		}
+		if(flag==true)
+		{
+			 return "Order cancelled successfully";
+		}
+		 
+		 
+		 
+		 return "could not cancel order";
+	}
 
+	@Override
+	public String preparedOrder(int id) {
+		List<OrderDetails> details=orderDetailsRepo.findByChefId(id);
+		
+		Orders order=details.get(1).getOrder();
+		
+		 
+		if(order.getStatus().equals(OrderStatus.PAID))
+		{
+			for (OrderDetails orderDetails : details) {
+			
+				orderDetails.setStatus(OrderDetailsStatus.PREPARED);
+				orderDetailsRepo.save(orderDetails);
+			}
+			
+			
+		 return "Order status changed to prepared";
+		}
+		
+		return "Order status could not change";
+	}
+        
+	
 }
