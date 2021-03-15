@@ -7,9 +7,32 @@ public class AdminResponseDTO {
 	private String username;
 	private String email;
 	private AdminRoles role;
+	private String token;
 	public AdminResponseDTO() {
 		// TODO Auto-generated constructor stub
 	}
+	
+	
+	public String getUsername() {
+		return username;
+	}
+
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+
+	public String getToken() {
+		return token;
+	}
+
+
+	public void setToken(String token) {
+		this.token = token;
+	}
+
+
 	public String getName() {
 		return username;
 	}
@@ -37,6 +60,15 @@ public class AdminResponseDTO {
 		this.username = name;
 		this.email = email;
 		this.role = role;
+	}
+	
+	
+	public AdminResponseDTO(int id, String username, String email, AdminRoles role, String token) {
+		this.id = id;
+		this.username = username;
+		this.email = email;
+		this.role = role;
+		this.token = token;
 	}
 	public void setRole(AdminRoles role) {
 		this.role = role;

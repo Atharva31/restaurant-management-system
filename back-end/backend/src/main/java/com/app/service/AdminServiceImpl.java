@@ -44,8 +44,8 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 	private PasswordEncoder bcryptEncoder;
 
 	@Override
-	public Administration validateAdmin(String email, String password) {
-		Administration a = adminRepo.validateAdmin(email, password).get();
+	public Administration validateAdmin(String username, String password) {
+		Administration a = adminRepo.findByUsername(username);
 		System.out.println(a);
 		return a;
 	}

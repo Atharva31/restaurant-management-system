@@ -12,6 +12,7 @@ import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,11 +28,11 @@ import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
-import com.app.pojos.Customer;
 import com.app.service.IAdminService;
 
 @RestController
 @RequestMapping("/admin")
+@CrossOrigin
 public class AdminController {
 
 	@Autowired
@@ -57,9 +58,11 @@ public class AdminController {
 
 		final UserDetails userDetails = adminService.loadUserByUsername(login.getUsername());
 
+		Administration a = adminService.validateAdmin(login.getUsername(), bcryptEncoder.encode(login.getPassword()));
+		System.out.println(a);
 		final String token = jwtTokenUtil.generateToken(userDetails);
 
-		return ResponseEntity.ok(new JwtResponse(token));
+		return ResponseEntity.ok(new AdminResponseDTO(a.getId(), a.getUsername(), a.getEmail(), a.getRole(), token));
 	}
 
 	// Register Administration Person
@@ -67,8 +70,8 @@ public class AdminController {
 	public ResponseEntity<?> registerAdmin(@RequestBody Administration admin) {
 		System.out.println("In Register Admin " + admin);
 		Administration newAdmin = new Administration();
-		newAdmin = new Administration(admin.getUsername(), admin.getEmail(), bcryptEncoder.encode(admin.getPassword()),
-				admin.getRole());
+		newAdmin = new Administration(admin.getName(), admin.getUsername(), admin.getEmail(),
+				bcryptEncoder.encode(admin.getPassword()), admin.getRole());
 		return new ResponseEntity<>(adminService.registerAdmin(newAdmin), HttpStatus.OK);
 	}
 
@@ -126,16 +129,16 @@ public class AdminController {
 	}
 
 	@GetMapping("/get/{adminId}")
-	public ResponseEntity<?> getAdminDetails(@PathVariable int adminId){
+	public ResponseEntity<?> getAdminDetails(@PathVariable int adminId) {
 		return new ResponseEntity<>(adminService.getAdminDetails(adminId).get(), HttpStatus.OK);
 	}
-	
+
 	@PutMapping("/update/{adminId}")
-	public ResponseEntity<?> updateAdminDetails(@PathVariable int adminId, @RequestBody Administration a){
-		System.out.println("in update Administration "+adminId+" "+a);
+	public ResponseEntity<?> updateAdminDetails(@PathVariable int adminId, @RequestBody Administration a) {
+		System.out.println("in update Administration " + adminId + " " + a);
 		return new ResponseEntity<>(adminService.updateAdminDetails(adminId, a), HttpStatus.OK);
 	}
-	
+
 	private void authenticate(String username, String password) throws Exception {
 		try {
 			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));

@@ -33,6 +33,18 @@ public class Administration extends BaseEntity {
 	public Administration() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
+	
+	
+
+	public Administration(String name, String username, String email, String password, AdminRoles role) {
+		this.name = name;
+		this.username = username;
+		this.email = email;
+		this.password = password;
+		this.role = role;
+	}
+
+
 
 	public Administration(String name, String email, String password, AdminRoles role) {
 		
