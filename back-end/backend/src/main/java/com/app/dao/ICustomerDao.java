@@ -12,8 +12,8 @@ public interface ICustomerDao extends JpaRepository<Customer, Integer> {
 
 //	   Optional<Customer> findByEmailAndPassword(String email,String password);
 
-	@Query("select c from Customer c left outer join fetch c.orders where c.email=:em and c.password=:pw")
-	Optional<Customer> validateCustomer(@Param("em") String email, @Param("pw") String password);
+	@Query("select c from Customer c left outer join fetch c.orders where c.id=:id")
+	Optional<Customer> getAllOrder(@Param("id") int id);
 
 	Customer findByUsername(String username);
 }

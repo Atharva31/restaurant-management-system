@@ -17,10 +17,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.app.config.JwtTokenUtil;
+import com.app.dto.OrderResponseDTO;
 import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.Customer;
 import com.app.pojos.Feedback;
+import com.app.service.IOrderService;
 import com.app.service.IServiceCustomer;
 
 @RestController
@@ -31,7 +33,7 @@ public class CustomerController {
 		System.out.println("In ctor of " + getClass().getClass().getName());
 
 	}
-	
+
 	@Autowired
 	private AuthenticationManager authenticationManager;
 
@@ -44,6 +46,9 @@ public class CustomerController {
 	@Autowired
 	private JwtTokenUtil jwtTokenUtil;
 
+	@Autowired
+	private IOrderService orderService;
+
 	@PostMapping("/register")
 	public ResponseEntity<?> registerCustomer(@RequestBody Customer customer) {
 		System.out.println("Customer is " + customer);
@@ -55,28 +60,30 @@ public class CustomerController {
 
 	@PostMapping("/login")
 	public ResponseEntity<?> validateCustomer(@RequestBody JwtRequest login) {
-		 try {
-				authenticate(login.getUsername(), login.getPassword());
-			} catch (Exception e) {
-				
-				e.printStackTrace();
-			}
+		try {
+			authenticate(login.getUsername(), login.getPassword());
+		} catch (Exception e) {
 
-	  		final UserDetails userDetails = customerService
-	  				.loadUserByUsername(login.getUsername());
+			e.printStackTrace();
+		}
 
-	  		final String token = jwtTokenUtil.generateToken(userDetails);
+		final UserDetails userDetails = customerService.loadUserByUsername(login.getUsername());
 
-	  		return ResponseEntity.ok(new JwtResponse(token));
+		final String token = jwtTokenUtil.generateToken(userDetails);
+
+		return ResponseEntity.ok(new JwtResponse(token));
 	}
-	
+
 	@PostMapping("/feedback")
-	public ResponseEntity<?> addFeedBack(@RequestBody Feedback feedback)
-	{
-		return new ResponseEntity<>(customerService.addFeedBack(feedback),HttpStatus.OK);
+	public ResponseEntity<?> addFeedBack(@RequestBody Feedback feedback) {
+		return new ResponseEntity<>(customerService.addFeedBack(feedback), HttpStatus.OK);
 	}
-	
-	
+
+	@GetMapping("/getallorders/{custId}")
+	public ResponseEntity<?> getAllOrders(@PathVariable int custId) {
+                  OrderResponseDTO or=new OrderResponseDTO(orderService.getAllOrders(custId));
+		 return new ResponseEntity<>(or,HttpStatus.OK);
+	}
 
 	private void authenticate(String username, String password) throws Exception {
 		try {
@@ -87,9 +94,9 @@ public class CustomerController {
 			throw new Exception("INVALID_CREDENTIALS", e);
 		}
 	}
-	
+
 	@GetMapping("/paybill/{custId}")
-	public ResponseEntity<?> payBill(@PathVariable int custId){
+	public ResponseEntity<?> payBill(@PathVariable int custId) {
 		return new ResponseEntity<>(customerService.payBill(custId), HttpStatus.OK);
 	}
 

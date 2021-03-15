@@ -6,18 +6,20 @@ import javax.persistence.*;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "orders")
 public class Orders extends BaseEntity {
-	
-	@ManyToOne
+
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "waiter_id")
 	private Administration waiter;
-	
+
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name="customer_id")
+	@JoinColumn(name = "customer_id")
 	private Customer customer;
-	
+
 	@Column(scale = 2)
 	private double amount;
 	@Enumerated(EnumType.STRING)
@@ -26,15 +28,14 @@ public class Orders extends BaseEntity {
 	@Enumerated(EnumType.STRING)
 	@Column(name = "order_category", length = 20)
 	private OrderCategory category;
-	
+
 	@Column(name = "order_Date")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
-	 private LocalDate date;
+	private LocalDate date;
+
 	public Orders() {
 		System.out.println("In Ctor of " + getClass().getName());
 	}
-
-	
 
 	public Orders(Administration waiter, Customer customer, double amount, OrderStatus status, OrderCategory category,
 			LocalDate date) {
@@ -46,8 +47,7 @@ public class Orders extends BaseEntity {
 		this.date = date;
 	}
 
-
-
+	@JsonIgnore
 	public Administration getWaiter() {
 		return waiter;
 	}
@@ -55,7 +55,7 @@ public class Orders extends BaseEntity {
 	public void setWaiter(Administration waiter) {
 		this.waiter = waiter;
 	}
-
+	@JsonIgnore
 	public Customer getCustomer() {
 		return customer;
 	}
