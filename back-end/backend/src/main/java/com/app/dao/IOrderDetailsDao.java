@@ -24,4 +24,8 @@ public interface IOrderDetailsDao extends JpaRepository<OrderDetails, Integer> {
 	@Modifying
 	@Query("update OrderDetails o set o.status=:stat where o.order=:ord")
 	void changOrderDetailsStatus(@Param("ord") Orders order, @Param("stat") OrderDetailsStatus status);
+	
+	@Query("select o from OrderDetails o where o.order=:ord and o.status=:stat")
+	List<OrderDetails> getPreparedOrders(@Param("ord") Orders order, @Param("stat") OrderDetailsStatus status);
+	
 }

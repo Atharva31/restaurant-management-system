@@ -3,6 +3,7 @@ package com.app.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,5 +30,10 @@ public class WaiterController {
 	@PostMapping("/order/{orderId}")
 	public ResponseEntity<?> changeStatusToServed(@PathVariable int orderId){
 		return new ResponseEntity<>(orderDetailsService.changeOrderDetailStatus(orderId), HttpStatus.OK);
+	}
+	
+	@GetMapping("/getorder/{waiterId}")
+	public ResponseEntity<?> getPreparedOrders(@PathVariable int waiterId){
+		return new ResponseEntity<>(waiterService.getPreparedOrders(waiterId),HttpStatus.OK);
 	}
 }
