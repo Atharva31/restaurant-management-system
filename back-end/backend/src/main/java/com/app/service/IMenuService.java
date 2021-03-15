@@ -15,4 +15,5 @@ public interface IMenuService {
 	public String updateMenuDetails(int menuId, Menu m);
 
 	public Optional<Menu> getMenuById(int menuId);
+	public Menu getAllIngredients(int menuId);
 }

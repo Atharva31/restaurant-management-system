@@ -23,6 +23,8 @@ import com.app.model.JwtResponse;
 import com.app.pojos.Customer;
 import com.app.pojos.Feedback;
 import com.app.service.IServiceCustomer;
+import com.app.service.IOrderService;
+import com.app.dto.OrderResponseDTO;
 
 @RestController
 @RequestMapping("/customer")
@@ -44,6 +46,9 @@ public class CustomerController {
 
 	@Autowired
 	private JwtTokenUtil jwtTokenUtil;
+	
+	@Autowired
+	private IOrderService orderService;
 
 	@PostMapping("/register")
 	public ResponseEntity<?> registerCustomer(@RequestBody Customer customer) {
@@ -77,7 +82,11 @@ public class CustomerController {
 		return new ResponseEntity<>(customerService.addFeedBack(feedback),HttpStatus.OK);
 	}
 	
-	
+	@GetMapping("/getallorders/{custId}")
+	public ResponseEntity<?> getAllOrders(@PathVariable int custId) {
+                  OrderResponseDTO or=new OrderResponseDTO(orderService.getAllOrders(custId));
+		 return new ResponseEntity<>(or,HttpStatus.OK);
+	}
 
 	private void authenticate(String username, String password) throws Exception {
 		try {

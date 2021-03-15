@@ -29,7 +29,7 @@ import com.app.pojos.Orders;
 @Service
 @Transactional
 public class OrderServiceImpl implements IOrderService {
-	
+
 	@Autowired
 	private IRestaurantTableDao tableRepo;
 	@Autowired
@@ -44,82 +44,76 @@ public class OrderServiceImpl implements IOrderService {
 	private IOrderDetailsDao orderDetailsRepo;
 	@Autowired
 	private IMenuDao menuRepo;
-	
+
 	@Override
-	public String addOrder(int tableNo, int chefId,int customerId, OrderCategory category) {
+	public String addOrder(int tableNo, int chefId, int customerId, OrderCategory category) {
 		Administration waiter = tableRepo.findBytableNo(tableNo).getWaiter();
 		Administration chef = adminRepo.findById(chefId).get();
 		Customer customer = customerRepo.getOne(customerId);
-		Orders o = new Orders(waiter, customer, 0.0, OrderStatus.UNPAID , category,LocalDate.now());
+		Orders o = new Orders(waiter, customer, 0.0, OrderStatus.UNPAID, category, LocalDate.now());
 		orderRepo.save(o);
 		double amount = 0;
-		
+
 		List<Cart> cart = cartRepo.findByCustomerId(customerId);
-		
+
 		List<Integer> menuIdList = new ArrayList<>();
 		for (Cart c : cart) {
 			menuIdList.add(c.getMenu().getId());
 		}
-		
+
 		List<Menu> menuList = menuRepo.findAllById(menuIdList);
-		
+
 		for (Cart c : cart) {
 			Menu menu = menuList.get(menuList.indexOf(menuRepo.getOne(c.getMenu().getId())));
 			amount += c.getQuantity() * menu.getPrice();
-			orderDetailsRepo.save(new OrderDetails(menu, o, chef, OrderDetailsStatus.APPROVED,c.getQuantity()));
+			orderDetailsRepo.save(new OrderDetails(menu, o, chef, OrderDetailsStatus.APPROVED, c.getQuantity()));
 		}
 		cartRepo.deleteCustomerCart(customerId);
-		o.setAmount(amount);		
+		o.setAmount(amount);
 		return "Order Placed Successfully";
 	}
-	
+
 	@Override
-	public String cancelOrder(int id)
-	{
-		boolean flag=false; 
-		Orders order=orderRepo.findByCustomer(id).get();
-		
-		List<OrderDetails> details=orderDetailsRepo.findByOrderId(order.getId());
-		 
+	public String cancelOrder(int orderId) {
+		boolean flag = false;
+		Orders order = orderRepo.findByCustomer(orderId).get();
+
+		List<OrderDetails> details = orderDetailsRepo.findByOrderId(order.getId());
+
 		for (OrderDetails orderDetails : details) {
-		
-			if(orderDetails.getStatus()!=OrderDetailsStatus.PREPARED)
-			 {
+
+			if (orderDetails.getStatus() != OrderDetailsStatus.PREPARED) {
 				orderDetails.setStatus(OrderDetailsStatus.CANCEL);
-				flag=true;
-			 }
+				flag = true;
+			}
 		}
-		if(flag==true)
-		{
-			 return "Order cancelled successfully";
+		if (flag == true) {
+			return "Order cancelled successfully";
 		}
-		 
-		 
-		 
-		 return "could not cancel order";
+
+		return "could not cancel order";
 	}
 
 	@Override
 	public String preparedOrder(int id) {
-		List<OrderDetails> details=orderDetailsRepo.findByChefId(id);
-		
-		Orders order=details.get(1).getOrder();
-		
-		 
-		if(order.getStatus().equals(OrderStatus.PAID))
-		{
-			for (OrderDetails orderDetails : details) {
-			
-				orderDetails.setStatus(OrderDetailsStatus.PREPARED);
-				orderDetailsRepo.save(orderDetails);
-			}
-			
-			
-		 return "Order status changed to prepared";
+		List<OrderDetails> details = orderDetailsRepo.findByChefId(id);
+
+		for (OrderDetails orderDetails : details) {
+
+			orderDetails.setStatus(OrderDetailsStatus.PREPARED);
+			orderDetailsRepo.save(orderDetails);
+
 		}
-		
-		return "Order status could not change";
+		return "Order status changed to prepared";
 	}
-        
 	
+	@Override
+	public List<Orders> getAllOrders(int custId)
+	{
+		return orderRepo.findByCustomerId(custId);
+		
+	}
+	
+	
+
 }

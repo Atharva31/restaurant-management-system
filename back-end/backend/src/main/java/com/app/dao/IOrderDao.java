@@ -26,4 +26,6 @@ public interface IOrderDao extends JpaRepository<Orders, Integer> {
 	@Query("select o from Orders o where o.waiter=:wait and o.status=:stat")
 	List<Orders> getUnpaidOrders(@Param("wait") Administration waiter, @Param("stat") OrderStatus status);
 
+	@Query("select o From Orders o where o.customer.id=:id")
+	List<Orders> findByCustomerId(@Param("id") int id);
 }

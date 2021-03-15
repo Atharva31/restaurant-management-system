@@ -24,16 +24,16 @@ import com.app.pojos.OrderStatus;
 @Service
 @Transactional
 
-public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService {
+public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService {
 
 	@Autowired
 	private ICustomerDao customerRepo;
-	
+
 	@Autowired
 	private IOrderDao orderRepo;
 	@Autowired
 	private IRestaurantTableDao restaurantTableRepo;
-	
+
 	@Autowired
 	private IFeedBackDao feedBackRepo;
 
@@ -47,26 +47,21 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 		}
 	}
 
-	@Override
-	public Customer validateCustomer(String email, String password) {
+	public String addFeedBack(Feedback feedback) {
 
-		return customerRepo.validateCustomer(email, password).get();
-
-	}
- 
-	
-	 public String addFeedBack(Feedback feedback)
-	 {
-		 
-		 try {
+		try {
 			feedBackRepo.save(feedback);
-			 return "feedback saved ";
+			return "feedback saved ";
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 			return "falied to five feedback";
 		}
-	 }
+	}
+          
+	 
+	
+
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		Customer user = customerRepo.findByUsername(username);
@@ -76,6 +71,7 @@ public class CustomerServiceImpl implements IServiceCustomer,UserDetailsService 
 		return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
 				new ArrayList<>());
 	}
+
 	@Override
 	public String payBill(int custId) {
 		orderRepo.changeOrderStatus(customerRepo.getOne(custId), OrderStatus.PAID);

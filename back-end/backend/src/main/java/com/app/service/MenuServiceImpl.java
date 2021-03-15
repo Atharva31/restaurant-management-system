@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import com.app.dao.IIngredientDao;
 import com.app.dao.IMenuDao;
 import com.app.dto.MenuDTO;
-import com.app.pojos.Ingredient;
 import com.app.pojos.Menu;
 
 @Service
@@ -58,5 +57,13 @@ public class MenuServiceImpl implements IMenuService {
 		return menuRepo.findById(menuId);
 	}
 	
+	@Override
+	public Menu getAllIngredients(int menuId)
+	{
+		
+		System.out.println("menuservice "+getClass().getName());
+		
+		return menuRepo.getMenu(menuId).get();
+	}
 	
 }

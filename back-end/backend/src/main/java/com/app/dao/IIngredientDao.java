@@ -10,4 +10,5 @@ public interface IIngredientDao extends JpaRepository<Ingredient, Integer>{
 
 	List<Ingredient> findByNameIn(List<String> list);
 
+	
 }
