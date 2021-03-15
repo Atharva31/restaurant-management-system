@@ -130,7 +130,7 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 	//	System.out.println("Before: "+a.getPassword()+" After: "+bcryptEncoder.encode(a.getPassword()));
 		System.out.println("Here " + admin);
 		adminRepo.save(admin);
-		return "updated successfully";
+		return a.getName()+" updated successfully";
 	}
 
 }
