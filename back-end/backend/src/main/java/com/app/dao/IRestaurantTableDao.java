@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.app.pojos.Administration;
 import com.app.pojos.BookingStatus;
 import com.app.pojos.Customer;
 import com.app.pojos.RestaurantTable;
@@ -25,4 +26,6 @@ public interface IRestaurantTableDao extends JpaRepository<RestaurantTable, Inte
 	@Modifying
 	@Query("update RestaurantTable t set t.status=:stat, t.customer=NULL where t.customer=:cust")
 	void changeTableStatus(@Param("cust")Customer customer,@Param("stat") BookingStatus status);
+	
+	RestaurantTable findByWaiter(Administration waiter);
 }
