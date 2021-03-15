@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.app.custom_excs.CustomerHandlingException;
@@ -37,6 +38,9 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 	@Autowired
 	private IFeedBackDao feedBackRepo;
 
+	@Autowired
+	private PasswordEncoder bcryptEncoder;
+	
 	@Override
 	public Customer registerCustomer(Customer customer) {
 		try {
@@ -94,10 +98,10 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 		customer.setEmail(c.getEmail());
 		customer.setContact(c.getContact());
 		customer.setUsername(c.getUsername());
-		customer.setPassword(c.getPassword());
+		customer.setPassword(bcryptEncoder.encode(c.getPassword()));
 		System.out.println("Here " + customer);
 		customerRepo.save(customer);
-		return "Updated successfully";
+		return "Customer "+c.getName()+" Updated successfully";
 	}
 
 }
