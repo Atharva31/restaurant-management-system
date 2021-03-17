@@ -1,0 +1,25 @@
+import React from 'react'
+import * as BiIcons from 'react-icons/bi'
+import * as MdIcons from 'react-icons/md'
+import * as SiIcons from 'react-icons/si'
+
+export const WaiterSidebarData = [
+  {
+    title: 'Show Orders',
+    path: '/employee',
+    icon: <BiIcons.BiFoodMenu />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Accept Payment',
+    path: '/employee',
+    icon: <MdIcons.MdPayment />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Table',
+    path: '/table',
+    icon: <SiIcons.SiAirtable />,
+    cName: 'nav-text',
+  },
+]

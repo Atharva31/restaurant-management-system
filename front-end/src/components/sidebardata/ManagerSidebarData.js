@@ -1,0 +1,32 @@
+import React from 'react'
+import * as FaIcons from 'react-icons/fa'
+import * as GiIcons from 'react-icons/gi'
+import * as SiIcons from 'react-icons/si'
+import * as RiIcons from 'react-icons/ri'
+
+export const ManagerSidebarData = [
+  {
+    title: 'Add Employee',
+    path: '/employee',
+    icon: <FaIcons.FaUserPlus />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Stock',
+    path: '/stock',
+    icon: <GiIcons.GiStockpiles />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Assign Waiter',
+    path: '/waiter',
+    icon: <RiIcons.RiUserShared2Fill />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Assign Chef',
+    path: '/chef',
+    icon: <SiIcons.SiCodechef />,
+    cName: 'nav-text',
+  },
+]

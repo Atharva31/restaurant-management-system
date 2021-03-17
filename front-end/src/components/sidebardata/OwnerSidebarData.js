@@ -1,9 +1,11 @@
 import React from 'react'
 import * as FaIcons from 'react-icons/fa'
-import * as AiIcons from 'react-icons/ai'
-import * as IoIcons from 'react-icons/io'
 import * as GoIcons from 'react-icons/go'
-import * as GrIcons from 'react-icons/gr'
+import * as GiIcons from 'react-icons/gi'
+import * as MdIcons from 'react-icons/md'
+import * as SiIcons from 'react-icons/si'
+import * as RiIcons from 'react-icons/ri'
+import * as CgIcons from 'react-icons/cg'
 
 export const OwnerSidebarData = [
   {
@@ -15,37 +17,37 @@ export const OwnerSidebarData = [
   {
     title: 'Add Employee',
     path: '/employee',
-    icon: <GrIcons.GrUserWorker />,
+    icon: <FaIcons.FaUserPlus />,
     cName: 'nav-text',
   },
   {
     title: 'Stock',
     path: '/stock',
-    icon: <GoIcons.GoGraph />,
+    icon: <GiIcons.GiStockpiles />,
     cName: 'nav-text',
   },
   {
     title: 'Menu',
     path: '/menu',
-    icon: <GoIcons.GoGraph />,
+    icon: <MdIcons.MdRestaurantMenu />,
     cName: 'nav-text',
   },
   {
     title: 'Table',
     path: '/table',
-    icon: <GoIcons.GoGraph />,
+    icon: <SiIcons.SiAirtable />,
     cName: 'nav-text',
   },
   {
     title: 'FeedBack',
     path: '/feedback',
-    icon: <GoIcons.GoGraph />,
+    icon: <RiIcons.RiFeedbackLine />,
     cName: 'nav-text',
   },
   {
     title: 'Update Profile',
     path: '/profile',
-    icon: <GoIcons.GoGraph />,
+    icon: <CgIcons.CgProfile />,
     cName: 'nav-text',
   },
 ]
