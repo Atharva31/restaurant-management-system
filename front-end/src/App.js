@@ -19,15 +19,24 @@ function App() {
           <Switch>
             <Route path="/" exact component={HomeScreen} />
 
-            <Route path="/adminsignup" component={AdminSignupScreen} />
-            <Route path="/adminsignin" component={AdminSigninScreen} />
-            <Route path="/customersignin" component={CustomerSigninScreen} />
-            <Route path="/customersignup" component={CustomerSignupScreen} />
+            <Route path="/adminsignup" exact component={AdminSignupScreen} />
+            <Route path="/adminsignin" exact component={AdminSigninScreen} />
             <Route
+              path="/customersignin"
+              exact
+              component={CustomerSigninScreen}
+            />
+            <Route
+              path="/customersignup"
+              exact
+              component={CustomerSignupScreen}
+            />
+            <Route
+              exact
               path="/owneraddemployee"
               component={OwnerAddEmployeeScreen}
             />
-            <Route path="/stocks" component={CheckStockScreen} />
+            <Route exact path="/stocks" component={CheckStockScreen} />
           </Switch>
         </div>
       </Router>

@@ -2,6 +2,7 @@ import {
   OWNER_ADDEMPLOYEE_REQUEST,
   OWNER_ADDEMPLOYEE_SUCCESS,
   OWNER_ADDEMPLOYEE_FAIL,
+  RESET_STATE,
 } from '../../constants/ownerconstants/ownerConstants'
 
 import axios from 'axios'
@@ -29,9 +30,11 @@ export const addEmployee = (name, username, email, password, role) => {
     axios
       .post(url, body, header)
       .then((response) => {
+        console.log('in action')
+        console.log(response)
         dispatch({
           type: OWNER_ADDEMPLOYEE_SUCCESS,
-          payload: response.data,
+          payload: response,
         })
       })
       .catch((error) => {
@@ -40,5 +43,11 @@ export const addEmployee = (name, username, email, password, role) => {
           payload: error,
         })
       })
+  }
+}
+
+export const reset = () => {
+  return {
+    type: RESET_STATE,
   }
 }
