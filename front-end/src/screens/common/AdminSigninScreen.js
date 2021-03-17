@@ -18,7 +18,11 @@ const AdminSigninScreen = (props) => {
 
   useEffect(() => {
     if (response) {
+      sessionStorage.setItem('id', response.id)
+      sessionStorage.setItem('role', response.role)
+      sessionStorage.setItem('name', response.name)
       sessionStorage.setItem('token', response.token)
+      sessionStorage.setItem('Loggedin', true)
       props.history.push('/home')
     } else if (response && response.status == 'error') {
       alert(response.error)
@@ -49,7 +53,9 @@ const AdminSigninScreen = (props) => {
               setPassword(e.target.value)
             }}
             className="form-control"
-            placeholder="*****"></input>
+            placeholder="*****"
+            type="password"
+          ></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">

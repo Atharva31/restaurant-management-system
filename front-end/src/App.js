@@ -4,21 +4,22 @@ import AboutScreen from './screens/common/AboutScreen'
 import CustomerSignupScreen from './screens/customer/CustomerSignupScreen'
 import AdminSignupScreen from './screens/common/AdminSignupScreen'
 import AdminSigninScreen from './screens/common/AdminSigninScreen'
-import HomeScreen from './screens/common/HomeScreen'
-import Navigation from './components/Navigation'
+import Navbar from './components/Navbar'
+import Home from './screens/Home'
+import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 
 function App() {
   return (
     <div>
       <Router>
-        <Navigation />
+        <Navbar />
         <div className="container">
           <Switch>
-            <Route path="/home" component={HomeScreen} />
+            <Route path="/" exact component={Home} />
 
             <Route path="/adminsignup" component={AdminSignupScreen} />
             <Route path="/adminsignin" component={AdminSigninScreen} />
-
+            <Route path="/customersignin" component={CustomerSigninScreen} />
             <Route path="/customersignup" component={CustomerSignupScreen} />
           </Switch>
         </div>
