@@ -25,7 +25,6 @@ import com.app.config.JwtTokenUtil;
 import com.app.dto.AdminResponseDTO;
 import com.app.dto.StockDTO;
 import com.app.model.JwtRequest;
-import com.app.model.JwtResponse;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
 import com.app.service.IAdminService;
