@@ -7,6 +7,8 @@ import AdminSigninScreen from './screens/common/AdminSigninScreen'
 import Navbar from './components/Navbar'
 import Home from './screens/Home'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
+import CheckStockScreen from './screens/common/CheckStockScreen'
+import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 
 function App() {
   return (
@@ -21,6 +23,11 @@ function App() {
             <Route path="/adminsignin" component={AdminSigninScreen} />
             <Route path="/customersignin" component={CustomerSigninScreen} />
             <Route path="/customersignup" component={CustomerSignupScreen} />
+            <Route
+              path="/owneraddemployee"
+              component={OwnerAddEmployeeScreen}
+            />
+            <Route path="/stocks" component={CheckStockScreen} />
           </Switch>
         </div>
       </Router>

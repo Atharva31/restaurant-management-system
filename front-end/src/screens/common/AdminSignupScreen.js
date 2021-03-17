@@ -17,6 +17,7 @@ const AdminSignupScreen = (props) => {
   const adminSignup = useSelector((store) => store.adminSignup)
   const { loading, response, error } = adminSignup
 
+  
   useEffect(() => {
     console.log('use effect called: ')
     console.log('loading: ', loading)

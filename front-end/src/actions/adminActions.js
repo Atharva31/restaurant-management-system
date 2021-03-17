@@ -5,9 +5,13 @@ import {
   ADMIN_SIGNIN_FAIL,
   ADMIN_SIGNIN_SUCCESS,
   ADMIN_SIGNIN_REQUEST,
+  GET_STOCK_REQUEST,
+  GET_STOCK_SUCCESS,
+  GET_STOCK_FAIL,
 } from '../constants/adminConstants'
 
 import axios from 'axios'
+import Header from '../components/Header'
 
 export const signup = (name, username, email, password, role) => {
   return (dispatch) => {
@@ -74,6 +78,39 @@ export const signin = (username, password) => {
       .catch((error) => {
         dispatch({
           type: ADMIN_SIGNIN_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const getstock = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_STOCK_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/admin/stocks'
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_STOCK_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_STOCK_FAIL,
           payload: error,
         })
       })

@@ -22,7 +22,7 @@ export const OwnerSidebarData = [
   },
   {
     title: 'Stock',
-    path: '/stock',
+    path: '/stocks',
     icon: <GiIcons.GiStockpiles />,
     cName: 'nav-text',
   },
