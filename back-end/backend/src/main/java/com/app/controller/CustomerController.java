@@ -63,12 +63,7 @@ public class CustomerController {
 
 	@PostMapping("/login")
 	public ResponseEntity<?> validateCustomer(@RequestBody JwtRequest login) {
-		 try {
-				authenticate(login.getUsername(), login.getPassword());
-			} catch (Exception e) {
-				
-				e.printStackTrace();
-			}
+		
 
 	  		final UserDetails userDetails = customerService
 	  				.loadUserByUsername(login.getUsername());
@@ -90,15 +85,7 @@ public class CustomerController {
 		 return new ResponseEntity<>(or,HttpStatus.OK);
 	}
 
-	private void authenticate(String username, String password) throws Exception {
-		try {
-			authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-		} catch (DisabledException e) {
-			throw new Exception("USER_DISABLED", e);
-		} catch (BadCredentialsException e) {
-			throw new Exception("INVALID_CREDENTIALS", e);
-		}
-	}
+	
 	
 	@GetMapping("/paybill/{custId}")
 	public ResponseEntity<?> payBill(@PathVariable int custId){

@@ -5,7 +5,7 @@ import CustomerSignupScreen from './screens/customer/CustomerSignupScreen'
 import AdminSignupScreen from './screens/common/AdminSignupScreen'
 import AdminSigninScreen from './screens/common/AdminSigninScreen'
 import Navbar from './components/Navbar'
-import Home from './screens/Home'
+import HomeScreen from './screens/common/HomeScreen'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
 import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
@@ -17,7 +17,7 @@ function App() {
         <Navbar />
         <div className="container">
           <Switch>
-            <Route path="/" exact component={Home} />
+            <Route path="/" exact component={HomeScreen} />
 
             <Route path="/adminsignup" component={AdminSignupScreen} />
             <Route path="/adminsignin" component={AdminSigninScreen} />

@@ -26,7 +26,6 @@ const CheckStockScreen = (props) => {
             <th>Ingredient</th>
             <th>Qty</th>
             <th>Action</th>
-            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -41,9 +40,6 @@ const CheckStockScreen = (props) => {
                   <td>{ing.qty}</td>
                   <td>
                     <Link to="/updatestock">Update</Link>
-                  </td>
-                  <td>
-                    <Link to="/">Delete</Link>
                   </td>
                 </tr>
               )
