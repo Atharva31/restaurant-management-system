@@ -40,7 +40,7 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 
 	@Autowired
 	private PasswordEncoder bcryptEncoder;
-	
+
 	@Override
 	public Customer registerCustomer(Customer customer) {
 		try {
@@ -62,9 +62,12 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 			return "falied to five feedback";
 		}
 	}
-          
-	 
-	
+
+	@Override
+	public Customer validateCustomer(String username, String password) {
+		return customerRepo.findByUsername(username);
+
+	}
 
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -85,15 +88,15 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 
 	@Override
 	public Optional<Customer> getCustomerDetails(int custId) {
-		System.out.println("In customer service , custId : "+custId);	
+		System.out.println("In customer service , custId : " + custId);
 		return customerRepo.findById(custId);
 	}
 
 	@Override
 	public String updateCustomerDetails(int custId, Customer c) {
-		System.out.println("Customer Service Impl : "+getClass().getName());
+		System.out.println("Customer Service Impl : " + getClass().getName());
 		Customer customer = customerRepo.getOne(custId);
-		
+
 		customer.setName(c.getName());
 		customer.setEmail(c.getEmail());
 		customer.setContact(c.getContact());
@@ -101,7 +104,7 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 		customer.setPassword(bcryptEncoder.encode(c.getPassword()));
 		System.out.println("Here " + customer);
 		customerRepo.save(customer);
-		return "Customer "+c.getName()+" Updated successfully";
+		return "Customer " + c.getName() + " Updated successfully";
 	}
 
 }

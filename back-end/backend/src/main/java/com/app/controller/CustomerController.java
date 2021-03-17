@@ -25,6 +25,7 @@ import com.app.pojos.Customer;
 import com.app.pojos.Feedback;
 import com.app.service.IServiceCustomer;
 import com.app.service.IOrderService;
+import com.app.dto.CustomerResponseDTO;
 import com.app.dto.OrderResponseDTO;
 
 @RestController
@@ -64,13 +65,14 @@ public class CustomerController {
 	@PostMapping("/login")
 	public ResponseEntity<?> validateCustomer(@RequestBody JwtRequest login) {
 		
+		 Customer c=customerService.validateCustomer(login.getUsername(), login.getPassword());
 
 	  		final UserDetails userDetails = customerService
 	  				.loadUserByUsername(login.getUsername());
 
 	  		final String token = jwtTokenUtil.generateToken(userDetails);
 
-	  		return ResponseEntity.ok(new JwtResponse(token));
+	  		return ResponseEntity.ok(new CustomerResponseDTO(c.getId(), c.getUsername(), c.getEmail(), token));
 	}
 	
 	@PostMapping("/feedback")
