@@ -8,6 +8,22 @@ import {
   GET_STOCK_REQUEST,
   GET_STOCK_SUCCESS,
   GET_STOCK_FAIL,
+  UPDATE_STOCK_REQUEST,
+  UPDATE_STOCK_SUCCESS,
+  UPDATE_STOCK_FAIL,
+  GET_SUPPLIER_REQUEST,
+  GET_SUPPLIER_SUCCESS,
+  GET_SUPPLIER_FAIL,
+  GET_MENU_REQUEST,
+  GET_MENU_SUCCESS,
+  GET_MENU_FAIL,
+  GET_INGREDIENT_REQUEST,
+  GET_INGREDIENT_FAIL,
+  GET_INGREDIENT_SUCCESS,
+  ADD_MENU_FAIL,
+  ADD_MENU_REQUEST,
+  ADD_MENU_SUCCESS,
+  RESET_ADD_MENU,
 } from '../constants/adminConstants'
 
 import axios from 'axios'
@@ -114,5 +130,187 @@ export const getstock = () => {
           payload: error,
         })
       })
+  }
+}
+
+export const getSupplier = (id) => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_SUPPLIER_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = `http://localhost:8080/supplier/getingredinet/${id}`
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_SUPPLIER_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_SUPPLIER_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const updatestock = (id, name, qty) => {
+  return (dispatch) => {
+    dispatch({
+      type: UPDATE_STOCK_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+    const body = {
+      id,
+      name,
+      qty,
+    }
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/admin/updatestock'
+    axios
+      .post(url, body, header)
+      .then((response) => {
+        dispatch({
+          type: UPDATE_STOCK_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: UPDATE_STOCK_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const getmenu = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_MENU_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/menu/getall'
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_MENU_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_MENU_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const getingredinet = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_INGREDIENT_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/ingredients/list'
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_INGREDIENT_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_INGREDIENT_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const addMenuItem = (menuName, category, price, ingredients) => {
+  return (dispatch) => {
+    dispatch({
+      type: ADD_MENU_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const body = {
+      menuName,
+      category,
+      price,
+      ingredientId: [ingredients[0], ingredients[1]],
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/menu/add'
+    axios
+      .post(url, body, header)
+      .then((response) => {
+        dispatch({
+          type: ADD_MENU_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: ADD_MENU_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const resetAddMenu = () => {
+  return {
+    type: RESET_ADD_MENU,
   }
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../../components/Header'
-import { signin, getstock } from '../../actions/adminActions'
+import { signin, getstock, updatestock } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
 
 const CheckStockScreen = (props) => {
@@ -39,7 +39,7 @@ const CheckStockScreen = (props) => {
                   <td>{ing.ingredient}</td>
                   <td>{ing.qty}</td>
                   <td>
-                    <Link to="/updatestock">Update</Link>
+                    <Link to={`/updatestock/${ing.id}`}>Update</Link>
                   </td>
                 </tr>
               )

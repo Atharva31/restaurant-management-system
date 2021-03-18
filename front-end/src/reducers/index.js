@@ -3,6 +3,11 @@ import {
   adminSigninReducer,
   adminSignupReducer,
   admincheckStockReducer,
+  adminsupplierReducer,
+  adminupdateReducer,
+  adminmenuReducer,
+  admingetallingredientsReducer,
+  adminAddMenu,
 } from './adminReducer'
 import {
   customerSigninReducer,
@@ -17,6 +22,11 @@ const reducers = combineReducers({
   customerSignin: customerSigninReducer,
   stockChecking: admincheckStockReducer,
   ownerAddEmployee: ownerAddEmployeeReducer,
+  supplierChecking: adminsupplierReducer,
+  updateStock: adminupdateReducer,
+  getallmenu: adminmenuReducer,
+  getAllIngredients: admingetallingredientsReducer,
+  addmenu: adminAddMenu,
 })
 
 export default reducers
