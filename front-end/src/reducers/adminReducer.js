@@ -25,6 +25,17 @@ import {
   ADD_MENU_REQUEST,
   ADD_MENU_SUCCESS,
   RESET_ADD_MENU,
+  RESET_UPDATE_STOCK,
+  GET_FEEDBACK_FAIL,
+  GET_FEEDBACK_REQUEST,
+  GET_FEEDBACK_SUCCESS,
+  GET_PROFILE_FAIL,
+  GET_PROFILE_REQUEST,
+  GET_PROFILE_SUCCESS,
+  UPDATE_PROFILE_FAIL,
+  UPDATE_PROFILE_REQUEST,
+  UPDATE_PROFILE_SUCCESS,
+  RESET_UPDATE_PROFILE,
 } from '../constants/adminConstants'
 
 export const adminSignupReducer = (state = {}, action) => {
@@ -93,7 +104,8 @@ export const adminupdateReducer = (state = {}, action) => {
       return { loading1: false, response1: action.payload }
     case UPDATE_STOCK_FAIL:
       return { loading1: false, error1: action.payload }
-
+    case RESET_UPDATE_STOCK:
+      return (state = '')
     default:
       return state
   }
@@ -106,6 +118,34 @@ export const adminmenuReducer = (state = {}, action) => {
     case GET_MENU_SUCCESS:
       return { loading: false, response: action.payload }
     case GET_MENU_FAIL:
+      return { loading: false, error: action.payload }
+
+    default:
+      return state
+  }
+}
+
+export const admingetFeedbackReducer = (state = {}, action) => {
+  switch (action.type) {
+    case GET_FEEDBACK_REQUEST:
+      return { loading: true }
+    case GET_FEEDBACK_SUCCESS:
+      return { loading: false, response: action.payload }
+    case GET_FEEDBACK_FAIL:
+      return { loading: false, error: action.payload }
+
+    default:
+      return state
+  }
+}
+
+export const admingetprofileReducer = (state = {}, action) => {
+  switch (action.type) {
+    case GET_PROFILE_REQUEST:
+      return { loading: true }
+    case GET_PROFILE_SUCCESS:
+      return { loading: false, response: action.payload }
+    case GET_PROFILE_FAIL:
       return { loading: false, error: action.payload }
 
     default:
@@ -126,7 +166,7 @@ export const admingetallingredientsReducer = (state = {}, action) => {
       return state
   }
 }
-export const adminAddMenu = (state = {}, action) => {
+export const adminAddMenuReducer = (state = {}, action) => {
   switch (action.type) {
     case ADD_MENU_REQUEST:
       return { loading1: true }
@@ -135,6 +175,21 @@ export const adminAddMenu = (state = {}, action) => {
     case ADD_MENU_FAIL:
       return { loading1: false, error1: action.payload }
     case RESET_ADD_MENU:
+      return (state = '')
+    default:
+      return state
+  }
+}
+
+export const adminupdateProfileReducer = (state = {}, action) => {
+  switch (action.type) {
+    case UPDATE_PROFILE_REQUEST:
+      return { loading: true }
+    case UPDATE_PROFILE_SUCCESS:
+      return { loading: false, response1: action.payload }
+    case UPDATE_PROFILE_FAIL:
+      return { loading: false, error: action.payload }
+    case RESET_UPDATE_PROFILE:
       return (state = '')
     default:
       return state

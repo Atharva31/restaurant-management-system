@@ -18,7 +18,7 @@ export const WaiterSidebarData = [
   },
   {
     title: 'Table',
-    path: '/table',
+    path: '/ownertables',
     icon: <SiIcons.SiAirtable />,
     cName: 'nav-text',
   },

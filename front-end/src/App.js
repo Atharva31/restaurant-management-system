@@ -15,6 +15,7 @@ import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
 import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 import OwnerTableScreen from './screens/owner/OwnerTableScreen'
+import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
             <Route exact path="/feedback" component={FeedBackScreen} />
             <Route exact path="/profile" component={AdminUpdateProfile} />
             <Route exact path="/ownertables" component={OwnerTableScreen} />
+            <Route exact path="/addtable" component={OwnerAddTableScreen} />
           </Switch>
         </div>
       </Router>
