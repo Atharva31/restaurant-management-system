@@ -28,4 +28,6 @@ public interface IRestaurantTableDao extends JpaRepository<RestaurantTable, Inte
 	void changeTableStatus(@Param("cust")Customer customer,@Param("stat") BookingStatus status);
 	
 	RestaurantTable findByWaiter(Administration waiter);
+
+	RestaurantTable findByCustomer(Customer customer);
 }
