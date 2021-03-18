@@ -15,12 +15,9 @@ import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
 import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 import OwnerTableScreen from './screens/owner/OwnerTableScreen'
-<<<<<<< HEAD
 import CartScreen from './screens/customer/CartScreen'
 import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
-=======
 import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
->>>>>>> 8271de11a7ab9f87e49df8bbbcb0537190270c9b
 
 function App() {
   return (
