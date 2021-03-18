@@ -34,7 +34,7 @@ export const OwnerSidebarData = [
   },
   {
     title: 'Table',
-    path: '/table',
+    path: '/ownertables',
     icon: <SiIcons.SiAirtable />,
     cName: 'nav-text',
   },

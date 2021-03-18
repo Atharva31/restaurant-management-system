@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.app.service.AdminServiceImpl;
+import com.app.service.CustomerServiceImpl;
 
 import io.jsonwebtoken.ExpiredJwtException;
 
@@ -24,6 +25,8 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
 	@Autowired
 	private AdminServiceImpl adminService;
+	@Autowired
+	private CustomerServiceImpl customerService;
 
 	@Autowired
 	private JwtTokenUtil jwtTokenUtil;
@@ -53,8 +56,16 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
 		// Once we get the token validate it.
 		if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-
-			UserDetails userDetails = this.adminService.loadUserByUsername(username);
+			UserDetails user = null;
+			UserDetails cusotmer = null;
+			
+			try{user = this.adminService.loadUserByUsername(username);} catch(Exception ex) {}
+			try{cusotmer = this.customerService.loadUserByUsername(username);} catch(Exception ex) {}
+			UserDetails userDetails;
+			if(user == null) {
+				userDetails = cusotmer;
+			}else
+				userDetails = user;
 
 			// if token is valid configure Spring Security to manually set
 			// authentication
