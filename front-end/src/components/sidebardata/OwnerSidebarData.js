@@ -16,7 +16,7 @@ export const OwnerSidebarData = [
   },
   {
     title: 'Add Employee',
-    path: '/employee',
+    path: '/owneraddemployee',
     icon: <FaIcons.FaUserPlus />,
     cName: 'nav-text',
   },

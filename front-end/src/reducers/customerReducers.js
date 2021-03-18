@@ -5,6 +5,7 @@ import {
   CUSTOMER_SIGNIN_REQUEST,
   CUSTOMER_SIGNIN_SUCCESS,
   CUSTOMER_SIGNIN_FAIL,
+  CUSTOMER_SIGNOUT,
 } from '../constants/customerConstants'
 
 export const customerSignupReducer = (state = {}, action) => {
@@ -23,11 +24,13 @@ export const customerSignupReducer = (state = {}, action) => {
 export const customerSigninReducer = (state = {}, action) => {
   switch (action.type) {
     case CUSTOMER_SIGNIN_REQUEST:
-      return { loading: true }
+      return { loading1: true }
     case CUSTOMER_SIGNIN_SUCCESS:
-      return { loading: true, response: action.payload }
+      return { loading1: true, response1: action.payload }
     case CUSTOMER_SIGNIN_FAIL:
-      return { loading: true, response: action.payload }
+      return { loading1: true, response1: action.payload }
+    case CUSTOMER_SIGNOUT:
+      return {}
     default:
       return state
   }

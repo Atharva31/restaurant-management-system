@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import Header from '../../components/Header'
 import { signin } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
-import {  getstock } from '../../actions/adminActions'
 const AdminSigninScreen = (props) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -21,7 +20,6 @@ const AdminSigninScreen = (props) => {
       sessionStorage.setItem('id', response.id)
       sessionStorage.setItem('role', response.role)
       sessionStorage.setItem('name', response.name)
-      sessionStorage.setItem('token', response.token)
       sessionStorage.setItem('Loggedin', true)
       sessionStorage.setItem('token', 'Bearer ' + response.token)
       props.history.push('/home')
@@ -55,7 +53,8 @@ const AdminSigninScreen = (props) => {
             }}
             className="form-control"
             placeholder="*****"
-            type="password"></input>
+            type="password"
+          ></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">

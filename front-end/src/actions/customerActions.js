@@ -5,9 +5,22 @@ import {
   CUSTOMER_SIGNIN_REQUEST,
   CUSTOMER_SIGNIN_SUCCESS,
   CUSTOMER_SIGNIN_FAIL,
+  CUSTOMER_SIGNOUT,
 } from '../constants/customerConstants'
 
 import axios from 'axios'
+
+export const customerLogout = () => {
+  return (dispatch) => {
+    sessionStorage.removeItem('id')
+    sessionStorage.removeItem('role')
+    sessionStorage.removeItem('name')
+    sessionStorage.removeItem('token')
+    sessionStorage.removeItem('Loggedin')
+    dispatch({ type: CUSTOMER_SIGNOUT })
+    document.location.href = '/'
+  }
+}
 
 export const signup = (
   name,

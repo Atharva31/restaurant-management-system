@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import Header from '../../components/Header'
 import { useDispatch, useSelector } from 'react-redux'
 import { addEmployee } from '../../actions/owneraction/ownerAction'
+import { resetAddEmployee } from '../../actions/owneraction/ownerAction'
 
 const OwnerAddEmployee = (props) => {
   const [name, setName] = useState('')
@@ -22,9 +22,10 @@ const OwnerAddEmployee = (props) => {
     console.log('response: ', response)
     console.log('error: ', error)
 
-    if (response) {
+    if (response && response.status == 200) {
       // user successfully got registered
-      props.history.push('/home')
+      dispatch(resetAddEmployee())
+      props.history.push('/')
     } else if (error) {
       // there is an error while making the API call
       console.log(error)
@@ -46,7 +47,8 @@ const OwnerAddEmployee = (props) => {
             onChange={(e) => {
               setName(e.target.value)
             }}
-            className="form-control"></input>
+            className="form-control"
+          ></input>
         </div>
         <div className="mb-3">
           <label className="form-label">UserName</label>
@@ -54,7 +56,8 @@ const OwnerAddEmployee = (props) => {
             onChange={(e) => {
               setUserName(e.target.value)
             }}
-            className="form-control"></input>
+            className="form-control"
+          ></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Email</label>
@@ -75,23 +78,28 @@ const OwnerAddEmployee = (props) => {
             }}
             type="password"
             className="form-control"
-            placeholder="*****"></input>
+            placeholder="*****"
+          ></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Role</label>
-          <input
+          <select
             onChange={(e) => {
               setRole(e.target.value)
             }}
-            className="form-control"></input>
+            className="form-select"
+          >
+            <option selected>Choose A Role</option>
+            <option value="MANAGER">Manager</option>
+            <option value="CHEF">Chef</option>
+            <option value="WAITER">Waiter</option>
+            <option value="SUPPLIER">Supplier</option>
+          </select>
         </div>
         <div className="mb-3">
           <button onClick={onSignup} className="btn btn-success">
-            Singup
+            Add Employee
           </button>
-          <div className="float-end">
-            Existing user? <Link to="/adminsignin">Signin here</Link>
-          </div>
         </div>
       </div>
 

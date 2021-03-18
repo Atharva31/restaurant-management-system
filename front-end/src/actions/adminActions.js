@@ -24,10 +24,22 @@ import {
   ADD_MENU_REQUEST,
   ADD_MENU_SUCCESS,
   RESET_ADD_MENU,
+  ADMIN_SIGNOUT,
 } from '../constants/adminConstants'
 
 import axios from 'axios'
-import Header from '../components/Header'
+
+export const adminLogout = () => {
+  return (dispatch) => {
+    sessionStorage.removeItem('id')
+    sessionStorage.removeItem('role')
+    sessionStorage.removeItem('name')
+    sessionStorage.removeItem('token')
+    sessionStorage.removeItem('Loggedin')
+    dispatch({ type: ADMIN_SIGNOUT })
+    document.location.href = '/'
+  }
+}
 
 export const signup = (name, username, email, password, role) => {
   return (dispatch) => {
