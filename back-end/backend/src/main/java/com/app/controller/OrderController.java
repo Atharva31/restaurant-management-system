@@ -25,7 +25,7 @@ public class OrderController {
 	@PostMapping("/add")
 	public ResponseEntity<?> addOrder(@RequestBody OrderDTO orderDto) {
 		System.out.println("In add Orders " + orderDto);
-		return new ResponseEntity<>(orderService.addOrder(orderDto.getTableNo(), orderDto.getChefId(),
+		return new ResponseEntity<>(orderService.addOrder( orderDto.getChefId(),
 				orderDto.getCustomerId(), orderDto.getCategory()), HttpStatus.OK);
 	}
 	

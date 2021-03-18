@@ -25,6 +25,7 @@ import com.app.pojos.OrderDetails;
 import com.app.pojos.OrderDetailsStatus;
 import com.app.pojos.OrderStatus;
 import com.app.pojos.Orders;
+import com.app.pojos.RestaurantTable;
 
 @Service
 @Transactional
@@ -44,12 +45,15 @@ public class OrderServiceImpl implements IOrderService {
 	private IOrderDetailsDao orderDetailsRepo;
 	@Autowired
 	private IMenuDao menuRepo;
+	@Autowired
+	private IRestaurantTableDao restaurantTableRepo;
 
 	@Override
-	public String addOrder(int tableNo, int chefId, int customerId, OrderCategory category) {
-		Administration waiter = tableRepo.findBytableNo(tableNo).getWaiter();
+	public String addOrder(int chefId, int customerId, OrderCategory category) {
 		Administration chef = adminRepo.findById(chefId).get();
 		Customer customer = customerRepo.getOne(customerId);
+		RestaurantTable table = restaurantTableRepo.findByCustomer(customer);
+		Administration waiter = tableRepo.findBytableNo(table.getTableNo()).getWaiter();
 		Orders o = new Orders(waiter, customer, 0.0, OrderStatus.UNPAID, category, LocalDate.now());
 		orderRepo.save(o);
 		double amount = 0;
@@ -66,6 +70,7 @@ public class OrderServiceImpl implements IOrderService {
 		for (Cart c : cart) {
 			Menu menu = menuList.get(menuList.indexOf(menuRepo.getOne(c.getMenu().getId())));
 			amount += c.getQuantity() * menu.getPrice();
+			if(c.getQuantity() > 0)
 			orderDetailsRepo.save(new OrderDetails(menu, o, chef, OrderDetailsStatus.APPROVED, c.getQuantity()));
 		}
 		cartRepo.deleteCustomerCart(customerId);
