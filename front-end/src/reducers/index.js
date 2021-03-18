@@ -37,7 +37,7 @@ const reducers = combineReducers({
   updateStock: adminupdateReducer,
   getallmenu: adminmenuReducer,
   getAllIngredients: admingetallingredientsReducer,
-  addmenu: adminAddMenu,
+  // addmenu: adminAddMenu,
   customerCart: customerCartReducer,
   updateCart: updateCartcustomerCartReducer,
   customerPlaceOrder: customerPlaceOrderReducer,
