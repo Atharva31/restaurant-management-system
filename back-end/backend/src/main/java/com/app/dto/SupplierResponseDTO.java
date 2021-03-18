@@ -3,7 +3,7 @@ package com.app.dto;
 public class SupplierResponseDTO {
       
 	 private String name;
-	 
+	 private String ingredient;
 	 private double price;
 
 	public String getName() {
@@ -22,8 +22,24 @@ public class SupplierResponseDTO {
 		this.price = price;
 	}
 
+	
+
 	public SupplierResponseDTO(String name, double price) {
 		this.name = name;
+		this.price = price;
+	}
+
+	public String getIngredient() {
+		return ingredient;
+	}
+
+	public void setIngredient(String ingredient) {
+		this.ingredient = ingredient;
+	}
+
+	public SupplierResponseDTO(String name, String ingredient, double price) {
+		this.name = name;
+		this.ingredient = ingredient;
 		this.price = price;
 	}
 

@@ -63,6 +63,11 @@ public class SupplierIngredient implements Serializable {
 	public void setPrice(double price) {
 		this.price = price;
 	}
+
+	@Override
+	public String toString() {
+		return "SupplierIngredient [supplier=" + supplier + ", ingredient=" + ingredient + ", price=" + price + "]";
+	}
 	
 	
 	

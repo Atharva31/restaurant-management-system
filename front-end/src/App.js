@@ -4,6 +4,9 @@ import AboutScreen from './screens/common/AboutScreen'
 import CustomerSignupScreen from './screens/customer/CustomerSignupScreen'
 import AdminSignupScreen from './screens/common/AdminSignupScreen'
 import AdminSigninScreen from './screens/common/AdminSigninScreen'
+import UpdateStockScreen from './screens/common/UpdateStockScreen'
+import AddMenuScreen from './screens/common/AddMenuScreen'
+import MenuScreen from './screens/common/MenuScreen'
 import Navbar from './components/Navbar'
 import HomeScreen from './screens/common/HomeScreen'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
@@ -37,6 +40,10 @@ function App() {
               path="/owneraddemployee"
               component={OwnerAddEmployeeScreen}
             />
+
+            <Route path="/updatestock" component={UpdateStockScreen} />
+            <Route path="/menu" component={MenuScreen} />
+            <Route path="/addmenu" component={AddMenuScreen} />
             <Route exact path="/stocks" component={CheckStockScreen} />
             <Route exact path="/ownertables" component={OwnerTableScreen} />
           </Switch>

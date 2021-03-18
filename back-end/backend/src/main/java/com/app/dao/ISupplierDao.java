@@ -21,6 +21,11 @@ public interface ISupplierDao extends JpaRepository<SupplierIngredient, Integer>
 	        @Modifying
 	        @Query("delete from SupplierIngredient s where s.supplier.id=:id1 and s.ingredient.id=:id2")
 			void deleteBy(@Param("id1") int id1,@Param("id2") int id2);
+
+			 @Query("select s from SupplierIngredient s join fetch s.ingredient where s.ingredient.id=:id")
+	      List<SupplierIngredient> ingredient(@Param("id") int id);
+
+			
              
 	               
 }

@@ -45,46 +45,58 @@ public class SupplierServiceImpl implements ISupplierService {
 
 	public List<SupplierResponseDTO> getIngredients(int id) {
 		List<SupplierIngredient> ingrdients = supplierRepo.supplier(id);
-        
-		 List<SupplierResponseDTO> list=new ArrayList<SupplierResponseDTO>();
-		
+
+		List<SupplierResponseDTO> list = new ArrayList<SupplierResponseDTO>();
+
 		for (SupplierIngredient supplierIngredient : ingrdients) {
-                   
-			list.add(new SupplierResponseDTO(supplierIngredient.getIngredient().getName(),supplierIngredient.getPrice()));
-			 
-			
+
+			list.add(new SupplierResponseDTO(supplierIngredient.getIngredient().getName(),
+					supplierIngredient.getPrice()));
+
 		}
-        
-		 return list;
+
+		return list;
 	}
-	
-	public String updateIngredient(SupplierDTO supplier)
-	{
+
+	public String updateIngredient(SupplierDTO supplier) {
 		try {
-			SupplierIngredient s=supplierRepo.findBySupplierId(supplier.getSupplierId()).get();
+			SupplierIngredient s = supplierRepo.findBySupplierId(supplier.getSupplierId()).get();
 			s.setPrice(supplier.getPrice());
 			supplierRepo.save(s);
-		 return "Ingredients Updated successfully";
+			return "Ingredients Updated successfully";
 		} catch (Exception e) {
 			e.printStackTrace();
-			return "Updating ingredient failed";	
-			
+			return "Updating ingredient failed";
+
 		}
-	
+
 	}
-	
-	public String deleteIngredient(SupplierIngredientPk s)
-	{
+
+	public String deleteIngredient(SupplierIngredientPk s) {
 		try {
-			supplierRepo.deleteBy(s.getSupplier(),s.getIngredient());
-			
+			supplierRepo.deleteBy(s.getSupplier(), s.getIngredient());
+
 			return "deletetion successfull";
 		} catch (Exception e) {
-			
+
 			e.printStackTrace();
-		    return "failed to delete";
+			return "failed to delete";
 		}
 	}
-	
+
+	public List<SupplierResponseDTO> getSupplierWithIngredients(int ingredientId) {
+
+//		List<Administration> supplier=adminRepo.findAllByRole(AdminRoles.SUPPLIER);
+
+		List<SupplierResponseDTO> list = new ArrayList<SupplierResponseDTO>();
+
+		List<SupplierIngredient> s = supplierRepo.ingredient(ingredientId);
+		for (SupplierIngredient supplierIngredient : s) {
+			list.add(new SupplierResponseDTO(supplierIngredient.getSupplier().getName(),supplierIngredient.getIngredient().getName(),
+					supplierIngredient.getPrice()));
+		}
+
+		return list;
+	}
 
 }

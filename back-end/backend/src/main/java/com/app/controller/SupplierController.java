@@ -35,6 +35,12 @@ public class SupplierController {
 		
 		return new ResponseEntity<>(supplierService.getIngredients(supplierId),HttpStatus.OK);
 		}
+	@GetMapping("/getingredinet/{ingredientId}")
+	public ResponseEntity<?> getAllSupplier(@PathVariable int ingredientId)
+	{
+		
+		return new ResponseEntity<>(supplierService.getSupplierWithIngredients(ingredientId),HttpStatus.OK);
+		}
 	
 	 @PostMapping("/update")
 	 public ResponseEntity<?> updatePrice( @RequestBody SupplierDTO supplier)

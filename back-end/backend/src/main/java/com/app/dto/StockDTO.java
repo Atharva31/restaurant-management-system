@@ -3,10 +3,12 @@ package com.app.dto;
 public class StockDTO {
 
 	private int id;
- 
-	private String ingredient;
 
+	private String ingredient; 
+	
 	private Integer qty;
+
+	
 
 	public StockDTO(int id, String ingredient, Integer qty) {
 		this.id = id;
@@ -15,19 +17,11 @@ public class StockDTO {
 	}
 
 	public StockDTO(String ingredient, Integer qty) {
-		this.ingredient = ingredient;
+
 		this.qty = qty;
 	}
 
 	public StockDTO() {
-	}
-
-	public int getId() {
-		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
 	}
 
 	public String getIngredient() {
@@ -36,6 +30,14 @@ public class StockDTO {
 
 	public void setIngredient(String ingredient) {
 		this.ingredient = ingredient;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 
 	public Integer getQty() {
@@ -48,8 +50,7 @@ public class StockDTO {
 
 	@Override
 	public String toString() {
-		return "StockDTO [id=" + id + ", ingredient=" + ingredient + ", qty=" + qty + "]";
+		return "StockDTO [id=" + id + ", ingredient=" + ", qty=" + qty + "]";
 	}
 
-	 
 }
