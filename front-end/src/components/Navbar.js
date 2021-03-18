@@ -11,19 +11,20 @@ import { ChefSidebarData } from './sidebardata/ChefSidebarData'
 import { WaiterSidebarData } from './sidebardata/WaiterSidebarData'
 import { SupplierSidebarData } from './sidebardata/SupplierSidebarData'
 import { CustomerSidebarData } from './sidebardata/CustomerSidebarData'
+import { adminLogout } from './../actions/adminActions'
+import { customerLogout } from '../actions/customerActions'
 
 const Navbar = (props) => {
   const [sidebar, setSidebar] = useState(false)
   const loggedin = sessionStorage['Loggedin']
   const role = sessionStorage['role']
-  const isCustomer = sessionStorage['isCustomer']
+
+  const dispatch = useDispatch()
 
   let customer
   const customerSignin = useSelector((store) => store.customerSignin)
-  if (customerSignin.loading == false && customerSignin.response) {
-    customer = true
-  }
-  if (isCustomer) {
+  const { response1 } = customerSignin
+  if (customerSignin.loading1 == false && customerSignin.response1) {
     customer = true
   }
 
@@ -31,17 +32,22 @@ const Navbar = (props) => {
   const { response } = adminSignin
   let user
   let show = false
-
   if (adminSignin.loading == false && response) {
     user = adminSignin.response.role
     show = true
     customer = false
-    console.log('Role is ' + user)
   }
 
   if (role) {
     show = true
-    customer = false
+  }
+
+  const onLogout = () => {
+    if (role == 'CUSTOMER') {
+      dispatch(customerLogout())
+    } else {
+      dispatch(adminLogout())
+    }
   }
 
   useEffect(() => {}, [response])
@@ -51,23 +57,33 @@ const Navbar = (props) => {
     <div>
       <IconContext.Provider value={{ color: '#fff' }}>
         <div className="navbar">
-          {(response || loggedin) && (
+          {(response || loggedin || response1) && (
             <Link to="#" className="menu-bars">
               <FaIcons.FaBars onClick={showSidebar} />
             </Link>
           )}
-          <Link to="/adminsignup" className="menu-bars">
-            Admin Signup
-          </Link>
-          <Link to="/adminsignin" className="menu-bars">
-            Admin Signin
-          </Link>
-          <Link to="/customersignup" className="menu-bars">
-            customer Signup
-          </Link>
-          <Link to="/customersignin" className="menu-bars">
-            Customer Signin
-          </Link>
+          {!adminSignin.response && !customerSignin.response1 && (
+            <Link to="/adminsignin" className="menu-bars">
+              Admin Signin
+            </Link>
+          )}
+          {!adminSignin.response && !customerSignin.response1 && (
+            <Link to="/customersignup" className="menu-bars">
+              customer Signup
+            </Link>
+          )}
+          {!adminSignin.response && !customerSignin.response1 && (
+            <Link to="/customersignin" className="menu-bars">
+              Customer Signin
+            </Link>
+          )}
+          {(adminSignin.response || customerSignin.response1) && (
+            <div className="d-flex">
+              <button onClick={onLogout} type="button" className="btn btn-info">
+                Logout
+              </button>
+            </div>
+          )}
         </div>
         <nav className={sidebar ? 'nav-menu active' : 'nav-menu'}>
           <ul className="nav-menu-items" onClick={showSidebar}>
@@ -136,7 +152,7 @@ const Navbar = (props) => {
                   </li>
                 )
               })}
-            {customer &&
+            {(customer || role == 'CUSTOMER') &&
               CustomerSidebarData.map((item, index) => {
                 return (
                   <li key={index} className={item.cName}>

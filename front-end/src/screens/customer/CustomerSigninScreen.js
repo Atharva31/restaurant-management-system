@@ -9,7 +9,7 @@ const CustomerSigninScreen = (props) => {
   const [password, setPassword] = useState('')
 
   const customerSignin = useSelector((store) => store.customerSignin)
-  const { loading, error, response } = customerSignin
+  const { loading1, error1, response1 } = customerSignin
 
   const dispatch = useDispatch()
   const onSignin = () => {
@@ -17,19 +17,20 @@ const CustomerSigninScreen = (props) => {
   }
 
   useEffect(() => {
-    if (response) {
-      sessionStorage.setItem('id', response.id)
-      sessionStorage.setItem('name', response.name)
-      sessionStorage.setItem('token', response.token)
+    if (response1) {
+      sessionStorage.setItem('id', response1.id)
+      sessionStorage.setItem('name', response1.name)
+      sessionStorage.setItem('token', response1.token)
       sessionStorage.setItem('Loggedin', true)
-      sessionStorage.setItem('isCustomer', true)
+      // sessionStorage.setItem('isCustomer', true)
+      sessionStorage.setItem('role', 'CUSTOMER')
       props.history.push('/home')
-    } else if (response && response.status == 'error') {
-      alert(response.error)
-    } else if (error) {
-      alert(error)
+    } else if (response1 && response1.status == 'error') {
+      alert(response1.error)
+    } else if (error1) {
+      alert(error1)
     }
-  }, [loading, error, response])
+  }, [loading1, error1, response1])
 
   return (
     <div>
@@ -66,7 +67,7 @@ const CustomerSigninScreen = (props) => {
           </div>
         </div>
       </div>
-      {loading && <div>waiting for response</div>}
+      {loading1 && <div>waiting for response</div>}
     </div>
   )
 }

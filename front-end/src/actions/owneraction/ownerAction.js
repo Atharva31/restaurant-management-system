@@ -2,7 +2,7 @@ import {
   OWNER_ADDEMPLOYEE_REQUEST,
   OWNER_ADDEMPLOYEE_SUCCESS,
   OWNER_ADDEMPLOYEE_FAIL,
-  RESET_STATE,
+  RESET_ADDEMPLOYEE_STATE,
 } from '../../constants/ownerconstants/ownerConstants'
 
 import axios from 'axios'
@@ -46,8 +46,8 @@ export const addEmployee = (name, username, email, password, role) => {
   }
 }
 
-export const reset = () => {
+export const resetAddEmployee = () => {
   return {
-    type: RESET_STATE,
+    type: RESET_ADDEMPLOYEE_STATE,
   }
 }

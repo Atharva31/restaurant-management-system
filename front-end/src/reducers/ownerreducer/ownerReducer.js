@@ -2,7 +2,7 @@ import {
   OWNER_ADDEMPLOYEE_REQUEST,
   OWNER_ADDEMPLOYEE_SUCCESS,
   OWNER_ADDEMPLOYEE_FAIL,
-  RESET_STATE,
+  RESET_ADDEMPLOYEE_STATE,
 } from '../../constants/ownerconstants/ownerConstants'
 
 export const ownerAddEmployeeReducer = (state = {}, action) => {
@@ -13,7 +13,7 @@ export const ownerAddEmployeeReducer = (state = {}, action) => {
       return { loading: false, response: action.payload }
     case OWNER_ADDEMPLOYEE_FAIL:
       return { loading: false, error: action.payload }
-    case RESET_STATE:
+    case RESET_ADDEMPLOYEE_STATE:
       return (state = '')
     default:
       return state
