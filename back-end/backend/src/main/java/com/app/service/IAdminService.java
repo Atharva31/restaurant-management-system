@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import com.app.dto.StockDTO;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
+import com.app.pojos.Feedback;
 
 public interface IAdminService {
 
@@ -29,4 +30,6 @@ public interface IAdminService {
 	public Optional<Administration> getAdminDetails(int adminId);
 
 	public String updateAdminDetails(int adminId, Administration a);
+
+	public List<Feedback> getFeedBack();
 }

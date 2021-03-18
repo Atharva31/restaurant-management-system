@@ -27,6 +27,7 @@ import com.app.dto.StockDTO;
 import com.app.model.JwtRequest;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
+import com.app.pojos.Feedback;
 import com.app.service.IAdminService;
 
 @RestController
@@ -114,6 +115,11 @@ public class AdminController {
 		return new ResponseEntity<>(waiters, HttpStatus.OK);
 	}
 
+	@GetMapping("/feedback")
+	public ResponseEntity<?> getFeedBack()
+	{
+		return new ResponseEntity<>(adminService.getFeedBack(),HttpStatus.OK);
+	}
 	@GetMapping("chefs")
 	public ResponseEntity<?> getAllChefs() {
 		List<AdminResponseDTO> waiters = new ArrayList<AdminResponseDTO>();
@@ -132,7 +138,7 @@ public class AdminController {
 		return new ResponseEntity<>(adminService.getAdminDetails(adminId).get(), HttpStatus.OK);
 	}
 
-	@PutMapping("/update/{adminId}")
+	@PostMapping("/update/{adminId}")
 	public ResponseEntity<?> updateAdminDetails(@PathVariable int adminId, @RequestBody Administration a) {
 		System.out.println("in update Administration " + adminId + " " + a);
 		return new ResponseEntity<>(adminService.updateAdminDetails(adminId, a), HttpStatus.OK);
