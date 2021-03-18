@@ -7,6 +7,8 @@ import AdminSigninScreen from './screens/common/AdminSigninScreen'
 import UpdateStockScreen from './screens/common/UpdateStockScreen'
 import AddMenuScreen from './screens/common/AddMenuScreen'
 import MenuScreen from './screens/common/MenuScreen'
+import AdminUpdateProfile from './screens/common/AdminUpdateProfileScreen'
+import FeedBackScreen from './screens/common/FeedBackScreen'
 import Navbar from './components/Navbar'
 import HomeScreen from './screens/common/HomeScreen'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
@@ -44,6 +46,8 @@ function App() {
             <Route path="/menu" component={MenuScreen} />
             <Route path="/addmenu" component={AddMenuScreen} />
             <Route exact path="/stocks" component={CheckStockScreen} />
+            <Route exact path="/feedback" component={FeedBackScreen} />
+            <Route exact path="/profile" component={AdminUpdateProfile} />
           </Switch>
         </div>
       </Router>
