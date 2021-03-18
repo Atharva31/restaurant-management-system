@@ -62,22 +62,22 @@ const Navbar = (props) => {
               <FaIcons.FaBars onClick={showSidebar} />
             </Link>
           )}
-          {!adminSignin.response && !customerSignin.response1 && (
+          {!adminSignin.response && !customerSignin.response1 && !role && (
             <Link to="/adminsignin" className="menu-bars">
               Admin Signin
             </Link>
           )}
-          {!adminSignin.response && !customerSignin.response1 && (
+          {!adminSignin.response && !customerSignin.response1 && !role && (
             <Link to="/customersignup" className="menu-bars">
               customer Signup
             </Link>
           )}
-          {!adminSignin.response && !customerSignin.response1 && (
+          {!adminSignin.response && !customerSignin.response1 && !role && (
             <Link to="/customersignin" className="menu-bars">
               Customer Signin
             </Link>
           )}
-          {(adminSignin.response || customerSignin.response1) && (
+          {(adminSignin.response || customerSignin.response1 || role) && (
             <div className="d-flex">
               <button onClick={onLogout} type="button" className="btn btn-info">
                 Logout

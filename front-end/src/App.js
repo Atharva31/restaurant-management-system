@@ -13,6 +13,8 @@ import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
 import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 import OwnerTableScreen from './screens/owner/OwnerTableScreen'
+import CartScreen from './screens/customer/CartScreen'
+import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
 
 function App() {
   return (
@@ -46,6 +48,8 @@ function App() {
             <Route path="/addmenu" component={AddMenuScreen} />
             <Route exact path="/stocks" component={CheckStockScreen} />
             <Route exact path="/ownertables" component={OwnerTableScreen} />
+            <Route exact path="/cart" component={CartScreen} />
+            <Route exact path="/customermenu" component={CustomerMenuScreen} />
           </Switch>
         </div>
       </Router>

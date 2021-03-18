@@ -12,6 +12,10 @@ import {
 import {
   customerSigninReducer,
   customerSignupReducer,
+  customerCartReducer,
+  updateCartcustomerCartReducer,
+  customerPlaceOrderReducer,
+  customerAddToCartReducer,
 } from './customerReducers'
 import { ownerAddEmployeeReducer } from './ownerreducer/ownerReducer'
 
@@ -27,6 +31,10 @@ const reducers = combineReducers({
   getallmenu: adminmenuReducer,
   getAllIngredients: admingetallingredientsReducer,
   addmenu: adminAddMenu,
+  customerCart: customerCartReducer,
+  updateCart: updateCartcustomerCartReducer,
+  customerPlaceOrder: customerPlaceOrderReducer,
+  customerAddToCart: customerAddToCartReducer,
 })
 
 export default reducers

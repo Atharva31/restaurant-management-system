@@ -20,9 +20,8 @@ const CustomerSigninScreen = (props) => {
     if (response1) {
       sessionStorage.setItem('id', response1.id)
       sessionStorage.setItem('name', response1.name)
-      sessionStorage.setItem('token', response1.token)
+      sessionStorage.setItem('token', 'Bearer ' + response1.token)
       sessionStorage.setItem('Loggedin', true)
-      // sessionStorage.setItem('isCustomer', true)
       sessionStorage.setItem('role', 'CUSTOMER')
       props.history.push('/home')
     } else if (response1 && response1.status == 'error') {
