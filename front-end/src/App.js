@@ -7,14 +7,20 @@ import AdminSigninScreen from './screens/common/AdminSigninScreen'
 import UpdateStockScreen from './screens/common/UpdateStockScreen'
 import AddMenuScreen from './screens/common/AddMenuScreen'
 import MenuScreen from './screens/common/MenuScreen'
+import AdminUpdateProfile from './screens/common/AdminUpdateProfileScreen'
+import FeedBackScreen from './screens/common/FeedBackScreen'
 import Navbar from './components/Navbar'
 import HomeScreen from './screens/common/HomeScreen'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
 import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 import OwnerTableScreen from './screens/owner/OwnerTableScreen'
+<<<<<<< HEAD
 import CartScreen from './screens/customer/CartScreen'
 import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
+=======
+import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
+>>>>>>> 8271de11a7ab9f87e49df8bbbcb0537190270c9b
 
 function App() {
   return (
@@ -47,9 +53,12 @@ function App() {
             <Route path="/menu" component={MenuScreen} />
             <Route path="/addmenu" component={AddMenuScreen} />
             <Route exact path="/stocks" component={CheckStockScreen} />
+            <Route exact path="/feedback" component={FeedBackScreen} />
+            <Route exact path="/profile" component={AdminUpdateProfile} />
             <Route exact path="/ownertables" component={OwnerTableScreen} />
             <Route exact path="/cart" component={CartScreen} />
             <Route exact path="/customermenu" component={CustomerMenuScreen} />
+            <Route exact path="/addtable" component={OwnerAddTableScreen} />
           </Switch>
         </div>
       </Router>

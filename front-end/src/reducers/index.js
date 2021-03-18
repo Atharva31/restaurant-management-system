@@ -7,7 +7,10 @@ import {
   adminupdateReducer,
   adminmenuReducer,
   admingetallingredientsReducer,
-  adminAddMenu,
+  adminAddMenuReducer,
+  admingetFeedbackReducer,
+  admingetprofileReducer,
+  adminupdateProfileReducer,
 } from './adminReducer'
 import {
   customerSigninReducer,
@@ -17,7 +20,11 @@ import {
   customerPlaceOrderReducer,
   customerAddToCartReducer,
 } from './customerReducers'
-import { ownerAddEmployeeReducer } from './ownerreducer/ownerReducer'
+import {
+  ownerAddEmployeeReducer,
+  ownergetalltablesReducer,
+  owneraddtableReducer,
+} from './ownerreducer/ownerReducer'
 
 const reducers = combineReducers({
   adminSignup: adminSignupReducer,
@@ -35,6 +42,12 @@ const reducers = combineReducers({
   updateCart: updateCartcustomerCartReducer,
   customerPlaceOrder: customerPlaceOrderReducer,
   customerAddToCart: customerAddToCartReducer,
+  addmenu: adminAddMenuReducer,
+  getfeedback: admingetFeedbackReducer,
+  getadminProfile: admingetprofileReducer,
+  adminupdateProfile: adminupdateProfileReducer,
+  ownergetTables: ownergetalltablesReducer,
+  owneraddtable: owneraddtableReducer,
 })
 
 export default reducers

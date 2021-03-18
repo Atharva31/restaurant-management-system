@@ -41,7 +41,8 @@ public class TableServiceImpl implements ITableService{
 	public String addTableDetails(TableDTO table) {
 		System.out.println("in service Add Table...");
 		Administration waiter = aDao.getOne(table.getWaiter_id());
-		RestaurantTable t = new RestaurantTable(table.getTableNo(), waiter, table.getCapacity(), table.getStatus());
+		Customer c= cDao.getOne(table.getCustomer_id());
+		RestaurantTable t = new RestaurantTable(table.getTableNo(), waiter, c, table.getCapacity(), table.getStatus());
 		tDao.save(t);
 		return "Table added...Table no : "+t.getTableNo();
 	}
