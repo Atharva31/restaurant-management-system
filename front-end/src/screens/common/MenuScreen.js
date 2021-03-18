@@ -27,9 +27,9 @@ const MenuScreen = (props) => {
         <thead>
           <tr>
             <th>Id</th>
-            <th>Category</th>
             <th>Name</th>
             <th>Price</th>
+            <th>Category</th>
           </tr>
         </thead>
         <tbody>
