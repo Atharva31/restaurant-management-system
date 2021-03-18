@@ -298,7 +298,9 @@ export const addMenuItem = (menuName, category, price, ingredients) => {
       menuName,
       category,
       price,
-      ingredientId: [ingredients[0], ingredients[1]],
+      ingredientId: ingredients.map((i) => {
+        return i
+      }),
     }
 
     console.log(header.headers['Authorization'])
