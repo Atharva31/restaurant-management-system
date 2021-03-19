@@ -65,7 +65,11 @@ const AdminSigninScreen = (props) => {
           </div>
         </div>
       </div>
-      {loading && <div>waiting for response</div>}
+      {loading && (
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      )}
     </div>
   )
 }

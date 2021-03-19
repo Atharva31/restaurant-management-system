@@ -66,7 +66,11 @@ const CustomerSigninScreen = (props) => {
           </div>
         </div>
       </div>
-      {loading1 && <div>waiting for response</div>}
+      {loading1 && (
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      )}
     </div>
   )
 }

@@ -26,6 +26,12 @@ import {
   owneraddtableReducer,
 } from './ownerreducer/ownerReducer'
 
+import {
+  managerGetOrdersReducer,
+  getChefsReducer,
+  approveOrderReducer,
+} from './ManagerReducers'
+
 const reducers = combineReducers({
   adminSignup: adminSignupReducer,
   adminSignin: adminSigninReducer,
@@ -48,6 +54,9 @@ const reducers = combineReducers({
   adminupdateProfile: adminupdateProfileReducer,
   ownergetTables: ownergetalltablesReducer,
   owneraddtable: owneraddtableReducer,
+  managerGetOrders: managerGetOrdersReducer,
+  getAllChefs: getChefsReducer,
+  managerApproveOrder: approveOrderReducer,
 })
 
 export default reducers
