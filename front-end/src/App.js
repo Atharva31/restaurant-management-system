@@ -59,11 +59,13 @@ function App() {
             <Route exact path="/cart" component={CartScreen} />
             <Route exact path="/customermenu" component={CustomerMenuScreen} />
             <Route exact path="/addtable" component={OwnerAddTableScreen} />
+
             <Route exact path="/ingredients" component={SupplierScreen} />
             <Route
               exact
               path="/addingredients"
               component={AddIngredientScreen}
+            />
             <Route
               exact
               path="/managechef"

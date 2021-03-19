@@ -31,7 +31,9 @@ import {
   supplierUpdateIngredientReducer,
   supplierAddIngredientReducer,
 } from './supplierreducer/supplierReducer'
- import { managerGetOrdersReducer,
+import {
+  managerGetOrdersReducer,
+  managerGetOrdersReducer,
   getChefsReducer,
   approveOrderReducer,
 } from './ManagerReducers'
@@ -58,9 +60,10 @@ const reducers = combineReducers({
   adminupdateProfile: adminupdateProfileReducer,
   ownergetTables: ownergetalltablesReducer,
   owneraddtable: owneraddtableReducer,
+
   supplierGetIngredient: supplierGetAllIngredientReducer,
   supplierUpdateIngredient: supplierUpdateIngredientReducer,
-  supplierAddIngredient:supplierAddIngredientReducer,
+  supplierAddIngredient: supplierAddIngredientReducer,
   managerGetOrders: managerGetOrdersReducer,
   getAllChefs: getChefsReducer,
   managerApproveOrder: approveOrderReducer,
