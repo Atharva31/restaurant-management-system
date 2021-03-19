@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.app.dao.IAdminDao;
 import com.app.dao.ICartDao;
 import com.app.dao.ICustomerDao;
+import com.app.dao.IManagerDao;
 import com.app.dao.IMenuDao;
 import com.app.dao.IOrderDao;
 import com.app.dao.IOrderDetailsDao;
@@ -19,6 +20,7 @@ import com.app.dao.IRestaurantTableDao;
 import com.app.pojos.Administration;
 import com.app.pojos.Cart;
 import com.app.pojos.Customer;
+import com.app.pojos.ManagerOrders;
 import com.app.pojos.Menu;
 import com.app.pojos.OrderCategory;
 import com.app.pojos.OrderDetails;
@@ -47,6 +49,8 @@ public class OrderServiceImpl implements IOrderService {
 	private IMenuDao menuRepo;
 	@Autowired
 	private IRestaurantTableDao restaurantTableRepo;
+	@Autowired
+	private IManagerDao managerRepo;
 
 	@Override
 	public String addOrder(int chefId, int customerId, OrderCategory category) {
@@ -75,6 +79,7 @@ public class OrderServiceImpl implements IOrderService {
 		}
 		cartRepo.deleteCustomerCart(customerId);
 		o.setAmount(amount);
+		managerRepo.deleteAll(managerRepo.findByCustId(customerId));
 		return "Order Placed Successfully";
 	}
 

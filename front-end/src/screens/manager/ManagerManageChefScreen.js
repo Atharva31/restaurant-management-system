@@ -25,7 +25,7 @@ const ManagerManageChefScreen = (props) => {
     dispatch(getChefs())
   }, [])
 
-  const approveOrder = (chefId, customerId) => {
+  const approveOrder = (customerId, chefId) => {
     dispatch(postApprovedOrder(chefId, customerId))
   }
 
