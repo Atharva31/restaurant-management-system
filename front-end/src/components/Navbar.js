@@ -69,7 +69,7 @@ const Navbar = (props) => {
           )}
           {!adminSignin.response && !customerSignin.response1 && !role && (
             <Link to="/customersignup" className="menu-bars">
-              customer Signup
+              Customer Signup
             </Link>
           )}
           {!adminSignin.response && !customerSignin.response1 && !role && (
