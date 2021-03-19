@@ -54,12 +54,11 @@ const CustomerSigninScreen = (props) => {
             }}
             className="form-control"
             placeholder="*****"
-            type="password"
-          ></input>
+            type="password"></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">
-            Singin
+            Signin
           </button>
           <div className="float-end">
             New User? <Link to="/customersignup">Signup here</Link>

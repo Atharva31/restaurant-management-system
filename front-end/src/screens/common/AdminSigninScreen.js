@@ -32,7 +32,7 @@ const AdminSigninScreen = (props) => {
 
   return (
     <div>
-      <Header title="Signin" />
+      <Header title="Admin Signin" />
       <div className="form">
         <div className="mb-3">
           <label className="form-label">Username</label>
@@ -53,16 +53,12 @@ const AdminSigninScreen = (props) => {
             }}
             className="form-control"
             placeholder="*****"
-            type="password"
-          ></input>
+            type="password"></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">
-            Singin
+            Staff Signin
           </button>
-          <div className="float-end">
-            New User? <Link to="/adminsignup">Signup here</Link>
-          </div>
         </div>
       </div>
       {loading && <div>waiting for response</div>}

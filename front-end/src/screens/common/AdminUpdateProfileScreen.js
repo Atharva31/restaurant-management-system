@@ -17,6 +17,8 @@ const AdminUpdateProfile = (props) => {
   const [role, setRole] = useState('OWNER')
   // setRole('OWNER')
   let name1 = sessionStorage['name']
+  let username1 = sessionStorage['username']
+  let email1 = sessionStorage['email']
   let id = sessionStorage['id']
   let token = sessionStorage['token']
   const dispatch = useDispatch()
@@ -68,6 +70,7 @@ const AdminUpdateProfile = (props) => {
             onChange={(e) => {
               setUserName(e.target.value)
             }}
+            placeholder={username1}
             className="form-control"></input>
         </div>
         <div className="mb-3">
@@ -78,7 +81,7 @@ const AdminUpdateProfile = (props) => {
             }}
             type="email"
             className="form-control"
-            placeholder="test@test.com"
+            placeholder={email1}
           />
         </div>
         <div className="mb-3">

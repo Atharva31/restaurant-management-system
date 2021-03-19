@@ -9,6 +9,8 @@ const CheckStockScreen = (props) => {
 
   const { loading, response, error } = stockChecking
 
+  const role = sessionStorage['role']
+
   const dispatch = useDispatch()
   useEffect(() => {
     dispatch(getstock())
@@ -25,7 +27,7 @@ const CheckStockScreen = (props) => {
             <th>Id</th>
             <th>Ingredient</th>
             <th>Qty</th>
-            <th>Action</th>
+            {role != 'MANAGER' && <th>Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -38,9 +40,12 @@ const CheckStockScreen = (props) => {
                   <td>{ing.id}</td>
                   <td>{ing.ingredient}</td>
                   <td>{ing.qty}</td>
-                  <td>
-                    <Link to={`/updatestock/${ing.id}`}>Update</Link>
-                  </td>
+
+                  {role != 'MANAGER' && (
+                    <td>
+                      <Link to={`/updatestock/${ing.id}`}>Update</Link>
+                    </td>
+                  )}
                 </tr>
               )
             })}
