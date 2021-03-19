@@ -25,7 +25,7 @@ export const ManagerSidebarData = [
   },
   {
     title: 'Assign Chef',
-    path: '/chef',
+    path: '/managechef',
     icon: <SiIcons.SiCodechef />,
     cName: 'nav-text',
   },

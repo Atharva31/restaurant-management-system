@@ -20,6 +20,7 @@ import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
 import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
 import SupplierScreen from './screens/supplier/SupplierScreen'
 import AddIngredientScreen from './screens/supplier/AddIngredientScreen'
+import ManagerManageChefScreen from './screens/manager/ManagerManageChefScreen'
 
 function App() {
   return (
@@ -63,6 +64,10 @@ function App() {
               exact
               path="/addingredients"
               component={AddIngredientScreen}
+            <Route
+              exact
+              path="/managechef"
+              component={ManagerManageChefScreen}
             />
           </Switch>
         </div>
