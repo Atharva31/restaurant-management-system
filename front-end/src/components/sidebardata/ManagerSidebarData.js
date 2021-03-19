@@ -19,7 +19,7 @@ export const ManagerSidebarData = [
   },
   {
     title: 'Assign Waiter',
-    path: '/waiter',
+    path: '/assignwaiter',
     icon: <RiIcons.RiUserShared2Fill />,
     cName: 'nav-text',
   },
