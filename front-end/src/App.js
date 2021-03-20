@@ -18,9 +18,13 @@ import OwnerTableScreen from './screens/owner/OwnerTableScreen'
 import CartScreen from './screens/customer/CartScreen'
 import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
 import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
-import SupplierScreen from './screens/supplier/SupplierScreen'
+import SupplierScreen from './screens/supplier/supplierScreen'
 import AddIngredientScreen from './screens/supplier/AddIngredientScreen'
 import ManagerManageChefScreen from './screens/manager/ManagerManageChefScreen'
+import ManagerAssignWaitersScreen from './screens/manager/ManagerAssignWaitersScreen'
+import OwnerRevenueScreen from './screens/owner/OwnerRevenueScreen'
+import ChefOrdersScreen from './screens/chef/ChefOrdersScreen'
+import WaiterServeOrderScreen from './screens/waiter/WaiterServeOrderScreen'
 
 function App() {
   return (
@@ -71,6 +75,18 @@ function App() {
               exact
               path="/managechef"
               component={ManagerManageChefScreen}
+            />
+            <Route
+              exact
+              path="/assignwaiter"
+              component={ManagerAssignWaitersScreen}
+            />
+            <Route exact path="/revenue" component={OwnerRevenueScreen} />
+            <Route exact path="/cheforders" component={ChefOrdersScreen} />
+            <Route
+              exact
+              path="/waiterorders"
+              component={WaiterServeOrderScreen}
             />
           </Switch>
         </div>

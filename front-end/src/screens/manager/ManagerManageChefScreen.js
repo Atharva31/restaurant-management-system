@@ -23,7 +23,7 @@ const ManagerManageChefScreen = (props) => {
   useEffect(() => {
     dispatch(getMOrders())
     dispatch(getChefs())
-  }, [])
+  }, [response2])
 
   const approveOrder = (customerId, chefId) => {
     dispatch(postApprovedOrder(chefId, customerId))
@@ -31,6 +31,7 @@ const ManagerManageChefScreen = (props) => {
 
   return (
     <div>
+      {error && <h1>No Orders to Assign</h1>}
       {response &&
         response.data.map((sub, index) => {
           return (

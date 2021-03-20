@@ -11,6 +11,8 @@ const OwnerAddEmployee = (props) => {
   const [password, setPassword] = useState('')
   const [role, setRole] = useState('')
 
+  const user = sessionStorage['role']
+
   const dispatch = useDispatch()
 
   const role1 = sessionStorage['role']
@@ -26,7 +28,11 @@ const OwnerAddEmployee = (props) => {
     if (response && response.status == 200) {
       // user successfully got registered
       dispatch(resetAddEmployee())
-      props.history.push('/')
+      if (user == 'MANAGER') {
+        props.history.push('/managechef')
+      } else if (user == 'OWNER') {
+        props.history.push('/revenue')
+      }
     } else if (error) {
       // there is an error while making the API call
       console.log(error)
@@ -88,9 +94,10 @@ const OwnerAddEmployee = (props) => {
             className="form-select">
             <option selected>Choose A Role</option>
             {role1 != 'MANAGER' && <option value="MANAGER">Manager</option>}
+            {user != 'MANAGER' && <option value="MANAGER">Manager</option>}
             <option value="CHEF">Chef</option>
             <option value="WAITER">Waiter</option>
-            <option value="SUPPLIER">Supplier</option>
+            {user != 'MANAGER' && <option value="SUPPLIER">Supplier</option>}
           </select>
         </div>
         <div className="mb-3">

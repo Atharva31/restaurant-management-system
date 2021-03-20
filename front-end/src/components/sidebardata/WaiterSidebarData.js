@@ -6,7 +6,7 @@ import * as SiIcons from 'react-icons/si'
 export const WaiterSidebarData = [
   {
     title: 'Show Orders',
-    path: '/employee',
+    path: '/waiterorders',
     icon: <BiIcons.BiFoodMenu />,
     cName: 'nav-text',
   },

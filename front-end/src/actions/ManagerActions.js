@@ -12,6 +12,14 @@ import {
   MANAGER_APPROVEORDER_SUCCESS,
   MANAGER_APPROVEORDER_FAIL,
   MANAGER_APPROVEORDER_RESET,
+  GET_WAITERS_REQUEST,
+  GET_WAITERS_SUCCESS,
+  GET_WAITERS_FAIL,
+  GET_WAITERS_RESET,
+  ASSIGN_WAITER_SUCCESS,
+  ASSIGN_WAITER_REQUEST,
+  ASSIGN_WAITER_FAIL,
+  ASSIGN_WAITER_RESET,
 } from '../constants/ManagerConstants'
 
 export const getMOrders = () => {
@@ -112,6 +120,71 @@ export const postApprovedOrder = (chefId, customerId) => {
       .catch((error) => {
         dispatch({
           type: MANAGER_APPROVEORDER_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const getAllWaiters = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_WAITERS_REQUEST,
+    })
+    console.log('in call')
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const url = 'http://localhost:8080/admin/waiters'
+
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_WAITERS_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_WAITERS_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const assignWaiterToTable = (waiterId, tableNo) => {
+  return (dispatch) => {
+    dispatch({
+      type: ASSIGN_WAITER_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const url = `http://localhost:8080/waiter/assign/${waiterId}/${tableNo}`
+
+    axios
+      .post(url, {}, header)
+      .then((response) => {
+        dispatch({
+          type: ASSIGN_WAITER_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: ASSIGN_WAITER_FAIL,
           payload: error,
         })
       })
