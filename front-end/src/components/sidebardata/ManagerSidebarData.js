@@ -7,7 +7,7 @@ import * as RiIcons from 'react-icons/ri'
 export const ManagerSidebarData = [
   {
     title: 'Add Employee',
-    path: '/employee',
+    path: '/owneraddemployee',
     icon: <FaIcons.FaUserPlus />,
     cName: 'nav-text',
   },

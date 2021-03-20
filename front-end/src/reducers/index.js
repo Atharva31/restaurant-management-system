@@ -33,7 +33,7 @@ import {
 } from './supplierreducer/supplierReducer'
 import {
   managerGetOrdersReducer,
-  managerGetOrdersReducer,
+ 
   getChefsReducer,
   approveOrderReducer,
 } from './ManagerReducers'

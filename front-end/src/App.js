@@ -27,6 +27,7 @@ function App() {
     <div>
       <Router>
         <Navbar />
+
         <div className="container">
           <Switch>
             <Route path="/" exact component={HomeScreen} />

@@ -13,6 +13,7 @@ const OwnerAddEmployee = (props) => {
 
   const dispatch = useDispatch()
 
+  const role1 = sessionStorage['role']
   const ownerAddEmployee = useSelector((store) => store.ownerAddEmployee)
   const { loading, response, error } = ownerAddEmployee
 
@@ -47,8 +48,7 @@ const OwnerAddEmployee = (props) => {
             onChange={(e) => {
               setName(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">UserName</label>
@@ -56,8 +56,7 @@ const OwnerAddEmployee = (props) => {
             onChange={(e) => {
               setUserName(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Email</label>
@@ -78,8 +77,7 @@ const OwnerAddEmployee = (props) => {
             }}
             type="password"
             className="form-control"
-            placeholder="*****"
-          ></input>
+            placeholder="*****"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Role</label>
@@ -87,10 +85,9 @@ const OwnerAddEmployee = (props) => {
             onChange={(e) => {
               setRole(e.target.value)
             }}
-            className="form-select"
-          >
+            className="form-select">
             <option selected>Choose A Role</option>
-            <option value="MANAGER">Manager</option>
+            {role1 != 'MANAGER' && <option value="MANAGER">Manager</option>}
             <option value="CHEF">Chef</option>
             <option value="WAITER">Waiter</option>
             <option value="SUPPLIER">Supplier</option>
