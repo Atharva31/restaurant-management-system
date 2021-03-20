@@ -22,7 +22,17 @@ const AdminSigninScreen = (props) => {
       sessionStorage.setItem('name', response.name)
       sessionStorage.setItem('Loggedin', true)
       sessionStorage.setItem('token', 'Bearer ' + response.token)
-      props.history.push('/home')
+      if (response.role == 'OWNER') {
+        props.history.push('/revenue')
+      } else if (response.role == 'MANAGER') {
+        props.history.push('/managechef')
+      } else if (response.role == 'CHEF') {
+        props.history.push('/cheforders')
+      } else if (response.role == 'WAITER') {
+        props.history.push('/waiterorders')
+      } else if (response.role == 'SUPPLIER') {
+        props.history.push('/ingredients')
+      }
     } else if (response && response.status == 'error') {
       alert(response.error)
     } else if (error) {
@@ -53,7 +63,8 @@ const AdminSigninScreen = (props) => {
             }}
             className="form-control"
             placeholder="*****"
-            type="password"></input>
+            type="password"
+          ></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">

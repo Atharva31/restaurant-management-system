@@ -6,8 +6,14 @@ import * as RiIcons from 'react-icons/ri'
 
 export const ManagerSidebarData = [
   {
+    title: 'Assign Chef',
+    path: '/managechef',
+    icon: <SiIcons.SiCodechef />,
+    cName: 'nav-text',
+  },
+  {
     title: 'Add Employee',
-    path: '/employee',
+    path: '/owneraddemployee',
     icon: <FaIcons.FaUserPlus />,
     cName: 'nav-text',
   },
@@ -21,12 +27,6 @@ export const ManagerSidebarData = [
     title: 'Assign Waiter',
     path: '/assignwaiter',
     icon: <RiIcons.RiUserShared2Fill />,
-    cName: 'nav-text',
-  },
-  {
-    title: 'Assign Chef',
-    path: '/managechef',
-    icon: <SiIcons.SiCodechef />,
     cName: 'nav-text',
   },
 ]

@@ -23,7 +23,7 @@ const CustomerSigninScreen = (props) => {
       sessionStorage.setItem('token', 'Bearer ' + response1.token)
       sessionStorage.setItem('Loggedin', true)
       sessionStorage.setItem('role', 'CUSTOMER')
-      props.history.push('/home')
+      props.history.push('/customermenu')
     } else if (response1 && response1.status == 'error') {
       alert(response1.error)
     } else if (error1) {
@@ -54,7 +54,8 @@ const CustomerSigninScreen = (props) => {
             }}
             className="form-control"
             placeholder="*****"
-            type="password"></input>
+            type="password"
+          ></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">

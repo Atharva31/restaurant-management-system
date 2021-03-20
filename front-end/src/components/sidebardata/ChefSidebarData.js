@@ -5,7 +5,7 @@ import * as BiIcons from 'react-icons/bi'
 export const ChefSidebarData = [
   {
     title: 'Show Orders',
-    path: '/employee',
+    path: '/cheforders',
     icon: <BiIcons.BiFoodMenu />,
     cName: 'nav-text',
   },
