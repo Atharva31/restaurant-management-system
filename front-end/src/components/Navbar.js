@@ -64,7 +64,7 @@ const Navbar = (props) => {
           )}
           {!adminSignin.response && !customerSignin.response1 && !role && (
             <Link to="/adminsignin" className="menu-bars">
-              Admin Signin
+              Staff Signin
             </Link>
           )}
           {!adminSignin.response && !customerSignin.response1 && !role && (
@@ -78,8 +78,12 @@ const Navbar = (props) => {
             </Link>
           )}
           {(adminSignin.response || customerSignin.response1 || role) && (
-            <div className="d-flex">
-              <button onClick={onLogout} type="button" className="btn btn-info">
+            <div className="d-flex ">
+              <button
+                className="float-end"
+                onClick={onLogout}
+                type="button"
+                className="btn btn-info">
                 Logout
               </button>
             </div>

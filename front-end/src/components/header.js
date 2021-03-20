@@ -1,7 +1,9 @@
 const Header = (props) => {
   return (
     <div>
-      <h1 className="title">{props.title}</h1>
+      <h1 style={{ color: 'White' }} className="title">
+        {props.title}
+      </h1>
     </div>
   )
 }

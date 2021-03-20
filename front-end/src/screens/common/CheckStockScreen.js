@@ -9,6 +9,8 @@ const CheckStockScreen = (props) => {
 
   const { loading, response, error } = stockChecking
 
+  const [search, setSearch] = useState('')
+
   const role = sessionStorage['role']
 
   const dispatch = useDispatch()
@@ -21,6 +23,16 @@ const CheckStockScreen = (props) => {
 
   return (
     <div>
+      <input
+        style={{ marginTop: 5 }}
+        type="text"
+        placeholder="Serach..."
+        className="form-control-sm"
+        onChange={(e) => {
+          setSearch(e.target.value)
+        }}
+      />
+
       <table className="table table-striped">
         <thead>
           <tr>
@@ -34,21 +46,31 @@ const CheckStockScreen = (props) => {
           {response &&
             response.data &&
             response.data.length > 0 &&
-            response.data.map((ing) => {
-              return (
-                <tr>
-                  <td>{ing.id}</td>
-                  <td>{ing.ingredient}</td>
-                  <td>{ing.qty}</td>
+            response.data
+              .filter((val) => {
+                if (search == '') {
+                  return val
+                } else if (
+                  val.ingredient.toLowerCase().includes(search.toLowerCase())
+                ) {
+                  return val
+                }
+              })
+              .map((ing) => {
+                return (
+                  <tr>
+                    <td>{ing.id}</td>
+                    <td>{ing.ingredient}</td>
+                    <td>{ing.qty}</td>
 
-                  {role != 'MANAGER' && (
-                    <td>
-                      <Link to={`/updatestock/${ing.id}`}>Update</Link>
-                    </td>
-                  )}
-                </tr>
-              )
-            })}
+                    {role != 'MANAGER' && (
+                      <td>
+                        <Link to={`/updatestock/${ing.id}`}>Update</Link>
+                      </td>
+                    )}
+                  </tr>
+                )
+              })}
         </tbody>
       </table>
     </div>

@@ -88,7 +88,7 @@ const UpdateStockScreen = (props) => {
                         updateStockhere(string[2], supplier.ingredient, qty)
                       }}
                       className="btn btn-success">
-                      UpdateStock
+                      Give Order
                     </button>
                   </td>
                 </tr>

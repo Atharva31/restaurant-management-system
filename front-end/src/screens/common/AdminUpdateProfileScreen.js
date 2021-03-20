@@ -81,7 +81,7 @@ const AdminUpdateProfile = (props) => {
             }}
             type="email"
             className="form-control"
-            placeholder={email1}
+            placeholder="test@test.com"
           />
         </div>
         <div className="mb-3">

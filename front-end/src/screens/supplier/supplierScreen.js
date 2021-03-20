@@ -39,7 +39,7 @@ const SupplierScreen = (props) => {
     if (response1) {
       // user successfully got registered
       dispatch(getingredinet())
-      dispatch(getIngredientReset())
+
       props.history.push('/ingredients')
     } else if (error1) {
       // there is an error while making the API call
@@ -57,11 +57,9 @@ const SupplierScreen = (props) => {
       <table className="table table-striped">
         <thead>
           <tr>
-            <th>Name</th>
             <th>Ingredient_id</th>
             <th>Ingredient</th>
             <th>Price</th>
-            <th>Update Stock</th>
           </tr>
         </thead>
         <tbody>
@@ -71,7 +69,6 @@ const SupplierScreen = (props) => {
             response.data.map((ing) => {
               return (
                 <tr>
-                  <td>{ing.name}</td>
                   <td>{ing.ingredient_id}</td>
                   <td>{ing.ingredient}</td>
                   <td>
@@ -84,15 +81,6 @@ const SupplierScreen = (props) => {
                       }}
                     />
                   </td>
-                  <td>
-                    <button
-                      onClick={() => {
-                        updatePriceHere(ing.ingredient_id, price)
-                      }}
-                      className="btn btn-success">
-                      Update Stock
-                    </button>
-                  </td>
                 </tr>
               )
             })}
@@ -103,7 +91,7 @@ const SupplierScreen = (props) => {
           addIngredientHere()
         }}
         className="btn btn-warning">
-        Add Ingredient
+        Add/Update Ingredient
       </button>
     </div>
   )

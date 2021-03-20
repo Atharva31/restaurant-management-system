@@ -21,6 +21,7 @@ const AddIngredientScreen = (props) => {
 
   const addIngredientHere = (id, price) => {
     dispatch(addIngredient(id, price))
+    props.history.push('/ingredients')
   }
   const addingredients = useSelector((store) => store.supplierAddIngredient)
 
@@ -30,10 +31,9 @@ const AddIngredientScreen = (props) => {
     if (response1) {
       // user successfully got registered
       dispatch(resetAddIngredient())
-      props.history.push('/ingredients')
-    } else if (error) {
+    } else if (error1) {
       // there is an error while making the API call
-      console.log(error)
+      console.log(error1)
       alert('error while making API call')
     }
   }, [response1, error1])
@@ -73,7 +73,7 @@ const AddIngredientScreen = (props) => {
                         addIngredientHere(ing.id, price)
                       }}
                       className="btn btn-success">
-                      Add Ingredient
+                      Add/Update Ingredient
                     </button>
                   </td>
                 </tr>

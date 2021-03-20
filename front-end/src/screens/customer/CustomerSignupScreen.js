@@ -49,7 +49,7 @@ const CustomerSignupScreen = (props) => {
       <Header title="Customer Signup" />
       <div className="form ">
         <div className="mb-3">
-          <label className="form-label">Name</label>
+          <label style={{ color: 'White' }} className="form-label">Name</label>
           <input
             onChange={(e) => {
               setName(e.target.value)
@@ -57,7 +57,7 @@ const CustomerSignupScreen = (props) => {
             className="form-control"></input>
         </div>
         <div className="mb-3">
-          <label className="form-label">UserName</label>
+          <label style={{ color: 'White' }} className="form-label">UserName</label>
           <input
             onChange={(e) => {
               setUserName(e.target.value)
@@ -65,7 +65,7 @@ const CustomerSignupScreen = (props) => {
             className="form-control"></input>
         </div>
         <div className="mb-3">
-          <label className="form-label">Email</label>
+          <label style={{ color: 'White' }} className="form-label">Email</label>
           <input
             onChange={(e) => {
               setEmail(e.target.value)

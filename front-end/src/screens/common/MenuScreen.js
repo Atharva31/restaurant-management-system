@@ -3,19 +3,27 @@ import { Link } from 'react-router-dom'
 import Header from '../../components/Header'
 import { getmenu } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
+import { store } from 'react-notifications-component'
+
+import ReactNotification from 'react-notifications-component'
+import 'animate.css'
 
 const MenuScreen = (props) => {
+  const [search, setSearch] = useState('')
+
   const menu = useSelector((store) => store.getallmenu)
 
   const { loading, response, error } = menu
 
   const dispatch = useDispatch()
-
+ 
   useEffect(() => {
     dispatch(getmenu())
   }, [])
 
-  useEffect(() => {}, [error, response, loading])
+  useEffect(() => {
+   
+  }, [error, response, loading])
 
   const addMenu = () => {
     props.history.push('/addmenu')
@@ -23,6 +31,17 @@ const MenuScreen = (props) => {
 
   return (
     <div>
+      
+
+      <input
+        style={{ marginTop: 5 }}
+        type="text"
+        placeholder="Serach..."
+        className="form-control-sm"
+        onChange={(e) => {
+          setSearch(e.target.value)
+        }}
+      />
       <table className="table table-striped">
         <thead>
           <tr>
@@ -36,16 +55,27 @@ const MenuScreen = (props) => {
           {response &&
             response.data &&
             response.data.length > 0 &&
-            response.data.map((menu) => {
-              return (
-                <tr>
-                  <td>{menu.id}</td>
-                  <td>{menu.menuName}</td>
-                  <td>{menu.price}</td>
-                  <td>{menu.category}</td>
-                </tr>
-              )
-            })}
+            response.data
+              .filter((val) => {
+                if (search == '') {
+                  return val
+                } else if (
+                  val.menuName.toLowerCase().includes(search.toLowerCase()) ||
+                  val.category.toLowerCase().startsWith(search.toLowerCase())
+                ) {
+                  return val
+                }
+              })
+              .map((menu) => {
+                return (
+                  <tr>
+                    <td>{menu.id}</td>
+                    <td>{menu.menuName}</td>
+                    <td>{menu.price}</td>
+                    <td>{menu.category}</td>
+                  </tr>
+                )
+              })}
         </tbody>
       </table>
       <button
