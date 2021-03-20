@@ -6,7 +6,7 @@ import { cusAddtoCart } from '../../actions/customerActions'
 
 const CustomerMenuScreen = () => {
   const menu = useSelector((store) => store.getallmenu)
-
+  const [search, setSearch] = useState('')
   const { loading, response, error } = menu
   const dispatch = useDispatch()
   useEffect(() => {
@@ -19,10 +19,52 @@ const CustomerMenuScreen = () => {
   const DeleteFromCart = (menuId) => {
     dispatch(cusAddtoCart(menuId, -1))
   }
+  const all = () => {
+    setSearch('')
+  }
+  const veg = () => {
+    setSearch('veg')
+  }
+  const nonveg = () => {
+    setSearch('nonveg')
+  }
 
   useEffect(() => {}, [error, response, loading])
   return (
     <div>
+      <input
+        style={{ marginTop: 5 }}
+        type="text"
+        placeholder="Serach..."
+        className="form-control-sm"
+        onChange={(e) => {
+          setSearch(e.target.value)
+        }}
+      />
+      <button
+        onClick={() => {
+          all()
+        }}
+        className="btn btn-info"
+        style={{ marginLeft: 470 }}>
+        All
+      </button>
+      <button
+        onClick={() => {
+          veg()
+        }}
+        className="btn btn-success"
+        style={{ marginLeft: 7 }}>
+        Veg
+      </button>
+      <button
+        onClick={() => {
+          nonveg()
+        }}
+        className="btn btn-danger"
+        style={{ marginLeft: 7 }}>
+        NonVeg
+      </button>
       <table className="table table-striped">
         <thead>
           <tr>
@@ -36,33 +78,42 @@ const CustomerMenuScreen = () => {
           {response &&
             response.data &&
             response.data.length > 0 &&
-            response.data.map((menu) => {
-              return (
-                <tr>
-                  <td>{menu.menuName}</td>
-                  <td>{menu.price}</td>
-                  <td>{menu.category}</td>
-                  <td>
-                    <button
-                      onClick={() => {
-                        addToCart(menu.id)
-                      }}
-                      className="btn btn-success"
-                    >
-                      Add Item
-                    </button>
-                    <button
-                      onClick={() => {
-                        DeleteFromCart(menu.id)
-                      }}
-                      className="btn btn-danger"
-                    >
-                      Remove Item
-                    </button>
-                  </td>
-                </tr>
-              )
-            })}
+            response.data
+              .filter((val) => {
+                if (search == '') {
+                  return val
+                } else if (
+                  val.menuName.toLowerCase().includes(search.toLowerCase()) ||
+                  val.category.toLowerCase().startsWith(search.toLowerCase())
+                ) {
+                  return val
+                }
+              })
+              .map((menu) => {
+                return (
+                  <tr>
+                    <td>{menu.menuName}</td>
+                    <td>{menu.price}</td>
+                    <td>{menu.category}</td>
+                    <td>
+                      <button
+                        onClick={() => {
+                          addToCart(menu.id)
+                        }}
+                        className="btn btn-success">
+                        Add Item
+                      </button>
+                      <button
+                        onClick={() => {
+                          DeleteFromCart(menu.id)
+                        }}
+                        className="btn btn-danger">
+                        Remove Item
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
         </tbody>
       </table>
     </div>
