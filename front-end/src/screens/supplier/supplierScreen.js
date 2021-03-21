@@ -1,12 +1,8 @@
 import {
-  addIngredient,
   getingredinet,
   updatePrice,
-  getIngredientReset,
 } from '../../actions/supplieraction/supplierAction'
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import Header from '../../components/Header'
 import { useDispatch, useSelector } from 'react-redux'
 
 const SupplierScreen = (props) => {
@@ -90,7 +86,8 @@ const SupplierScreen = (props) => {
         onClick={() => {
           addIngredientHere()
         }}
-        className="btn btn-warning">
+        className="btn btn-warning"
+      >
         Add/Update Ingredient
       </button>
     </div>

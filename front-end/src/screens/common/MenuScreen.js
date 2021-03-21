@@ -1,12 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import Header from '../../components/Header'
 import { getmenu } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
-import { store } from 'react-notifications-component'
-import { useTransition } from 'react-spring'
-import ReactNotification from 'react-notifications-component'
-import 'animate.css'
 
 const MenuScreen = (props) => {
   const [search, setSearch] = useState('')
@@ -15,9 +9,6 @@ const MenuScreen = (props) => {
 
   const { loading, response, error } = menu
 
-  const [startTransition] = useTransition({
-    timeoutMs: 800,
-  })
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -28,7 +19,7 @@ const MenuScreen = (props) => {
 
   const addMenu = () => {
     props.history.push('/addmenu')
-    }
+  }
 
   const all = () => {
     setSearch('')
@@ -55,7 +46,8 @@ const MenuScreen = (props) => {
           all()
         }}
         className="btn btn-info"
-        style={{ marginLeft: 510 }}>
+        style={{ marginLeft: 510 }}
+      >
         All
       </button>
       <button
@@ -63,7 +55,8 @@ const MenuScreen = (props) => {
           veg()
         }}
         className="btn btn-success"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         Veg
       </button>
       <button
@@ -71,7 +64,8 @@ const MenuScreen = (props) => {
           nonveg()
         }}
         className="btn btn-danger"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         NonVeg
       </button>
       <table className="table table-striped">
@@ -114,7 +108,8 @@ const MenuScreen = (props) => {
         onClick={() => {
           addMenu()
         }}
-        className="btn btn-warning">
+        className="btn btn-warning"
+      >
         AddMenu
       </button>
     </div>

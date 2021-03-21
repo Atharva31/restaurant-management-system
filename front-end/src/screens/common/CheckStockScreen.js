@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Header from '../../components/Header'
-import { signin, getstock, updatestock } from '../../actions/adminActions'
+import { getstock } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
 
 const CheckStockScreen = (props) => {
