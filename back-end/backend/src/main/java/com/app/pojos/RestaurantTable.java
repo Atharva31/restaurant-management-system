@@ -35,6 +35,12 @@ public class RestaurantTable extends BaseEntity{
 
 	
 	
+	public RestaurantTable(int tableNo, int capacity, BookingStatus status) {
+		this.tableNo = tableNo;
+		this.capacity = capacity;
+		this.status = status;
+	}
+
 	public RestaurantTable(int tableNo, Administration waiter, Customer customer, int capacity, BookingStatus status) {
 		this.tableNo = tableNo;
 		this.waiter = waiter;

@@ -39,7 +39,13 @@ public class TableController {
 		if(tables==null)
 			 return new ResponseEntity<>("Table List is Empty",HttpStatus.OK);
 		for (RestaurantTable t : tables) {
-			list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), t.getWaiter().getId(), t.getCustomer().getId()));
+			try {
+				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), t.getWaiter().getId(), t.getCustomer().getId()));
+			} catch (Exception e) {
+				
+				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), 0,0));
+				continue;
+			}
 		}
 		
 			
@@ -53,7 +59,7 @@ public class TableController {
 		return new ResponseEntity<>(tService.addTableDetails(table),HttpStatus.OK);
 	}
 	
-	@PutMapping("/book")
+	@PostMapping("/book")
 	ResponseEntity<?> bookTable(@RequestBody TableDTO table)
 	{
 		System.out.println("in Book Table...");

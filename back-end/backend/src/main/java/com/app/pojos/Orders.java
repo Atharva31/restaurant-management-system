@@ -48,6 +48,16 @@ public class Orders extends BaseEntity {
 	}
 
 	@JsonIgnore
+	public LocalDate getDate() {
+		return date;
+	}
+
+	@JsonIgnore
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
+
+	@JsonIgnore
 	public Administration getWaiter() {
 		return waiter;
 	}

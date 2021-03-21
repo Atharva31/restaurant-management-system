@@ -1,5 +1,8 @@
 package com.app.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +26,7 @@ import com.app.model.JwtRequest;
 import com.app.model.JwtResponse;
 import com.app.pojos.Customer;
 import com.app.pojos.Feedback;
+import com.app.pojos.Orders;
 import com.app.service.IServiceCustomer;
 import com.app.service.IOrderService;
 import com.app.dto.CustomerResponseDTO;
@@ -83,14 +87,23 @@ public class CustomerController {
 	
 	@GetMapping("/getallorders/{custId}")
 	public ResponseEntity<?> getAllOrders(@PathVariable int custId) {
-                  OrderResponseDTO or=new OrderResponseDTO(orderService.getAllOrders(custId));
-		 return new ResponseEntity<>(or,HttpStatus.OK);
+                     List<Orders> list= (orderService.getAllOrders(custId));
+                     List<OrderResponseDTO> orders=new ArrayList<OrderResponseDTO>();
+                     for (Orders order : list) {
+						orders.add(new OrderResponseDTO(order.getId(), order.getAmount(), order.getStatus(),order.getDate()));
+					}
+                     
+                     
+                      
+                     
+		 return new ResponseEntity<>(orders,HttpStatus.OK);
 	}
 
 	
 	
 	@GetMapping("/paybill/{custId}")
-	public ResponseEntity<?> payBill(@PathVariable int custId){
+	public ResponseEntity<?> payBillHere(@PathVariable int custId){
+		System.out.println(custId);
 		return new ResponseEntity<>(customerService.payBill(custId), HttpStatus.OK);
 	}
 	

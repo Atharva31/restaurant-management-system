@@ -24,10 +24,14 @@ public interface IRestaurantTableDao extends JpaRepository<RestaurantTable, Inte
 	RestaurantTable findByTableNo(int tableNo);
 	
 	@Modifying
-	@Query("update RestaurantTable t set t.status=:stat, t.customer=NULL where t.customer=:cust")
-	void changeTableStatus(@Param("cust")Customer customer,@Param("stat") BookingStatus status);
+	@Query("update RestaurantTable t set t.status=:stat, t.customer=NULL,t.waiter=NULL where t.customer.id=:cust")
+	void changeTableStatus(@Param("cust") int customer,@Param("stat") BookingStatus status);
 	
 	RestaurantTable findByWaiter(Administration waiter);
 
 	RestaurantTable findByCustomer(Customer customer);
+
+	@Modifying
+	@Query("update RestaurantTable t set t.status=:stat,t.customer.id=:id1 where t.tableNo=:id")
+	String updateTable(@Param("stat") BookingStatus b,@Param("id1") int id1,@Param("id") int id );
 }

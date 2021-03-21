@@ -20,8 +20,8 @@ public interface IOrderDao extends JpaRepository<Orders, Integer> {
 	Optional<Orders> findByCustomer(@Param("id") int id);
 	
 	@Modifying
-	@Query("update Orders o set o.status=:stat where o.customer=:cus")
-	void changeOrderStatus(@Param("cus") Customer customer, @Param("stat") OrderStatus status);
+	@Query("update Orders o set o.status=:stat where o.customer.id=:cus")
+	void changeOrderStatus(@Param("cus") int customer, @Param("stat") OrderStatus status);
 	
 	@Query("select o from Orders o where o.waiter=:wait and o.status=:stat")
 	List<Orders> getUnpaidOrders(@Param("wait") Administration waiter, @Param("stat") OrderStatus status);
