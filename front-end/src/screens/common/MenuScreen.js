@@ -16,23 +16,28 @@ const MenuScreen = (props) => {
   const { loading, response, error } = menu
 
   const dispatch = useDispatch()
- 
+
   useEffect(() => {
     dispatch(getmenu())
   }, [])
 
-  useEffect(() => {
-   
-  }, [error, response, loading])
+  useEffect(() => {}, [error, response, loading])
 
   const addMenu = () => {
     props.history.push('/addmenu')
   }
 
+  const all = () => {
+    setSearch('')
+  }
+  const veg = () => {
+    setSearch('veg')
+  }
+  const nonveg = () => {
+    setSearch('nonveg')
+  }
   return (
     <div>
-      
-
       <input
         style={{ marginTop: 5 }}
         type="text"
@@ -42,6 +47,30 @@ const MenuScreen = (props) => {
           setSearch(e.target.value)
         }}
       />
+      <button
+        onClick={() => {
+          all()
+        }}
+        className="btn btn-info"
+        style={{ marginLeft: 510 }}>
+        All
+      </button>
+      <button
+        onClick={() => {
+          veg()
+        }}
+        className="btn btn-success"
+        style={{ marginLeft: 7 }}>
+        Veg
+      </button>
+      <button
+        onClick={() => {
+          nonveg()
+        }}
+        className="btn btn-danger"
+        style={{ marginLeft: 7 }}>
+        NonVeg
+      </button>
       <table className="table table-striped">
         <thead>
           <tr>
