@@ -33,13 +33,21 @@ import {
 } from './supplierreducer/supplierReducer'
 import {
   managerGetOrdersReducer,
- 
   getChefsReducer,
   approveOrderReducer,
   getWaitersReducer,
   assignWaiterReducer,
   managergetalltablesReducer,
 } from './ManagerReducers'
+
+import {
+  allWeekRevenueReducer,
+  allMonthRevenueReducer,
+  todaysRevenueReducer,
+  thisWeekRevenueReducer,
+  thisMonthRevenueReducer,
+  thisYearRevenueReducer,
+} from './RevenueReducer'
 
 const reducers = combineReducers({
   adminSignup: adminSignupReducer,
@@ -72,6 +80,12 @@ const reducers = combineReducers({
   getWaiters: getWaitersReducer,
   assignWaiter: assignWaiterReducer,
   managerGetAllTables: managergetalltablesReducer,
+  allWeekRevenue: allWeekRevenueReducer,
+  allMonthRevenue: allMonthRevenueReducer,
+  todaysRevenue: todaysRevenueReducer,
+  thisWeeksRevenue: thisWeekRevenueReducer,
+  thisMonthsRevenue: thisMonthRevenueReducer,
+  thisYearsRevenue: thisYearRevenueReducer,
 })
 
 export default reducers
