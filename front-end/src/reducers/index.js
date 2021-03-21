@@ -19,6 +19,10 @@ import {
   updateCartcustomerCartReducer,
   customerPlaceOrderReducer,
   customerAddToCartReducer,
+  customerBookTableReducer,
+  customerGetAllOrdersReducer,
+  customerFeedbackReducer,
+  customerPaybillReducer,
 } from './customerReducers'
 import {
   ownerAddEmployeeReducer,
@@ -33,7 +37,6 @@ import {
 } from './supplierreducer/supplierReducer'
 import {
   managerGetOrdersReducer,
- 
   getChefsReducer,
   approveOrderReducer,
   getWaitersReducer,
@@ -72,6 +75,10 @@ const reducers = combineReducers({
   getWaiters: getWaitersReducer,
   assignWaiter: assignWaiterReducer,
   managerGetAllTables: managergetalltablesReducer,
+  customerBookTable: customerBookTableReducer,
+  customerGetAllOrders: customerGetAllOrdersReducer,
+  customerFeedback: customerFeedbackReducer,
+  customerPayBill: customerPaybillReducer,
 })
 
 export default reducers

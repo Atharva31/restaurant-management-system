@@ -1,9 +1,9 @@
 import React from 'react'
 
-const HomeScreen=()=> {
+const HomeScreen = () => {
   return (
-    <div>
-      <h5>Home</h5>
+    <div className="home">
+      <h1></h1>
     </div>
   )
 }

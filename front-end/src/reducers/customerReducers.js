@@ -18,6 +18,16 @@ import {
   CUSTOMER_ADDTOCART_REQUEST,
   CUSTOMER_ADDTOCART_SUCCESS,
   CUSTOMER_ADDTOCART_FAIL,
+  CUSTOMER_BOOKTABLE_FAIL,
+  CUSTOMER_BOOKTABLE_REQUEST,
+  CUSTOMER_BOOKTABLE_SUCCESS,
+  CUSTOMER_GETORDERS_FAIL,
+  CUSTOMER_GETORDERS_REQUEST,
+  CUSTOMER_GETORDERS_SUCCESS,
+  CUSTOMER_FEEDBACK_FAIL,
+  CUSTOMER_FEEDBACK_REQUEST,
+  CUSTOMER_FEEDBACK_SUCCESS,
+  CUSTOMER_FEEDBACK_RESET,
 } from '../constants/customerConstants'
 
 export const customerSignupReducer = (state = {}, action) => {
@@ -39,7 +49,7 @@ export const customerSigninReducer = (state = {}, action) => {
       return { loading1: true }
     case CUSTOMER_SIGNIN_SUCCESS:
       return { loading1: true, response1: action.payload }
-    case CUSTOMER_SIGNIN_FAIL:
+    case CUSTOMER_FEEDBACK_FAIL:
       return { loading1: true, error1: action.payload }
     case CUSTOMER_SIGNOUT:
       return {}
@@ -95,6 +105,62 @@ export const customerAddToCartReducer = (state = {}, action) => {
       return { loading1: true, response1: action.payload }
     case CUSTOMER_ADDTOCART_FAIL:
       return { loading1: true, error1: action.payload }
+    default:
+      return state
+  }
+}
+
+export const customerBookTableReducer = (state = {}, action) => {
+  switch (action.type) {
+    case CUSTOMER_BOOKTABLE_REQUEST:
+      return { loading1: true }
+    case CUSTOMER_BOOKTABLE_SUCCESS:
+      return { loading1: true, response1: action.payload }
+    case CUSTOMER_BOOKTABLE_FAIL:
+      return { loading1: true, error1: action.payload }
+    default:
+      return state
+  }
+}
+
+export const customerGetAllOrdersReducer = (state = {}, action) => {
+  switch (action.type) {
+    case CUSTOMER_GETORDERS_REQUEST:
+      return { loading: true }
+    case CUSTOMER_GETORDERS_SUCCESS:
+      return { loading: true, response: action.payload }
+    case CUSTOMER_GETORDERS_FAIL:
+      return { loading: true, error: action.payload }
+    default:
+      return state
+  }
+}
+
+export const customerFeedbackReducer = (state = {}, action) => {
+  switch (action.type) {
+    case CUSTOMER_GETORDERS_REQUEST:
+      return { loading: true }
+    case CUSTOMER_GETORDERS_SUCCESS:
+      return { loading: true, response: action.payload }
+    case CUSTOMER_GETORDERS_FAIL:
+      return { loading: true, error: action.payload }
+    case CUSTOMER_FEEDBACK_RESET:
+      return (state = '')
+    default:
+      return state
+  }
+}
+
+export const customerPaybillReducer = (state = {}, action) => {
+  switch (action.type) {
+    case CUSTOMER_GETORDERS_REQUEST:
+      return { loading: true }
+    case CUSTOMER_GETORDERS_SUCCESS:
+      return { loading: true, response: action.payload }
+    case CUSTOMER_GETORDERS_FAIL:
+      return { loading: true, error: action.payload }
+    case CUSTOMER_FEEDBACK_RESET:
+      return (state = '')
     default:
       return state
   }

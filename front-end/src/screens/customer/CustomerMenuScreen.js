@@ -3,7 +3,9 @@ import { getmenu } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
 import * as AiIcons from 'react-icons/ai'
 import { cusAddtoCart } from '../../actions/customerActions'
+import { store } from 'react-notifications-component'
 
+import 'animate.css'
 const CustomerMenuScreen = () => {
   const menu = useSelector((store) => store.getallmenu)
   const [search, setSearch] = useState('')
@@ -104,6 +106,7 @@ const CustomerMenuScreen = () => {
                         Add Item
                       </button>
                       <button
+                        style={{ marginLeft: 5 }}
                         onClick={() => {
                           DeleteFromCart(menu.id)
                         }}

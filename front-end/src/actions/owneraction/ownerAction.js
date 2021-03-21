@@ -69,8 +69,6 @@ export const addTable = (tableNo, capacity, status) => {
       tableNo,
       capacity,
       status,
-      waiter_id: 1,
-      customer_id: 1,
     }
     const url = 'http://localhost:8080/table/add'
     axios

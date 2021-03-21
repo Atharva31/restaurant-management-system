@@ -20,19 +20,19 @@ export const CustomerSidebarData = [
   },
   {
     title: 'Previous Orders',
-    path: '/stock',
+    path: '/orders',
     icon: <FaIcons.FaThList />,
     cName: 'nav-text',
   },
   {
     title: 'Table',
-    path: '/table',
+    path: '/ownertables',
     icon: <SiIcons.SiAirtable />,
     cName: 'nav-text',
   },
   {
-    title: 'Pay Bill',
-    path: '/feedback',
+    title: 'Give Feedback',
+    path: '/acceptfeedback',
     icon: <MdIcons.MdPayment />,
     cName: 'nav-text',
   },

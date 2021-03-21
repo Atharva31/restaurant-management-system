@@ -10,6 +10,7 @@ import MenuScreen from './screens/common/MenuScreen'
 import AdminUpdateProfile from './screens/common/AdminUpdateProfileScreen'
 import FeedBackScreen from './screens/common/FeedBackScreen'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import HomeScreen from './screens/common/HomeScreen'
 import CustomerSigninScreen from './screens/customer/CustomerSigninScreen'
 import CheckStockScreen from './screens/common/CheckStockScreen'
@@ -17,6 +18,8 @@ import OwnerAddEmployeeScreen from './screens/owner/OwnerAddEmployeeScreen'
 import OwnerTableScreen from './screens/owner/OwnerTableScreen'
 import CartScreen from './screens/customer/CartScreen'
 import CustomerMenuScreen from './screens/customer/CustomerMenuScreen'
+import AcceptFeedBackScreen from './screens/customer/AcceptFeedbackScreen'
+import CustomerGetOrdersScreen from './screens/customer/CustomerGetOrdersScreen'
 import OwnerAddTableScreen from './screens/owner/OwnerAddTableScreen'
 import SupplierScreen from './screens/supplier/supplierScreen'
 import AddIngredientScreen from './screens/supplier/AddIngredientScreen'
@@ -25,7 +28,9 @@ import ManagerAssignWaitersScreen from './screens/manager/ManagerAssignWaitersSc
 import OwnerRevenueScreen from './screens/owner/OwnerRevenueScreen'
 import ChefOrdersScreen from './screens/chef/ChefOrdersScreen'
 import WaiterServeOrderScreen from './screens/waiter/WaiterServeOrderScreen'
+import AcceptPaymentScreen from './screens/waiter/AcceptPaymentScreen'
 
+import ReactNotification from 'react-notifications-component'
 function App() {
   return (
     <div>
@@ -64,6 +69,17 @@ function App() {
             <Route exact path="/cart" component={CartScreen} />
             <Route exact path="/customermenu" component={CustomerMenuScreen} />
             <Route exact path="/addtable" component={OwnerAddTableScreen} />
+            <Route exact path="/orders" component={CustomerGetOrdersScreen} />
+            <Route
+              exact
+              path="/acceptpayment"
+              component={AcceptPaymentScreen}
+            />
+            <Route
+              exact
+              path="/acceptfeedback"
+              component={AcceptFeedBackScreen}
+            />
 
             <Route exact path="/ingredients" component={SupplierScreen} />
             <Route
@@ -90,6 +106,7 @@ function App() {
             />
           </Switch>
         </div>
+        {/* <Footer /> */}
       </Router>
     </div>
   )

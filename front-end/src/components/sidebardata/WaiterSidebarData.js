@@ -12,7 +12,7 @@ export const WaiterSidebarData = [
   },
   {
     title: 'Accept Payment',
-    path: '/employee',
+    path: '/acceptpayment',
     icon: <MdIcons.MdPayment />,
     cName: 'nav-text',
   },

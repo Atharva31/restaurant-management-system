@@ -18,6 +18,19 @@ import {
   CUSTOMER_ADDTOCART_REQUEST,
   CUSTOMER_ADDTOCART_SUCCESS,
   CUSTOMER_ADDTOCART_FAIL,
+  CUSTOMER_BOOKTABLE_REQUEST,
+  CUSTOMER_BOOKTABLE_SUCCESS,
+  CUSTOMER_BOOKTABLE_FAIL,
+  CUSTOMER_GETORDERS_FAIL,
+  CUSTOMER_GETORDERS_REQUEST,
+  CUSTOMER_GETORDERS_SUCCESS,
+  CUSTOMER_FEEDBACK_FAIL,
+  CUSTOMER_FEEDBACK_REQUEST,
+  CUSTOMER_FEEDBACK_SUCCESS,
+  CUSTOMER_FEEDBACK_RESET,
+  CUSTOMER_PAYBILL_SUCCESS,
+  CUSTOMER_PAYBILL_FAIL,
+  CUSTOMER_PAYBILL_REQUEST,
 } from '../constants/customerConstants'
 
 import axios from 'axios'
@@ -85,6 +98,148 @@ export const signup = (
   }
 }
 
+export const getallorders = () => {
+  return (dispatch) => {
+    dispatch({
+      type: CUSTOMER_GETORDERS_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const id = sessionStorage['id']
+
+    const url = `http://localhost:8080/customer/getallorders/${id}`
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: CUSTOMER_GETORDERS_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: CUSTOMER_GETORDERS_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const getallordersWithId = (custId) => {
+  return (dispatch) => {
+    dispatch({
+      type: CUSTOMER_GETORDERS_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const id = custId
+
+    const url = `http://localhost:8080/customer/getallorders/${id}`
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: CUSTOMER_GETORDERS_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: CUSTOMER_GETORDERS_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const paybill = (custId) => {
+  return (dispatch) => {
+    dispatch({
+      type: CUSTOMER_PAYBILL_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const id = custId
+    console.log(custId)
+    const url = `http://localhost:8080/customer/paybill/${custId}`
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: CUSTOMER_PAYBILL_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: CUSTOMER_PAYBILL_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const feedback = (message, rating) => {
+  return (dispatch) => {
+    dispatch({
+      type: CUSTOMER_FEEDBACK_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const id = sessionStorage['id']
+
+    const body = {
+      message,
+      rating,
+    }
+    const url = `http://localhost:8080/customer/feedback`
+    axios
+      .post(url, body, header)
+      .then((response) => {
+        dispatch({
+          type: CUSTOMER_FEEDBACK_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: CUSTOMER_FEEDBACK_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const resetFeedback = () => {
+  return {
+    type: CUSTOMER_FEEDBACK_RESET,
+  }
+}
+
 export const signin = (username, password) => {
   return (dispatch) => {
     dispatch({
@@ -147,6 +302,46 @@ export const getCart = () => {
       .catch((error) => {
         dispatch({
           type: CUSTOMER_GETCART_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
+export const booktable = (tableNo, capacity) => {
+  return (dispatch) => {
+    dispatch({
+      type: CUSTOMER_BOOKTABLE_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+    const customer_id = sessionStorage['id']
+    const url = `http://localhost:8080/table/book`
+
+    const body = {
+      customer_id,
+      tableNo,
+      capacity,
+      status: 'BOOKED',
+      waiter_id: 1,
+    }
+
+    axios
+      .post(url, body, header)
+      .then((response) => {
+        dispatch({
+          type: CUSTOMER_BOOKTABLE_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: CUSTOMER_BOOKTABLE_FAIL,
           payload: error,
         })
       })

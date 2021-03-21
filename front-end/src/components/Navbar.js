@@ -79,11 +79,7 @@ const Navbar = (props) => {
           )}
           {(adminSignin.response || customerSignin.response1 || role) && (
             <div className="d-flex ">
-              <button
-                className="float-end"
-                onClick={onLogout}
-                type="button"
-                className="btn btn-info">
+              <button onClick={onLogout} type="button" className="btn btn-info">
                 Logout
               </button>
             </div>

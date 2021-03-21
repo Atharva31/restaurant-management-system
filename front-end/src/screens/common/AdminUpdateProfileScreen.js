@@ -61,7 +61,6 @@ const AdminUpdateProfile = (props) => {
             onChange={(e) => {
               setName(e.target.value)
             }}
-            placeholder={name1}
             className="form-control"></input>
         </div>
         <div className="mb-3">
@@ -70,7 +69,7 @@ const AdminUpdateProfile = (props) => {
             onChange={(e) => {
               setUserName(e.target.value)
             }}
-            placeholder={username1}
+            placeholder={name1}
             className="form-control"></input>
         </div>
         <div className="mb-3">
