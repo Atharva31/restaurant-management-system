@@ -105,14 +105,14 @@ public class OrderServiceImpl implements IOrderService {
 	}
 
 	@Override
-	public String preparedOrder(int id) {
-		List<OrderDetails> details = orderDetailsRepo.findByChefId(id);
+	public String preparedOrder(int ChefId, int orderId) {
+		List<OrderDetails> details = orderDetailsRepo.findByChefId(ChefId);
 
 		for (OrderDetails orderDetails : details) {
-
-			orderDetails.setStatus(OrderDetailsStatus.PREPARED);
-			orderDetailsRepo.save(orderDetails);
-
+			if(orderDetails.getOrder().getId() == orderId) {
+				orderDetails.setStatus(OrderDetailsStatus.PREPARED);
+				orderDetailsRepo.save(orderDetails);
+			}
 		}
 		return "Order status changed to prepared";
 	}
