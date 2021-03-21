@@ -42,4 +42,18 @@ public class RevenueController {
 		return new ResponseEntity<>(dailyRevenueService.getWeeklyRevenue(), HttpStatus.OK);
 	}
 	
+	@GetMapping("/thisweek")
+	public ResponseEntity<?> getThisWeekRevenue() {
+		return new ResponseEntity<>(dailyRevenueService.getThisWeekRevenue(), HttpStatus.OK);
+	}
+	
+	@GetMapping("/allmonths")
+	public ResponseEntity<?> getAllMonthsRevenue(){
+		return new ResponseEntity<>(monthlyRevenueService.getAllMothsRevenue(), HttpStatus.OK);
+	}
+	
+	@GetMapping("/allyears")
+	public ResponseEntity<?> getAllYearsRevenue(){
+		return new ResponseEntity<>(yearlyRevenueService.getAllYearsRevenue(), HttpStatus.OK);
+	}
 }
