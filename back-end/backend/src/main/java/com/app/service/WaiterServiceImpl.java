@@ -45,11 +45,10 @@ public class WaiterServiceImpl implements IWaiterService {
 		Administration waiter = adminRepo.getOne(waiterId);
 		List<Orders> orders = orderRepo.getUnpaidOrders(waiter, OrderStatus.UNPAID);
 		int tableId = restaurantTableRepo.findByWaiter(waiter).getTableNo();
-		System.out.println("table id " + tableId);
 		List<WaiterOrderDTO> returnOrders = new ArrayList<>();
 		for(Orders o : orders) {
 			List<OrderDetails> orderDetails = orderDetailsRepo.getPreparedOrders(o, OrderDetailsStatus.PREPARED);
-			if(orderDetails != null)
+			if(!orderDetails.isEmpty())
 				returnOrders.add(new WaiterOrderDTO(o.getId(), tableId));
 		}
 		return returnOrders;
