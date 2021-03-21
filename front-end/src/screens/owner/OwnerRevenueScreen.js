@@ -24,6 +24,24 @@ const OwnerRevenueScreen = () => {
   const thisYearsRevenue = useSelector((store) => store.thisYearsRevenue)
   const { loading3, response3, error3 } = thisYearsRevenue
 
+  var months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ]
+
+  var date = new Date()
+  var month = date.getMonth()
+
   useEffect(() => {
     dispatch(getTodaysRevenue())
     dispatch(getThisWeeksRevenue())
@@ -39,7 +57,7 @@ const OwnerRevenueScreen = () => {
             className="col border border-secondary"
             style={{ height: '100px', backgroundColor: 'rgba(51,153,255,0.7)' }}
           >
-            <h4>Tody's Revenue</h4>
+            <h4>Today's Revenue</h4>
             <h3 className="text-center">₹ {response.data.amount}</h3>
           </div>
         )}
@@ -57,7 +75,7 @@ const OwnerRevenueScreen = () => {
             className="col border border-secondary"
             style={{ height: '100px', backgroundColor: 'rgba(229,83,83,0.7)' }}
           >
-            <h4>Tody's Revenue</h4>
+            <h4>{months[month]} Revenue</h4>
             <h3 className="text-center">₹ {response2.data.amount}</h3>
           </div>
         )}
