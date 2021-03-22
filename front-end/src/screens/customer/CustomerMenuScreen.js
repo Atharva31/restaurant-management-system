@@ -19,7 +19,7 @@ const CustomerMenuScreen = () => {
     dispatch(cusAddtoCart(menuId, 1))
   }
   const DeleteFromCart = (menuId) => {
-    dispatch(cusAddtoCart(menuId, -1))
+    dispatch(cusAddtoCart(menuId, 0))
   }
   const all = () => {
     setSearch('')
@@ -48,7 +48,8 @@ const CustomerMenuScreen = () => {
           all()
         }}
         className="btn btn-info"
-        style={{ marginLeft: 470 }}>
+        style={{ marginLeft: 470 }}
+      >
         All
       </button>
       <button
@@ -56,7 +57,8 @@ const CustomerMenuScreen = () => {
           veg()
         }}
         className="btn btn-success"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         Veg
       </button>
       <button
@@ -64,7 +66,8 @@ const CustomerMenuScreen = () => {
           nonveg()
         }}
         className="btn btn-danger"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         NonVeg
       </button>
       <table className="table table-striped">
@@ -102,7 +105,8 @@ const CustomerMenuScreen = () => {
                         onClick={() => {
                           addToCart(menu.id)
                         }}
-                        className="btn btn-success">
+                        className="btn btn-success"
+                      >
                         Add Item
                       </button>
                       <button
@@ -110,7 +114,8 @@ const CustomerMenuScreen = () => {
                         onClick={() => {
                           DeleteFromCart(menu.id)
                         }}
-                        className="btn btn-danger">
+                        className="btn btn-danger"
+                      >
                         Remove Item
                       </button>
                     </td>
