@@ -8,4 +8,6 @@ public interface IDailyRevenueService {
 	DailyRevenue getTodaysRevenue();
 	
 	double getWeeklyRevenue();
+	
+	List<DailyRevenue> getThisWeekRevenue();
 }

@@ -7,6 +7,7 @@ import {
   resetAddMenu,
 } from '../../actions/adminActions'
 
+
 const AddMenuScreen = (props) => {
   const [menuName, setMenuName] = useState('')
   const [category, setCategory] = useState('')
@@ -46,6 +47,7 @@ const AddMenuScreen = (props) => {
 
     if (response1) {
       // user successfully got registered
+      
       dispatch(resetAddMenu())
       props.history.push('/menu')
     } else if (error) {
@@ -58,6 +60,7 @@ const AddMenuScreen = (props) => {
   return (
     <div>
       <Header title="AddMenu" />
+
       <div className="form">
         <div className="mb-3">
           <label className="form-label">Menu Name</label>

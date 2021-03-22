@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.app.pojos.OrderCategory;
 
 public class OrderDTO {
-	private int tableNo;
 	private int chefId;
 	private int customerId;
 	private OrderCategory category;
@@ -16,20 +15,10 @@ public class OrderDTO {
 		// TODO Auto-generated constructor stub
 	}
 
-	public OrderDTO(int tableNo, int chefId, int customerId, OrderCategory category) {
-		super();
-		this.tableNo = tableNo;
+	public OrderDTO (int chefId, int customerId, OrderCategory category) {
 		this.chefId = chefId;
 		this.customerId = customerId;
 		this.category = category;
-	}
-
-	public int getTableNo() {
-		return tableNo;
-	}
-
-	public void setTableNo(int tableNo) {
-		this.tableNo = tableNo;
 	}
 
 	public int getChefId() {
@@ -58,7 +47,7 @@ public class OrderDTO {
 
 	@Override
 	public String toString() {
-		return "OrderDTO [tableNo=" + tableNo + ", chefId=" + chefId + ", customerId=" + customerId + ", category="
+		return "OrderDTO [chefId=" + chefId + ", customerId=" + customerId + ", category="
 				+ category + "]";
 	}
 	

@@ -41,7 +41,8 @@ public class TableServiceImpl implements ITableService{
 	public String addTableDetails(TableDTO table) {
 		System.out.println("in service Add Table...");
 		Administration waiter = aDao.getOne(table.getWaiter_id());
-		RestaurantTable t = new RestaurantTable(table.getTableNo(), waiter, table.getCapacity(), table.getStatus());
+		Customer c= cDao.getOne(table.getCustomer_id());
+		RestaurantTable t = new RestaurantTable(table.getTableNo(), table.getCapacity(), table.getStatus());
 		tDao.save(t);
 		return "Table added...Table no : "+t.getTableNo();
 	}
@@ -52,6 +53,8 @@ public class TableServiceImpl implements ITableService{
 		RestaurantTable t = tDao.findBytableNo(table.getTableNo());
 		t.setCustomer(cDao.getOne(table.getCustomer_id()));
 		t.setStatus(BookingStatus.BOOKED);
+		tDao.save(t);
+//		tDao.updateTable(BookingStatus.BOOKED,cDao.getOne(table.getCustomer_id()).getId(),table.getTableNo());
 		return "Table Booked by "+cDao.getOne(table.getCustomer_id()).getName();
 	}
 	

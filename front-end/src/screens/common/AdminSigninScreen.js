@@ -22,7 +22,17 @@ const AdminSigninScreen = (props) => {
       sessionStorage.setItem('name', response.name)
       sessionStorage.setItem('Loggedin', true)
       sessionStorage.setItem('token', 'Bearer ' + response.token)
-      props.history.push('/home')
+      if (response.role == 'OWNER') {
+        props.history.push('/revenue')
+      } else if (response.role == 'MANAGER') {
+        props.history.push('/managechef')
+      } else if (response.role == 'CHEF') {
+        props.history.push('/cheforders')
+      } else if (response.role == 'WAITER') {
+        props.history.push('/waiterorders')
+      } else if (response.role == 'SUPPLIER') {
+        props.history.push('/ingredients')
+      }
     } else if (response && response.status == 'error') {
       alert(response.error)
     } else if (error) {
@@ -32,7 +42,7 @@ const AdminSigninScreen = (props) => {
 
   return (
     <div>
-      <Header title="Signin" />
+      <Header title="Admin Signin" />
       <div className="form">
         <div className="mb-3">
           <label className="form-label">Username</label>
@@ -58,14 +68,15 @@ const AdminSigninScreen = (props) => {
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">
-            Singin
+            Staff Signin
           </button>
-          <div className="float-end">
-            New User? <Link to="/adminsignup">Signup here</Link>
-          </div>
         </div>
       </div>
-      {loading && <div>waiting for response</div>}
+      {loading && (
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      )}
     </div>
   )
 }

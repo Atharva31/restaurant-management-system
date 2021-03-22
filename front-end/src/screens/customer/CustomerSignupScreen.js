@@ -46,7 +46,7 @@ const CustomerSignupScreen = (props) => {
 
   return (
     <div>
-      <Header title="Signup" />
+      <Header title="Customer Signup" />
       <div className="form ">
         <div className="mb-3">
           <label className="form-label">Name</label>
@@ -54,8 +54,7 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setName(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">UserName</label>
@@ -63,8 +62,7 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setUserName(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Email</label>
@@ -85,8 +83,7 @@ const CustomerSignupScreen = (props) => {
             }}
             type="password"
             className="form-control"
-            placeholder="*****"
-          ></input>
+            placeholder="*****"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Contact</label>
@@ -94,8 +91,7 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setContact(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">City</label>
@@ -103,8 +99,7 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setCity(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">State</label>
@@ -112,8 +107,7 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setState(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <label className="form-label">Country</label>
@@ -121,12 +115,11 @@ const CustomerSignupScreen = (props) => {
             onChange={(e) => {
               setCountry(e.target.value)
             }}
-            className="form-control"
-          ></input>
+            className="form-control"></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignup} className="btn btn-success">
-            SingUp
+            Signup
           </button>
           <div className="float-end">
             Existing user? <Link to="/customersignin">Signin here</Link>

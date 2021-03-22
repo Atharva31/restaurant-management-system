@@ -81,8 +81,9 @@ public class CustomerServiceImpl implements IServiceCustomer, UserDetailsService
 
 	@Override
 	public String payBill(int custId) {
-		orderRepo.changeOrderStatus(customerRepo.getOne(custId), OrderStatus.PAID);
-		restaurantTableRepo.changeTableStatus(customerRepo.getOne(custId), BookingStatus.FREE);
+		System.out.println(custId);
+		orderRepo.changeOrderStatus(customerRepo.getOne(custId).getId(), OrderStatus.PAID);
+		restaurantTableRepo.changeTableStatus(customerRepo.getOne(custId).getId(), BookingStatus.FREE);
 		return "Successfully Paid the bill";
 	}
 

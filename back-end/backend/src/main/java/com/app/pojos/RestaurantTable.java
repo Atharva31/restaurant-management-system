@@ -33,6 +33,22 @@ public class RestaurantTable extends BaseEntity{
 	@Column(length = 20)
 	private BookingStatus status;
 
+	
+	
+	public RestaurantTable(int tableNo, int capacity, BookingStatus status) {
+		this.tableNo = tableNo;
+		this.capacity = capacity;
+		this.status = status;
+	}
+
+	public RestaurantTable(int tableNo, Administration waiter, Customer customer, int capacity, BookingStatus status) {
+		this.tableNo = tableNo;
+		this.waiter = waiter;
+		this.customer = customer;
+		this.capacity = capacity;
+		this.status = status;
+	}
+
 	public RestaurantTable(int tableNo, Administration waiter, int capacity, BookingStatus status) {
 		super();
 		this.tableNo = tableNo;

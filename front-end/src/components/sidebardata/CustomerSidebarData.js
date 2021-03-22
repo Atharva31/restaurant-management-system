@@ -8,31 +8,31 @@ import * as CgIcons from 'react-icons/cg'
 export const CustomerSidebarData = [
   {
     title: 'Menu',
-    path: '/menu',
+    path: '/customermenu',
     icon: <MdIcons.MdRestaurantMenu />,
     cName: 'nav-text',
   },
   {
     title: 'Cart',
-    path: '/employee',
+    path: '/cart',
     icon: <HiIcons.HiShoppingCart />,
     cName: 'nav-text',
   },
   {
     title: 'Previous Orders',
-    path: '/stock',
+    path: '/orders',
     icon: <FaIcons.FaThList />,
     cName: 'nav-text',
   },
   {
     title: 'Table',
-    path: '/table',
+    path: '/ownertables',
     icon: <SiIcons.SiAirtable />,
     cName: 'nav-text',
   },
   {
-    title: 'Pay Bill',
-    path: '/feedback',
+    title: 'Give Feedback',
+    path: '/acceptfeedback',
     icon: <MdIcons.MdPayment />,
     cName: 'nav-text',
   },

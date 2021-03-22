@@ -25,6 +25,17 @@ import {
   ADD_MENU_SUCCESS,
   RESET_ADD_MENU,
   ADMIN_SIGNOUT,
+  RESET_UPDATE_STOCK,
+  GET_FEEDBACK_FAIL,
+  GET_FEEDBACK_REQUEST,
+  GET_FEEDBACK_SUCCESS,
+  GET_PROFILE_FAIL,
+  GET_PROFILE_REQUEST,
+  GET_PROFILE_SUCCESS,
+  UPDATE_PROFILE_FAIL,
+  UPDATE_PROFILE_REQUEST,
+  UPDATE_PROFILE_SUCCESS,
+  RESET_UPDATE_PROFILE,
 } from '../constants/adminConstants'
 
 import axios from 'axios'
@@ -145,6 +156,40 @@ export const getstock = () => {
   }
 }
 
+export const getProfile = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_PROFILE_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    const adminId = sessionStorage['id']
+    console.log(header.headers['Authorization'])
+
+    const url = `http://localhost:8080/admin/get/${adminId}`
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_PROFILE_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_PROFILE_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
 export const getSupplier = (id) => {
   return (dispatch) => {
     dispatch({
@@ -248,6 +293,39 @@ export const getmenu = () => {
   }
 }
 
+export const getFeedback = () => {
+  return (dispatch) => {
+    dispatch({
+      type: GET_FEEDBACK_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: sessionStorage['token'],
+      },
+    }
+
+    console.log(header.headers['Authorization'])
+
+    const url = 'http://localhost:8080/admin/feedback'
+    axios
+      .get(url, header)
+      .then((response) => {
+        dispatch({
+          type: GET_FEEDBACK_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: GET_FEEDBACK_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
 export const getingredinet = () => {
   return (dispatch) => {
     dispatch({
@@ -323,8 +401,61 @@ export const addMenuItem = (menuName, category, price, ingredients) => {
   }
 }
 
+export const updateProfile = (name, username, email, password, role) => {
+  return (dispatch) => {
+    dispatch({
+      type: UPDATE_PROFILE_REQUEST,
+    })
+
+    const header = {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': sessionStorage['token'],
+      },
+    }
+    const id = sessionStorage['id']
+    const body = {
+      id,
+      name,
+      username,
+      email,
+      password,
+      role,
+    }
+    console.log(header.headers['Authorization'])
+
+    const url = `http://localhost:8080/admin/update/${id}`
+    axios
+      .post(url, body, header)
+      .then((response) => {
+        dispatch({
+          type: UPDATE_PROFILE_SUCCESS,
+          payload: response,
+        })
+      })
+      .catch((error) => {
+        dispatch({
+          type: UPDATE_PROFILE_FAIL,
+          payload: error,
+        })
+      })
+  }
+}
+
 export const resetAddMenu = () => {
   return {
     type: RESET_ADD_MENU,
   }
 }
+export const resetUpdateStock = () => {
+  return {
+    type: RESET_UPDATE_STOCK,
+  }
+}
+
+export const resetUpdateProfile = () => {
+  return {
+    type: RESET_UPDATE_PROFILE,
+  }
+}
+

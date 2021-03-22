@@ -16,14 +16,17 @@ import org.springframework.stereotype.Service;
 
 import com.app.custom_excs.AdminHandlingException;
 import com.app.dao.IAdminDao;
+import com.app.dao.IFeedBackDao;
 import com.app.dao.IIngredientDao;
 import com.app.dao.IStockDao;
 import com.app.dto.IngredientDTO;
 import com.app.dto.StockDTO;
 import com.app.pojos.AdminRoles;
 import com.app.pojos.Administration;
+import com.app.pojos.Feedback;
 import com.app.pojos.Ingredient;
 import com.app.pojos.Stock;
+
 
 @Service
 @Transactional
@@ -38,6 +41,9 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 
 	@Autowired
 	private IIngredientDao ingredientService;
+	
+	@Autowired
+	private IFeedBackDao feedbackService;
 	
 	@Autowired
 	private PasswordEncoder bcryptEncoder;
@@ -95,6 +101,14 @@ public class AdminServiceImpl implements IAdminService, UserDetailsService {
 
 	}
 	
+	
+	
+	@Override
+	public List<Feedback> getFeedBack() {
+
+		return feedbackService.findAll(); 
+	}
+
 	public List<Administration> getAll(AdminRoles role)
 	{
 		return adminRepo.findAllByRole(role);

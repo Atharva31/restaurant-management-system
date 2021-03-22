@@ -50,8 +50,8 @@ public class CartServiceImpl implements ICartService {
 
 	@Override
 	public String updateCartQuanity(int custId, int menuId, int qty) {
-		System.out.println("In Update Service " + custId + " " + menuId + " " + qty);
-		cartRepo.save(new Cart(custRepo.getOne(custId), menuRepo.getOne(menuId), qty));
+		Cart cart = cartRepo.findById(new CartPk(custId, menuId)).get();
+		cartRepo.save(new Cart(custRepo.getOne(custId), menuRepo.getOne(menuId), cart.getQuantity()+qty));
 		return "updated cart Quantity";
 	}
 
@@ -67,7 +67,7 @@ public class CartServiceImpl implements ICartService {
 		for (Cart c : cart) {
 			Menu menu = menuList.get(menuList.indexOf(menuRepo.getOne(c.getMenu().getId())));
 			double amount = c.getQuantity() * menu.getPrice();
-			cartItems.add(new CartItemsDTO(menu.getMenuName(), c.getQuantity(), amount));
+			cartItems.add(new CartItemsDTO(menu.getId(),menu.getMenuName(), c.getQuantity(), amount));
 		}
 		return cartItems;
 	}

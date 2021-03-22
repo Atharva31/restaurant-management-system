@@ -50,11 +50,10 @@ public class SupplierServiceImpl implements ISupplierService {
 
 		for (SupplierIngredient supplierIngredient : ingrdients) {
 
-			list.add(new SupplierResponseDTO(supplierIngredient.getIngredient().getName(),
-					supplierIngredient.getPrice()));
-
+     			 list.add(new SupplierResponseDTO(supplierIngredient.getIngredient().getId(),supplierIngredient.getSupplier().getName(), supplierIngredient.getIngredient().getName(), supplierIngredient.getPrice()));
+		 
 		}
-
+		System.out.println(list);
 		return list;
 	}
 

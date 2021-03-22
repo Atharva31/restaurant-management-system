@@ -6,9 +6,9 @@ import com.app.pojos.OrderCategory;
 import com.app.pojos.Orders;
 
 public interface IOrderService {
-	String addOrder(int tableNo,int chefId,int customerId, OrderCategory category);
+	String addOrder(int chefId,int customerId, OrderCategory category);
 	public String cancelOrder(int id);
 	
-	public String preparedOrder(int id);
+	public String preparedOrder(int chefId, int orderId);
 	public List<Orders> getAllOrders(int custId);
 }

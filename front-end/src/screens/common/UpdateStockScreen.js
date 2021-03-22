@@ -2,7 +2,11 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Header from '../../components/Header'
 import { useDispatch, useSelector } from 'react-redux'
-import { getSupplier, updatestock } from '../../actions/adminActions'
+import {
+  getSupplier,
+  updatestock,
+  resetUpdateStock,
+} from '../../actions/adminActions'
 
 const UpdateStockScreen = (props) => {
   const dispatch = useDispatch()
@@ -36,9 +40,10 @@ const UpdateStockScreen = (props) => {
     console.log('response: ', response1)
     console.log('error: ', error1)
 
-    if (response) {
+    if (response1) {
       // user successfully got registered
       console.log('rohit is here ' + response.status)
+      dispatch(resetUpdateStock())
       props.history.push('/stocks')
     } else if (error) {
       // there is an error while making the API call
@@ -55,8 +60,8 @@ const UpdateStockScreen = (props) => {
             <th>name</th>
             <th>Ingredient Name</th>
             <th>price</th>
-            <th>UpdateStock</th>
-            <th>Enter value</th>
+            <th>Enter Value</th>
+            <th>Update Stock</th>
           </tr>
         </thead>
         <tbody>
@@ -83,7 +88,7 @@ const UpdateStockScreen = (props) => {
                         updateStockhere(string[2], supplier.ingredient, qty)
                       }}
                       className="btn btn-success">
-                      UpdateStock
+                      Give Order
                     </button>
                   </td>
                 </tr>

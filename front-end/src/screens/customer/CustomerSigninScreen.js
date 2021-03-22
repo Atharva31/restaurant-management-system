@@ -20,11 +20,10 @@ const CustomerSigninScreen = (props) => {
     if (response1) {
       sessionStorage.setItem('id', response1.id)
       sessionStorage.setItem('name', response1.name)
-      sessionStorage.setItem('token', response1.token)
+      sessionStorage.setItem('token', 'Bearer ' + response1.token)
       sessionStorage.setItem('Loggedin', true)
-      // sessionStorage.setItem('isCustomer', true)
       sessionStorage.setItem('role', 'CUSTOMER')
-      props.history.push('/home')
+      props.history.push('/customermenu')
     } else if (response1 && response1.status == 'error') {
       alert(response1.error)
     } else if (error1) {
@@ -60,14 +59,18 @@ const CustomerSigninScreen = (props) => {
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">
-            Singin
+            Signin
           </button>
           <div className="float-end">
             New User? <Link to="/customersignup">Signup here</Link>
           </div>
         </div>
       </div>
-      {loading1 && <div>waiting for response</div>}
+      {loading1 && (
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      )}
     </div>
   )
 }

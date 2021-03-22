@@ -1,5 +1,6 @@
 package com.app.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,11 +34,22 @@ public class TableController {
 	@GetMapping
 	ResponseEntity<?> getAllTableList(){
 		System.out.println("in get all tables list ");
+		List<TableDTO> list=new ArrayList<TableDTO>();
 		List<RestaurantTable> tables = tService.getTableList();
-		if(tables.isEmpty())
+		if(tables==null)
 			 return new ResponseEntity<>("Table List is Empty",HttpStatus.OK);
+		for (RestaurantTable t : tables) {
+			try {
+				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), t.getWaiter().getId(), t.getCustomer().getId()));
+			} catch (Exception e) {
+				
+				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), 0,0));
+				continue;
+			}
+		}
+		
 			
-		return new ResponseEntity<>(tables,HttpStatus.OK);
+		return new ResponseEntity<>(list,HttpStatus.OK);
 	}
 	
 	@PostMapping("/add")
@@ -47,7 +59,7 @@ public class TableController {
 		return new ResponseEntity<>(tService.addTableDetails(table),HttpStatus.OK);
 	}
 	
-	@PutMapping("/book")
+	@PostMapping("/book")
 	ResponseEntity<?> bookTable(@RequestBody TableDTO table)
 	{
 		System.out.println("in Book Table...");

@@ -1,6 +1,7 @@
 package com.app.dto;
 
 public class CartItemsDTO {
+	private int menuId;
 	private String menuName;
 	private int quantity;
 	private double amount;
@@ -9,10 +10,19 @@ public class CartItemsDTO {
 		// TODO Auto-generated constructor stub
 	}
 
-	public CartItemsDTO(String menuName, int quantity, double amount) {
+	public CartItemsDTO(int menuId, String menuName, int quantity, double amount) {
+		this.menuId = menuId;
 		this.menuName = menuName;
 		this.quantity = quantity;
 		this.amount = amount;
+	}
+
+	public int getMenuId() {
+		return menuId;
+	}
+
+	public void setMenuId(int menuId) {
+		this.menuId = menuId;
 	}
 
 	public String getMenuName() {

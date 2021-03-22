@@ -1,6 +1,7 @@
 package com.app.service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import javax.transaction.Transactional;
 
@@ -24,5 +25,12 @@ public class MonthlyRevenueServiceImpl implements IMonthlyRevenueService {
 		int year = date.getYear();
 		return monthlyRevenueRepo.getThisMonthRevenue(month, year);
 	}
+
+	@Override
+	public List<MonthlyRevenue> getAllMothsRevenue() {
+		return monthlyRevenueRepo.findAll();
+	}
+	
+	
 
 }

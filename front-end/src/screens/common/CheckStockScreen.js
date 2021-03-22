@@ -9,6 +9,10 @@ const CheckStockScreen = (props) => {
 
   const { loading, response, error } = stockChecking
 
+  const [search, setSearch] = useState('')
+
+  const role = sessionStorage['role']
+
   const dispatch = useDispatch()
   useEffect(() => {
     dispatch(getstock())
@@ -19,31 +23,54 @@ const CheckStockScreen = (props) => {
 
   return (
     <div>
+      <input
+        style={{ marginTop: 5 }}
+        type="text"
+        placeholder="Serach..."
+        className="form-control-sm"
+        onChange={(e) => {
+          setSearch(e.target.value)
+        }}
+      />
+
       <table className="table table-striped">
         <thead>
           <tr>
             <th>Id</th>
             <th>Ingredient</th>
             <th>Qty</th>
-            <th>Action</th>
+            {role != 'MANAGER' && <th>Action</th>}
           </tr>
         </thead>
         <tbody>
           {response &&
             response.data &&
             response.data.length > 0 &&
-            response.data.map((ing) => {
-              return (
-                <tr>
-                  <td>{ing.id}</td>
-                  <td>{ing.ingredient}</td>
-                  <td>{ing.qty}</td>
-                  <td>
-                    <Link to={`/updatestock/${ing.id}`}>Update</Link>
-                  </td>
-                </tr>
-              )
-            })}
+            response.data
+              .filter((val) => {
+                if (search == '') {
+                  return val
+                } else if (
+                  val.ingredient.toLowerCase().includes(search.toLowerCase())
+                ) {
+                  return val
+                }
+              })
+              .map((ing) => {
+                return (
+                  <tr>
+                    <td>{ing.id}</td>
+                    <td>{ing.ingredient}</td>
+                    <td>{ing.qty}</td>
+
+                    {role != 'MANAGER' && (
+                      <td>
+                        <Link to={`/updatestock/${ing.id}`}>Update</Link>
+                      </td>
+                    )}
+                  </tr>
+                )
+              })}
         </tbody>
       </table>
     </div>
