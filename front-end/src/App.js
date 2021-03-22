@@ -1,6 +1,6 @@
 import './App.css'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
-import AboutScreen from './screens/common/AboutScreen'
+
 import CustomerSignupScreen from './screens/customer/CustomerSignupScreen'
 import AdminSignupScreen from './screens/common/AdminSignupScreen'
 import AdminSigninScreen from './screens/common/AdminSigninScreen'
@@ -8,6 +8,7 @@ import UpdateStockScreen from './screens/common/UpdateStockScreen'
 import AddMenuScreen from './screens/common/AddMenuScreen'
 import MenuScreen from './screens/common/MenuScreen'
 import AdminUpdateProfile from './screens/common/AdminUpdateProfileScreen'
+import AboutScreen from './screens/common/AboutScreen'
 import FeedBackScreen from './screens/common/FeedBackScreen'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -70,6 +71,7 @@ function App() {
             <Route exact path="/customermenu" component={CustomerMenuScreen} />
             <Route exact path="/addtable" component={OwnerAddTableScreen} />
             <Route exact path="/orders" component={CustomerGetOrdersScreen} />
+            <Route exact path="/about" component={AboutScreen} />
             <Route
               exact
               path="/acceptpayment"
@@ -106,7 +108,7 @@ function App() {
             />
           </Switch>
         </div>
-        {/* <Footer /> */}
+        <Footer />
       </Router>
     </div>
   )

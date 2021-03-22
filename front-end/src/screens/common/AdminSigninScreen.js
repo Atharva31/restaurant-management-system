@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import background from '../../image1.png'
 import Header from '../../components/Header'
 import { signin } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
@@ -41,11 +41,22 @@ const AdminSigninScreen = (props) => {
   }, [loading, error, response])
 
   return (
-    <div>
+    <div
+      className="adminsignin"
+      style={{
+        backgroundImage: 'url(' + background + ')',
+        backgroundSize: 'cover',
+        width: '88%',
+        height: '500px',
+      }}>
       <Header title="Admin Signin" />
       <div className="form">
         <div className="mb-3">
-          <label className="form-label">Username</label>
+          <label
+            style={{ color: 'black', fontWeight: 'bold' }}
+            className="form-label">
+            Username
+          </label>
           <input
             onChange={(e) => {
               setUsername(e.target.value)
@@ -56,15 +67,18 @@ const AdminSigninScreen = (props) => {
           />
         </div>
         <div className="mb-3">
-          <label className="form-label">Password</label>
+          <label
+            style={{ color: 'black', fontWeight: 'bold' }}
+            className="form-label">
+            Password
+          </label>
           <input
             onChange={(e) => {
               setPassword(e.target.value)
             }}
             className="form-control"
             placeholder="*****"
-            type="password"
-          ></input>
+            type="password"></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">

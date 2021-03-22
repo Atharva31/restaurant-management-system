@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { Link } from 'react-router-dom'
 import Header from '../../components/Header'
 import { signin } from '../../actions/customerActions'
-
+import background from '../../image1.png'
 const CustomerSigninScreen = (props) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -32,11 +32,21 @@ const CustomerSigninScreen = (props) => {
   }, [loading1, error1, response1])
 
   return (
-    <div>
+    <div
+      style={{
+        backgroundImage: 'url(' + background + ')',
+        backgroundSize: 'cover',
+        width: '88%',
+        height: '500px',
+      }}>
       <Header title="Customer Signin" />
       <div className="form">
         <div className="mb-3">
-          <label className="form-label">Username</label>
+          <label
+            style={{ color: 'black', fontWeight: 'bold' }}
+            className="form-label">
+            Username
+          </label>
           <input
             onChange={(e) => {
               setUsername(e.target.value)
@@ -47,21 +57,26 @@ const CustomerSigninScreen = (props) => {
           />
         </div>
         <div className="mb-3">
-          <label className="form-label">Password</label>
+          <label
+            style={{ color: 'black', fontWeight: 'bold' }}
+            className="form-label">
+            Password
+          </label>
           <input
             onChange={(e) => {
               setPassword(e.target.value)
             }}
             className="form-control"
             placeholder="*****"
-            type="password"
-          ></input>
+            type="password"></input>
         </div>
         <div className="mb-3">
           <button onClick={onSignin} className="btn btn-success">
             Signin
           </button>
-          <div className="float-end">
+          <div
+            className="float-end"
+            style={{ color: 'black', fontWeight: 'bold' }}>
             New User? <Link to="/customersignup">Signup here</Link>
           </div>
         </div>

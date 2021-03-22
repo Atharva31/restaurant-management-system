@@ -4,9 +4,6 @@ import Header from '../../components/Header'
 import { getmenu } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
 import { store } from 'react-notifications-component'
-import { useTransition } from 'react-spring'
-import ReactNotification from 'react-notifications-component'
-import 'animate.css'
 
 const MenuScreen = (props) => {
   const [search, setSearch] = useState('')
@@ -15,9 +12,6 @@ const MenuScreen = (props) => {
 
   const { loading, response, error } = menu
 
-  const [startTransition] = useTransition({
-    timeoutMs: 800,
-  })
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -28,7 +22,7 @@ const MenuScreen = (props) => {
 
   const addMenu = () => {
     props.history.push('/addmenu')
-    }
+  }
 
   const all = () => {
     setSearch('')
