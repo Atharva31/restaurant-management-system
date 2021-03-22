@@ -2,6 +2,7 @@ import React from 'react'
 import * as BiIcons from 'react-icons/bi'
 import * as MdIcons from 'react-icons/md'
 import * as SiIcons from 'react-icons/si'
+import * as CgIcons from 'react-icons/cg'
 
 export const WaiterSidebarData = [
   {
@@ -20,6 +21,12 @@ export const WaiterSidebarData = [
     title: 'Table',
     path: '/ownertables',
     icon: <SiIcons.SiAirtable />,
+    cName: 'nav-text',
+  },
+  {
+    title: 'Update Profile',
+    path: '/profile',
+    icon: <CgIcons.CgProfile />,
     cName: 'nav-text',
   },
 ]

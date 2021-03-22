@@ -77,9 +77,20 @@ const Navbar = (props) => {
               Customer Signin
             </Link>
           )}
+          <Link to="/contactus" className="menu-bars">
+            Contact Us
+          </Link>
+          <Link to="/about" className="menu-bars">
+            About
+          </Link>
           {(adminSignin.response || customerSignin.response1 || role) && (
-            <div className="d-flex ">
-              <button onClick={onLogout} type="button" className="btn btn-info">
+            <div className="d-flex " style={{ marginLeft: 1200 }}>
+              <button
+                onClick={onLogout}
+                type="button"
+                className="btn "
+                style={{ background: '#f26622' }}
+              >
                 Logout
               </button>
             </div>

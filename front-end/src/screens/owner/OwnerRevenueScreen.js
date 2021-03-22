@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import MonthlyRevenue from '../../components/charts/MonthlyRevenue'
 import DailyRevenue from './../../components/charts/DailyRevenue'

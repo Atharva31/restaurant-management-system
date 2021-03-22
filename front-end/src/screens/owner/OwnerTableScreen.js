@@ -2,7 +2,7 @@ import React from 'react'
 import { getalltables } from '../../actions/owneraction/ownerAction'
 import { booktable } from '../../actions/customerActions'
 import { useDispatch, useSelector } from 'react-redux'
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 // import { useTransition } from 'react-spring'
 const OwnerTableScreen = (props) => {
   const gettables = useSelector((store) => store.ownergetTables)
@@ -78,7 +78,8 @@ const OwnerTableScreen = (props) => {
                           onClick={() => {
                             bookTableHere(table.tableNo, table.capacity)
                           }}
-                          className="btn btn-success">
+                          className="btn btn-success"
+                        >
                           Book Table
                         </button>
                       )}
@@ -94,7 +95,8 @@ const OwnerTableScreen = (props) => {
           onClick={() => {
             addTable()
           }}
-          className="btn btn-warning">
+          className="btn btn-warning"
+        >
           AddTable
         </button>
       )}

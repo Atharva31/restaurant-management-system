@@ -1,6 +1,4 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import Header from '../../components/Header'
 import { getmenu } from '../../actions/adminActions'
 import { useDispatch, useSelector } from 'react-redux'
 import { store } from 'react-notifications-component'
@@ -49,7 +47,8 @@ const MenuScreen = (props) => {
           all()
         }}
         className="btn btn-info"
-        style={{ marginLeft: 510 }}>
+        style={{ marginLeft: 510 }}
+      >
         All
       </button>
       <button
@@ -57,7 +56,8 @@ const MenuScreen = (props) => {
           veg()
         }}
         className="btn btn-success"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         Veg
       </button>
       <button
@@ -65,7 +65,8 @@ const MenuScreen = (props) => {
           nonveg()
         }}
         className="btn btn-danger"
-        style={{ marginLeft: 7 }}>
+        style={{ marginLeft: 7 }}
+      >
         NonVeg
       </button>
       <table className="table table-striped">
@@ -108,7 +109,8 @@ const MenuScreen = (props) => {
         onClick={() => {
           addMenu()
         }}
-        className="btn btn-warning">
+        className="btn btn-warning"
+      >
         AddMenu
       </button>
     </div>

@@ -1,8 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Link } from 'react-router-dom'
-import Header from '../../components/Header'
-import { feedback, resetFeedback } from '../../actions/customerActions'
+import { feedback } from '../../actions/customerActions'
 
 const AcceptFeedBackScreen = (props) => {
   const [message, setMessage] = useState('')
@@ -29,7 +27,8 @@ const AcceptFeedBackScreen = (props) => {
             onChange={(e) => {
               setMessage(e.target.value)
             }}
-            className="form-control"></input>
+            className="form-control"
+          ></input>
         </div>
         <label for="customRange2" class="form-label">
           Rating
@@ -43,13 +42,15 @@ const AcceptFeedBackScreen = (props) => {
           min="0"
           max="5"
           step="1"
-          id="customRange2"></input>
+          id="customRange2"
+        ></input>
       </div>
       <button
         onClick={() => {
           giveFeedback()
         }}
-        class="btn btn-info">
+        class="btn btn-info"
+      >
         FeedBack
       </button>
     </div>

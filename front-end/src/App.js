@@ -32,6 +32,7 @@ import WaiterServeOrderScreen from './screens/waiter/WaiterServeOrderScreen'
 import AcceptPaymentScreen from './screens/waiter/AcceptPaymentScreen'
 
 import ReactNotification from 'react-notifications-component'
+import ContactUsScreen from './screens/common/ContactUsScreen'
 function App() {
   return (
     <div>
@@ -106,6 +107,7 @@ function App() {
               path="/waiterorders"
               component={WaiterServeOrderScreen}
             />
+            <Route exact path="/contactus" component={ContactUsScreen} />
           </Switch>
         </div>
         <Footer />
