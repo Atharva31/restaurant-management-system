@@ -1,6 +1,5 @@
 import './App.css'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
-import AboutScreen from './screens/common/AboutScreen'
 import CustomerSignupScreen from './screens/customer/CustomerSignupScreen'
 import AdminSignupScreen from './screens/common/AdminSignupScreen'
 import AdminSigninScreen from './screens/common/AdminSigninScreen'
@@ -31,6 +30,7 @@ import WaiterServeOrderScreen from './screens/waiter/WaiterServeOrderScreen'
 import AcceptPaymentScreen from './screens/waiter/AcceptPaymentScreen'
 
 import ReactNotification from 'react-notifications-component'
+import ContactUsScreen from './screens/common/ContactUsScreen'
 function App() {
   return (
     <div>
@@ -104,6 +104,7 @@ function App() {
               path="/waiterorders"
               component={WaiterServeOrderScreen}
             />
+            <Route exact path="/contactus" component={ContactUsScreen} />
           </Switch>
         </div>
         {/* <Footer /> */}
