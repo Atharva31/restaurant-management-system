@@ -42,8 +42,12 @@ public class TableController {
 			try {
 				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), t.getWaiter().getId(), t.getCustomer().getId()));
 			} catch (Exception e) {
-				
-				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), 0,0));
+				if(t.getWaiter()!=null && t.getCustomer()==null)
+				list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), t.getWaiter().getId(),0));
+				 if(t.getCustomer()!=null && t.getWaiter()==null)
+					list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), 0,t.getCustomer().getId()));
+				 if(t.getCustomer()==null && t.getWaiter()==null)
+						list.add(new TableDTO(t.getTableNo(), t.getCapacity(), t.getStatus(), 0,0));
 				continue;
 			}
 		}
