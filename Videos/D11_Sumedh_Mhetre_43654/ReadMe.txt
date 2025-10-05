@@ -1,1 +1,0 @@
-There is some mic issue because of which audio is distorted so I have added audio and video separately. 
